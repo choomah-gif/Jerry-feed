@@ -12827,6 +12827,1161 @@ _v15_thr.Thread(target=_v152_loop, daemon=True).start()
 print(f"[v1.5.2] {V152} loaded", flush=True)
 
 
+# ================================================================= fix-v2.0 (2026-11-28): profit batch. CODE FROZEN until 2027-01-11
+# Owner's brief (2026-11-28, "KRONOS Path to Profitability"): 1,389 graded paper bets, -16.18u, no market at the gate.
+# What this batch changes, checked against the code and the live feed rather than the brief alone:
+#  1) GHOST QUOTES. last_quote keeps a book's price forever once that book stops listing a player (a prop pulled off
+#     the board on injury doubt looks like a stale, generous price). The freshness check is per book+market, not per
+#     player, so those rows were flagged, could not be bet, and graded badly. Every pull now records which quotes were
+#     actually in it; a price edge needs the DK/FD quote AND the books behind the fair price to be in the latest pull.
+#  2) FULL BIAS. Flagged edges hit ~3.0pp less often than "fair". The v1.4 haircut used the 1-SE lower bound (1.8pp,
+#     0.0pp for NFL props) on the Pinnacle fair before the consensus step. v2.0 subtracts the full measured shortfall
+#     (shrunk toward the pooled figure for small groups) from the FINAL fair price. Raw and adjusted are both logged.
+#  3) LATE FLAGS. A flag inside 60 minutes of start is dropped unless a fresh Out explains it.
+#  4) DIRTY ROWS. Translated lines, one-sided or odd-margin quotes, props with fewer than 4 live two-way books at the
+#     line, and questionable / role-change / low-minutes / line-moved players are stopped (news rows keep role tags).
+#  5) NEWS. The news scan existed but ran every 10 minutes with a 6-a-day re-pull cap. It now runs every 60 seconds for
+#     NFL/NBA games inside 4 hours, has a 24-a-day cap, re-pulls props again 5-10 minutes later, and logs a "news"
+#     paper bet when 3+ other books have moved a teammate's line and DraftKings/FanDuel has not.
+#  6) GATE. The live-money gate passed on CLV that is mostly the starting edge. It now also needs 150+ graded v2.0
+#     rows, market-close CLV z >= 2 (median no-vig close across books, at the bet's line) and a positive ROI.
+#  7) CALLS and BOOSTS. Several calls can be pasted in one Telegram message; a daily reminder goes out when none are
+#     logged. Every boost priced with `boost` is stored and graded.
+#  8) CONCENTRATION. Price edges: NFL and NBA only. NHL/EPL prop pulls off, NHL/EPL/UCL/UFC game lines at most once an
+#     hour (closes kept, so projections, sims and the prediction ledger keep working). Date gematria can no longer
+#     earn weight (it already had none).
+#  9) PROOF. At start-up the v2.0 rules are replayed walk-forward over the desk's own graded edges and the 4-6%
+#     bucket is broken down; both print in the feed.
+# Railway: FIX20=0 turns the whole batch off. Nothing else should be tuned before the 2027-01-11 review.
+import json as _v20_json, math as _v20_math, os as _v20_os, re as _v20_re, sqlite3 as _v20_sql, sys as _v20_sys
+import threading as _v20_thr, time as _v20_time
+from datetime import datetime as _v20_dt, timedelta as _v20_td, timezone as _v20_tz
+from zoneinfo import ZoneInfo as _v20_Zone
+
+V20 = "fix-v2.0-2026-11-28"
+V20_FREEZE_UNTIL = "2027-01-11"
+V20_ON = _v20_os.environ.get("FIX20", "1") != "0"
+_V20_UTC = _v20_tz.utc
+_V20_ET = _v20_Zone("America/New_York")
+V20_SPORTS = tuple(s.strip().upper() for s in _v20_os.environ.get("V20_PRICE_SPORTS", "NFL,NBA").split(",") if s.strip())
+V20_CT = ("draftkings", "fanduel")
+V20_LATE_MIN = 60.0                     # flags closer to start than this need a fresh Out
+V20_MIN_BOOKS = 4                       # live two-way books behind a prop's fair price
+V20_HOLD = (1.0, 1.15)                  # a normal two-way margin at the book being bet
+V20_BIAS_PRIOR, V20_BIAS_PRIOR_N, V20_BIAS_CAP = -0.030, 300, 0.06
+V20_NEWS_WINDOW_MIN = 45.0
+V20_NEWS_PULLS_DAY = 24
+V20_NEWS_POLL_SEC = 60
+V20_FOLLOWUP_MIN = (5.0, 10.0)
+V20_GAP_BOOKS = 3
+V20_SLOW_SPORTS, V20_SLOW_MIN = ("NHL", "EPL", "UCL", "UFC"), 60
+V20_NO_PROP_SPORTS = ("NHL", "EPL")
+V20_GATE_N, V20_GATE_Z = 150, 2.0
+V20_DIRTY = ("QUESTIONABLE", "ROLE CHANGE", "LOW MINUTES", "MINUTES UNVERIFIED", "LOW SNAPS", "SNAPS UNVERIFIED", "LINE MOVED")
+V20_DIRTY_NEWS = ("QUESTIONABLE",)
+_V20 = {"installed": {}, "err": None, "edge_state": {}, "last_stop": None, "bias": {}, "bias_ts": 0.0,
+        "news": "not run yet", "news_ticks": 0, "gap": 0, "followups": 0, "replay": ["  replay: not run yet"],
+        "audit": ["  4-6% bucket: not run yet"], "desk": "not patched yet", "nudge": None, "news_cache": (0.0, {})}
+_V20_NEWS_LOCK = _v20_thr.Lock()
+
+
+def _v20_db():
+    c = _v20_sql.connect(_v20_os.path.join(_v20_os.environ.get("JERRY_DATA_DIR", "/data"), "desk.db"), timeout=60)
+    c.row_factory = _v20_sql.Row
+    try:
+        c.execute("pragma busy_timeout=60000")
+    except Exception:                                                  # noqa: BLE001
+        pass
+    return c
+
+
+def _v20_iso(t):
+    return t.astimezone(_V20_UTC).isoformat(timespec="seconds")
+
+
+def _v20_ts(x):
+    try:
+        t = _v20_dt.fromisoformat(str(x).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=_V20_UTC)
+    except Exception:                                                  # noqa: BLE001
+        return None
+
+
+def _v20_has(con, table):
+    return con.execute("select 1 from sqlite_master where type='table' and name=?", (table,)).fetchone() is not None
+
+
+def _v20_fam(market):
+    m = str(market or "")
+    return "props" if m.startswith("player_") else {"h2h": "moneyline", "spreads": "spread", "totals": "total"}.get(m, m)
+
+
+def _v20_ensure(con):
+    con.execute("""create table if not exists v20_seen(event_id text, book text, market text, outcome text, player text,
+                   ts text, primary key(event_id, book, market, outcome, player))""")
+    con.execute("create table if not exists v20_pull(event_id text, market text, ts text, primary key(event_id, market))")
+    con.execute("""create table if not exists v20_log(bet_id integer primary key, ts text, event_id text, sport text,
+                   commence text, market text, player text, outcome text, book text, line real, price real,
+                   raw_fair real, bias real, adj_fair real, adj_ev real, mins real, news int, kind text,
+                   close_fair real, close_n int, clv real, clv_src text)""")
+    con.execute("""create table if not exists v20_boosts(id integer primary key, ts text, raw text, odds real, fair real,
+                   ev real, legs text, result text default 'pending', pnl real, graded_ts text)""")
+    con.execute("create table if not exists meta(k text primary key, v text)")
+
+
+# ---------------------------------------------------------------- 1) live quotes (no ghosts)
+def _v20_seen_write(con, rows, now):
+    """Called after every desk store(): which quotes were in this pull, and when each event+market was last pulled."""
+    ts = _v20_iso(now)
+    seen, pulls = [], set()
+    for g, book, market, outcome, player, _line, _price in rows:
+        eid = g["id"] if isinstance(g, dict) else g
+        seen.append((eid, book, market, outcome, player or "", ts))
+        pulls.add((eid, market, ts))
+    if not seen:
+        return 0
+    _v20_ensure(con)
+    con.executemany("insert or replace into v20_seen values(?,?,?,?,?,?)", seen)
+    con.executemany("insert or replace into v20_pull values(?,?,?)", list(pulls))
+    return len(seen)
+
+
+def _v20_live(con, event_id, market=None, player=None):
+    """last_quote rows that were present in the most recent pull of their event+market."""
+    q = """select q.event_id, q.book, q.market, q.outcome, q.player, q.line, q.price, q.ts from last_quote q
+           join v20_seen s on s.event_id=q.event_id and s.book=q.book and s.market=q.market and s.outcome=q.outcome
+                and s.player=q.player
+           join v20_pull p on p.event_id=q.event_id and p.market=q.market
+           where q.event_id=? and s.ts>=p.ts and q.price>1"""
+    args = [event_id]
+    if market is not None:
+        q += " and q.market=?"
+        args.append(market)
+    if player is not None:
+        q += " and q.player=?"
+        args.append(player or "")
+    return [dict(r) for r in con.execute(q, args)]
+
+
+def _v20_two_way(a, b):
+    ia, ib = 1.0 / float(a), 1.0 / float(b)
+    return ia / (ia + ib)
+
+
+def _v20_quote_check(live, row):
+    """None when the DK/FD quote is on the board with a normal two-sided market, else a short reason."""
+    bk, out, mk = row["book"], row["outcome"], row["market"]
+    mine = [q for q in live if q["book"] == bk and q["outcome"] == out]
+    if not mine:
+        return f"quote no longer on the board at {bk}"
+    m = mine[0]
+    if abs(float(m["price"]) - float(row["price"])) > 1e-9:
+        return f"price changed at {bk}"
+    sides = {q["outcome"] for q in live if q["book"] == bk}
+    if len(sides) == 3 and mk == "h2h":
+        return None                                                    # soccer 1X2: no two-way check
+    others = [q for q in live if q["book"] == bk and q["outcome"] != out]
+    if len(others) != 1:
+        return f"one-sided quote at {bk}"
+    o = others[0]
+    if m["line"] is not None or o["line"] is not None:
+        if m["line"] is None or o["line"] is None:
+            return f"split quote at {bk}"
+        want = -float(m["line"]) if mk == "spreads" else float(m["line"])
+        if abs(float(o["line"]) - want) > 1e-9:
+            return f"split-line quote at {bk}"
+    hold = 1.0 / float(m["price"]) + 1.0 / float(o["price"])
+    if not (V20_HOLD[0] <= hold <= V20_HOLD[1]):
+        return f"odd margin at {bk} ({hold:.3f})"
+    return None
+
+
+# ---------------------------------------------------------------- 2) full bias, shrunk
+def _v20_junk(stop):
+    s = str(stop or "")
+    if s.startswith("v2 dirty"):
+        return True
+    if s.startswith("unavailable"):
+        return not ("fair haircut" in s or "soft book led" in s)
+    return False
+
+
+def _v20_cand_rows(con):
+    if not _v20_has(con, "candidates"):
+        return []
+    cols = {r[1] for r in con.execute("pragma table_info(candidates)")}
+    if "result" not in cols:
+        return []
+    rows = con.execute("""select sport, market, coalesce(player,'') player, book, fair, ev, price, first_price, first_ts,
+                          commence, stop, coalesce(tags,'') tags, coalesce(line_adj,0) line_adj, result
+                          from candidates where result in ('W','L') and fair>0 and fair<1""").fetchall()
+    return [dict(r) for r in rows if not _v20_junk(r["stop"])]
+
+
+def _v20_group(sport, player):
+    return f"{sport} {'props' if player else 'game lines'}"
+
+
+def _v20_bias_from(sums):
+    """sums: {group: [sum(hit - fair), n]} incl. 'all' -> {group: (shrunk bias, n, raw bias or None)}."""
+    s_all, n_all = sums.get("all", [0.0, 0])
+    b_all = (s_all + V20_BIAS_PRIOR_N * V20_BIAS_PRIOR) / (n_all + V20_BIAS_PRIOR_N)
+    out = {"all": (b_all, n_all, (s_all / n_all) if n_all else None)}
+    for g, (s, n) in sums.items():
+        if g != "all":
+            out[g] = ((s + V20_BIAS_PRIOR_N * b_all) / (n + V20_BIAS_PRIOR_N), n, (s / n) if n else None)
+    return out
+
+
+def _v20_bias_table(con):
+    sums = {"all": [0.0, 0]}
+    for r in _v20_cand_rows(con):
+        d = (r["result"] == "W") - float(r["fair"])
+        for g in ("all", _v20_group(r["sport"], r["player"])):
+            a = sums.setdefault(g, [0.0, 0])
+            a[0] += d
+            a[1] += 1
+    return _v20_bias_from(sums)
+
+
+def _v20_bias_for(tbl, sport, player):
+    """Probability to ADD to fair (zero or negative: fair is never raised)."""
+    g = tbl.get(_v20_group(sport, player)) or tbl.get("all") or (V20_BIAS_PRIOR, 0, None)
+    return max(-V20_BIAS_CAP, min(0.0, float(g[0])))
+
+
+def _v20_bias(con):
+    if _v20_time.time() - _V20["bias_ts"] > 3600 or not _V20["bias"]:
+        try:
+            _V20["bias"] = _v20_bias_table(con)
+        except Exception as e:                                         # noqa: BLE001
+            _V20["err"] = f"bias table failed: {str(e)[:120]}"
+            _V20["bias"] = _V20["bias"] or _v20_bias_from({"all": [0.0, 0]})
+        _V20["bias_ts"] = _v20_time.time()
+    return _V20["bias"]
+
+
+# ---------------------------------------------------------------- 3) news window
+def _v20_nick(s):
+    n = _v20_re.sub(r"[^a-z ]", "", str(s).lower()).split()
+    return n[-1] if n else ""
+
+
+def _v20_norm(s):
+    try:
+        return _pnorm(s)                                               # the desk's own player normaliser
+    except Exception:                                                  # noqa: BLE001
+        return _v20_re.sub(r"[^a-z]", "", str(s or "").lower())
+
+
+def _v20_fresh_news(con, now, cache_sec=20):
+    """{event_id: [(team nick, out player norm, out player, ts)]} for Outs first seen inside the news window."""
+    t0, cached = _V20["news_cache"]
+    if _v20_time.time() - t0 < cache_sec:
+        return cached
+    out = {}
+    lo = (now - _v20_td(days=1)).strftime("%Y-%m-%d")
+    try:
+        rows = con.execute("select k, v from meta where k like 'news:%' and v>=?", (lo,)).fetchall()
+    except Exception:                                                  # noqa: BLE001
+        rows = []
+    for r in rows:
+        parts = str(r[0]).split(":", 2)
+        ts = _v20_ts(r[1])
+        if len(parts) != 3 or ts is None:
+            continue
+        age = (now - ts).total_seconds() / 60.0
+        if age < -1 or age > V20_NEWS_WINDOW_MIN:
+            continue
+        eid, player = parts[1], parts[2]
+        team = None
+        try:
+            t = con.execute("select team from news_snap where player=? order by ts desc limit 1", (player,)).fetchone()
+            team = t[0] if t else None
+        except Exception:                                              # noqa: BLE001
+            team = None
+        out.setdefault(eid, []).append((_v20_nick(team) if team else "", _v20_norm(player), player, ts))
+    _V20["news_cache"] = (_v20_time.time(), out)
+    return out
+
+
+def _v20_team_of(con, sport, player):
+    try:
+        r = con.execute("select team from player_team where sport=? and player_norm=?", (sport, _v20_norm(player))).fetchone()
+        return _v20_nick(r[0]) if r and r[0] else ""
+    except Exception:                                                  # noqa: BLE001
+        return ""
+
+
+def _v20_is_news(con, news, sport, event_id, player):
+    outs = news.get(event_id)
+    if not outs:
+        return False
+    if not player:
+        return True                                                    # a game line in a game with a fresh Out
+    pn = _v20_norm(player)
+    tn = _v20_team_of(con, sport, player)
+    return bool(tn) and any(nick and nick == tn and pn != onorm for nick, onorm, _p, _t in outs)
+
+
+# ---------------------------------------------------------------- 4) the price-edge filter
+def _v20_judge(con, jl, now, row, tbl, news):
+    """-> (reason or None, info). info carries raw/adjusted fair for the log."""
+    sport, market, player = row["sport"], row["market"], row.get("player") or ""
+    info = {"news": 0, "raw": float(row["fair"]), "bias": 0.0, "adj": float(row["fair"]), "ev": float(row["ev"]), "mins": None}
+    if sport not in V20_SPORTS:
+        return f"v2 market: {sport} price edges are paused", info
+    ct = _v20_ts(row["commence"])
+    mins = (ct - now).total_seconds() / 60.0 if ct else None
+    info["mins"] = mins
+    is_news = _v20_is_news(con, news, sport, row["event_id"], player)
+    info["news"] = int(is_news)
+    if row.get("line_adj"):
+        return "v2 dirty: translated line", info
+    tags = str(row.get("activity") or "")
+    bad = next((t for t in (V20_DIRTY_NEWS if is_news else V20_DIRTY) if t in tags), None)
+    if bad:
+        return f"v2 dirty: {bad.lower()}", info
+    live = _v20_live(con, row["event_id"], market, player)
+    why = _v20_quote_check(live, row)
+    if why:
+        return f"v2 dirty: {why}", info
+    three_way = market == "h2h" and len({q["outcome"] for q in live}) == 3
+    if market != "spreads" and not three_way:
+        wmap = None
+        if player:
+            try:
+                wmap = jl.learned_book_weights(con, sport, market) or None
+            except Exception:                                          # noqa: BLE001
+                wmap = None
+        f_live, n_live = jl._consensus_fair(live, row["outcome"], row["line"], row["book"], wmap)
+        if player and (f_live is None or n_live < V20_MIN_BOOKS):
+            return f"v2 dirty: only {n_live} live two-way books at this line", info
+        if f_live is not None:
+            info["raw"] = float(f_live)
+    elif player:
+        return "v2 dirty: no multi-book fair for this prop", info
+    if mins is not None and mins < V20_LATE_MIN and not is_news:
+        return f"v2 late: {mins:.0f} min to start and no fresh Out", info
+    b = _v20_bias_for(tbl, sport, player)
+    info["bias"] = b
+    info["adj"] = min(max(info["raw"] + b, 0.01), 0.99)
+    info["ev"] = float(row["price"]) * info["adj"] - 1.0
+    if info["ev"] < float(getattr(jl, "PRICE_EDGE_MIN", 0.015)):
+        return (f"v2 bias: fair {info['raw']:.1%} less {-b * 100:.1f}pp leaves EV {info['ev']:+.1%}"), info
+    return None, info
+
+
+def _v20_filter(con, jl, now, out, before):
+    _v20_ensure(con)
+    tbl = _v20_bias(con)
+    news = _v20_fresh_news(con, now)
+    keep = []
+    for row in out:
+        key = (row["event_id"], row["market"], row["outcome"], row.get("player") or "")
+        reason, info = _v20_judge(con, jl, now, row, tbl, news)
+        cls = None
+        if reason:
+            cls = _v20_re.sub(r"(?<![a-z])[-+]?\d+(\.\d+)?(%|pp)?", "#", reason)[:60]
+            if cls.startswith("v2 bias"):
+                cls = "v2 bias"
+        _V20["edge_state"][key + (row["book"],)] = cls                # one entry per edge, latest verdict (not one per scan)
+        if reason:
+            _V20["last_stop"] = (f"{now.astimezone(_V20_ET).strftime('%b %d %I:%M %p ET')} {row.get('player') or row['market']} "
+                                 f"{row['outcome']} {row['book']} {row['price']}: {reason}")
+            con.execute("delete from value_edges where event_id=? and market=? and outcome=? and player=? and book=?",
+                        key + (row["book"],))
+            con.execute("""delete from bets where id>? and paper=1 and event_id=? and market=? and selection=?
+                           and coalesce(player,'')=? and note like 'price edge%'""", (before,) + key)
+            if _v20_has(con, "candidates"):
+                con.execute("""update candidates set stop=? where event_id=? and market=? and outcome=? and player=?
+                               and book=?""", (reason[:200],) + key + (row["book"],))
+            continue
+        row = dict(row, fair=round(info["adj"], 4), ev=round(info["ev"], 4), v20_news=info["news"], v20_raw_fair=info["raw"])
+        keep.append(row)
+        con.execute("""update value_edges set fair=?, ev=? where event_id=? and market=? and outcome=? and player=?
+                       and book=?""", (row["fair"], row["ev"]) + key + (row["book"],))
+        b = con.execute("""select id from bets where id>? and paper=1 and event_id=? and market=? and selection=?
+                           and coalesce(player,'')=? and note like 'price edge%'""", (before,) + key).fetchone()
+        if b:
+            try:
+                con.execute("update bets set model_prob=?, fair_prob=?, edge=? where id=?",
+                            (row["fair"], row["fair"], row["ev"], b[0]))
+            except Exception:                                          # noqa: BLE001
+                con.execute("update bets set model_prob=? where id=?", (row["fair"], b[0]))
+            con.execute("""insert or replace into v20_log(bet_id, ts, event_id, sport, commence, market, player, outcome,
+                           book, line, price, raw_fair, bias, adj_fair, adj_ev, mins, news, kind)
+                           values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        (b[0], _v20_iso(now), row["event_id"], row["sport"], row["commence"], row["market"], key[3],
+                         row["outcome"], row["book"], row["line"], row["price"], round(info["raw"], 4), round(info["bias"], 4),
+                         row["fair"], row["ev"], info["mins"], info["news"], "news" if info["news"] else "price"))
+    n_new = con.execute("select count(*) from bets where id>? and paper=1 and note like 'price edge%'", (before,)).fetchone()[0]
+    return keep, n_new
+
+
+def _v20_wrap_price():
+    jl = _v20_sys.modules.get("jerry_live")
+    if jl is None or getattr(jl, "_v20_price", False) or not hasattr(jl, "price_edges"):
+        return bool(jl is not None and getattr(jl, "_v20_price", False))
+    orig = jl.price_edges
+
+    def price_edges(con, now):
+        if not V20_ON:
+            return orig(con, now)
+        before = con.execute("select coalesce(max(id),0) from bets").fetchone()[0]
+        out, n = orig(con, now)
+        try:
+            return _v20_filter(con, jl, now, out, before)
+        except Exception as e:                                         # noqa: BLE001
+            # fail closed: if the v2.0 rules cannot run, nothing is flagged or logged from this scan
+            _V20["err"] = f"{_v20_iso(now)} filter failed, scan dropped: {str(e)[:160]}"
+            try:
+                con.execute("delete from bets where id>? and paper=1 and note like 'price edge%'", (before,))
+                con.execute("delete from value_edges where event_id in (select event_id from events where commence>?)",
+                            (now.isoformat(timespec="seconds"),))
+            except Exception:                                          # noqa: BLE001
+                pass
+            return [], 0
+
+    jl.price_edges, jl._v20_price = price_edges, True
+    return True
+
+
+# ---------------------------------------------------------------- 5) news: faster scan, follow-up pull, line-gap bets
+def _v20_median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0
+
+
+def _v20_news_gap(con, now, tg=None):
+    """A teammate's prop where 3+ other books now sit at a different line and DK/FD has not moved: log a news paper bet
+    on the stale side (Over when the market moved up, Under when it moved down)."""
+    _v20_ensure(con)
+    jl = _v20_sys.modules.get("jerry_live")
+    made = 0
+    for eid, outs in _v20_fresh_news(con, now, cache_sec=0).items():
+        ev = con.execute("select event_id, sport, home, away, commence from events where event_id=?", (eid,)).fetchone()
+        if not ev or ev["sport"] not in V20_SPORTS:
+            continue
+        ct = _v20_ts(ev["commence"])
+        if ct is None or (ct - now).total_seconds() < 180:
+            continue
+        by = {}
+        for q in _v20_live(con, eid):
+            if q["player"]:
+                by.setdefault((q["market"], q["player"]), {}).setdefault(q["book"], {})[q["outcome"]] = q
+        for (market, player), books in by.items():
+            if not _v20_is_news(con, {eid: outs}, ev["sport"], eid, player):
+                continue
+            others = {}
+            for bk, s in books.items():
+                o, u = s.get("Over"), s.get("Under")
+                if bk in V20_CT or not o or not u or o["line"] is None or u["line"] is None:
+                    continue
+                if abs(float(o["line"]) - float(u["line"])) > 1e-9:
+                    continue
+                others[bk] = (float(o["line"]), _v20_two_way(o["price"], u["price"]))
+            for bk in V20_CT:
+                s = books.get(bk) or {}
+                o, u = s.get("Over"), s.get("Under")
+                if not o or not u or o["line"] is None or u["line"] is None or abs(float(o["line"]) - float(u["line"])) > 1e-9:
+                    continue
+                hold = 1.0 / float(o["price"]) + 1.0 / float(u["price"])
+                if not (V20_HOLD[0] <= hold <= V20_HOLD[1]):
+                    continue
+                L_ = float(o["line"])
+                up = [v for v in others.values() if v[0] > L_ + 1e-9]
+                dn = [v for v in others.values() if v[0] < L_ - 1e-9]
+                same = len(others) - len(up) - len(dn)
+                if len(up) >= V20_GAP_BOOKS and len(up) > same + len(dn):
+                    side, q, moved = "Over", o, up
+                    fair_lb = _v20_median([p for _l, p in up])                 # P(over the HIGHER line): a floor
+                elif len(dn) >= V20_GAP_BOOKS and len(dn) > same + len(up):
+                    side, q, moved = "Under", u, dn
+                    fair_lb = 1.0 - _v20_median([p for _l, p in dn])           # P(under the LOWER line): a floor
+                else:
+                    continue
+                if con.execute("""select 1 from bets where paper=1 and event_id=? and market=? and selection=? and
+                                  coalesce(player,'')=? and note like 'price edge%'""", (eid, market, side, player)).fetchone():
+                    continue
+                their = _v20_median([l for l, _p in moved])
+                who = ", ".join(sorted({p for _n, _pn, p, _t in outs}))[:60]
+                note = (f"price edge (news line gap) {len(moved)} books at {their:g} vs {L_:g} at {bk} after {who} ruled out")
+                mins = (ct - now).total_seconds() / 60.0
+                con.execute("""insert into bets(placed_ts, sport, event_id, game, commence, market, selection, player, line, price,
+                               book, stake, model_prob, note, paper) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)""",
+                            (now.isoformat(timespec="seconds"), ev["sport"], eid, f"{ev['away']} @ {ev['home']}", ev["commence"],
+                             market, side, player, L_, float(q["price"]), bk, 1.0, round(fair_lb, 4), note[:300]))
+                bid = con.execute("select last_insert_rowid()").fetchone()[0]
+                try:
+                    ver = jl.model_version(ev["sport"], market, "price") if jl else None
+                    con.execute("""update bets set evidence_kind='price', sharp_flag='NEWS', model_version=?, hours_to_start=?,
+                                   fair_prob=? where id=?""", (ver, round(mins / 60.0, 2), round(fair_lb, 4), bid))
+                except Exception:                                      # noqa: BLE001
+                    pass
+                con.execute("""insert or replace into v20_log(bet_id, ts, event_id, sport, commence, market, player, outcome,
+                               book, line, price, raw_fair, bias, adj_fair, adj_ev, mins, news, kind)
+                               values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,'news')""",
+                            (bid, _v20_iso(now), eid, ev["sport"], ev["commence"], market, player, side, bk, L_,
+                             float(q["price"]), round(fair_lb, 4), 0.0, round(fair_lb, 4), None, mins))
+                made += 1
+                if tg:
+                    try:
+                        tg(f"KRONOS NEWS EDGE (paper, unproven)\n{player} {side} {L_:g} {market.replace('player_', '').replace('_', ' ')} "
+                           f"at {'DraftKings' if bk == 'draftkings' else 'FanDuel'} {float(q['price']):.2f}\n"
+                           f"{len(moved)} other books are now at {their:g} after {who} was ruled out.\n"
+                           f"{ev['away']} @ {ev['home']}, starts in {mins:.0f} min. Check the price is still there before betting.")
+                    except Exception:                                  # noqa: BLE001
+                        pass
+    if made:
+        con.commit()
+    _V20["gap"] += made
+    return made
+
+
+def _v20_followups(con, now):
+    """One more prop pull 5-10 minutes after a fresh Out, to catch books that moved late while DK/FD stayed put."""
+    ke = _v20_sys.modules.get("kronos_edge")
+    m = _v20_sys.modules.get("__main__")
+    sports = getattr(m, "SPORTS", None)
+    if ke is None or not sports:
+        return 0
+    n = 0
+    day = now.strftime("%Y%m%d")
+    for eid, outs in _v20_fresh_news(con, now, cache_sec=0).items():
+        age = max((now - t).total_seconds() / 60.0 for _n, _pn, _p, t in outs)
+        if not (V20_FOLLOWUP_MIN[0] <= age <= V20_FOLLOWUP_MIN[1]):
+            continue
+        k = f"v20_fu:{eid}"
+        last = con.execute("select v from meta where k=?", (k,)).fetchone()
+        lt = _v20_ts(last[0]) if last else None
+        if lt and (now - lt).total_seconds() < 20 * 60:
+            continue
+        ev = con.execute("select sport, commence from events where event_id=?", (eid,)).fetchone()
+        ct = _v20_ts(ev["commence"]) if ev else None
+        if not ev or ev["sport"] not in V20_SPORTS or ct is None or (ct - now).total_seconds() < 300:
+            continue
+        used = int((con.execute("select v from meta where k=?", (f"news_pulls:{day}",)).fetchone() or [0])[0] or 0)
+        if used >= V20_NEWS_PULLS_DAY:
+            continue
+        props = ",".join((sports.get(ev["sport"]) or {}).get("props", []))
+        if not props:
+            continue
+        con.execute("insert or replace into meta(k,v) values(?,?)", (k, _v20_iso(now)))
+        con.execute("insert or replace into meta(k,v) values(?,?)", (f"news_pulls:{day}", str(used + 1)))
+        con.commit()
+        try:
+            ke.pull_event(con, ev["sport"], eid, props, label="news-props", now=now)
+            n += 1
+        except Exception as e:                                         # noqa: BLE001
+            _V20["news"] = f"follow-up pull failed: {str(e)[:100]}"
+    _V20["followups"] += n
+    return n
+
+
+def _v20_news_tick():
+    now = _v20_dt.now(_V20_UTC)
+    ke = _v20_sys.modules.get("kronos_edge")
+    if ke is None:
+        return
+    c = _v20_db()
+    try:
+        hi = _v20_iso(now + _v20_td(hours=4))
+        ph = ",".join("?" * len(V20_SPORTS))
+        if not c.execute(f"select 1 from events where sport in ({ph}) and commence>? and commence<? limit 1",
+                         (*V20_SPORTS, _v20_iso(now), hi)).fetchone():
+            _V20["news"] = f"{now.astimezone(_V20_ET).strftime('%I:%M %p ET')} idle: no NFL/NBA game inside 4 hours"
+            return
+        ke.ensure(c)
+        rep = ke.news_scan(c, tg=_tg_out)
+        fu = _v20_followups(c, now)
+        gap = _v20_news_gap(c, now, tg=_tg_out)
+        _V20["news_ticks"] += 1
+        _V20["news"] = (f"{now.astimezone(_V20_ET).strftime('%I:%M %p ET')} scan {_v20_json.dumps(rep)[:160]} | "
+                        f"follow-up pulls {fu} | line-gap bets {gap}")
+    finally:
+        c.close()
+
+
+# ---------------------------------------------------------------- 6) market-close CLV, scores, gate
+def _v20_close_fair(con, event_id, market, player, outcome, line, commence):
+    """Median no-vig closing probability for this side across books still quoting the bet's line. -> (fair, n books)."""
+    last = {}
+    for t in con.execute("""select book, outcome, line, price from ticks where event_id=? and market=? and player=?
+                            and is_close=1 and ts<=? order by ts""", (event_id, market, player or "", commence)):
+        if t["price"] and float(t["price"]) > 1:
+            last[(t["book"], t["outcome"])] = (t["line"], float(t["price"]))
+    fairs = []
+    for bk in {b for b, _o in last}:
+        sides = {o: v for (b, o), v in last.items() if b == bk}
+        if outcome not in sides or len(sides) != 2:
+            continue
+        me = sides[outcome]
+        other = next(v for o, v in sides.items() if o != outcome)
+        if line is not None:
+            if me[0] is None or abs(float(me[0]) - float(line)) > 1e-9:
+                continue
+            want = -float(line) if market == "spreads" else float(line)
+            if other[0] is None or abs(float(other[0]) - want) > 1e-9:
+                continue
+        fairs.append(_v20_two_way(me[1], other[1]))
+    if len(fairs) < 3:
+        return None, len(fairs)
+    return _v20_median(fairs), len(fairs)
+
+
+def _v20_close_fill(con, now):
+    _v20_ensure(con)
+    lo = _v20_iso(now - _v20_td(days=4))
+    rows = con.execute("""select l.bet_id, l.event_id, l.market, l.player, l.outcome, l.line, l.price, l.commence, l.close_n,
+                          b.clv_pp, b.clv_valid from v20_log l join bets b on b.id=l.bet_id
+                          where l.clv is null and l.commence<? and l.commence>?""", (_v20_iso(now - _v20_td(minutes=10)), lo)).fetchall()
+    n = 0
+    for r in rows:
+        f, k = _v20_close_fair(con, r["event_id"], r["market"], r["player"], r["outcome"], r["line"], r["commence"])
+        if f is not None:
+            con.execute("update v20_log set close_fair=?, close_n=?, clv=?, clv_src='market close' where bet_id=?",
+                        (round(f, 4), k, round(f - 1.0 / float(r["price"]), 4), r["bet_id"]))
+            n += 1
+        elif r["clv_pp"] is not None and r["clv_valid"]:
+            con.execute("update v20_log set close_n=?, clv=?, clv_src='sharp close (line moved)' where bet_id=?",
+                        (k, round(float(r["clv_pp"]) / 100.0, 4), r["bet_id"]))
+            n += 1
+        elif r["close_n"] is None:
+            con.execute("update v20_log set close_n=? where bet_id=?", (k, r["bet_id"]))
+    con.commit()
+    return n
+
+
+def _v20_scores(con):
+    """{(sport, family, kind): stats} for kind in price/news/all, from bets flagged under v2.0 only."""
+    _v20_ensure(con)
+    out = {}
+    rows = con.execute("""select l.sport, l.market, l.kind, l.adj_fair, l.clv, b.result, b.pnl, b.stake
+                          from v20_log l join bets b on b.id=l.bet_id""").fetchall()
+    for r in rows:
+        for kind in (r["kind"], "all"):
+            a = out.setdefault((r["sport"], _v20_fam(r["market"]), kind),
+                               {"n": 0, "w": 0, "l": 0, "pnl": 0.0, "st": 0.0, "clv": [], "resid": [], "var": 0.0})
+            a["n"] += 1
+            if r["result"] in ("W", "L", "P"):
+                a["w"] += r["result"] == "W"
+                a["l"] += r["result"] == "L"
+                a["pnl"] += float(r["pnl"] or 0)
+                a["st"] += float(r["stake"] or 0)
+                if r["result"] in ("W", "L") and r["adj_fair"] and r["kind"] == "price":
+                    a["resid"].append((r["result"] == "W") - float(r["adj_fair"]))
+                    a["var"] += float(r["adj_fair"]) * (1 - float(r["adj_fair"]))
+            if r["clv"] is not None and r["result"] != "V":
+                a["clv"].append(float(r["clv"]))
+    for a in out.values():
+        n = len(a["clv"])
+        a["n_clv"] = n
+        a["clv_mean"] = sum(a["clv"]) / n if n else None
+        a["z"] = None
+        if n >= 2:
+            sd = _v20_math.sqrt(sum((x - a["clv_mean"]) ** 2 for x in a["clv"]) / (n - 1))
+            a["z"] = a["clv_mean"] / (sd / _v20_math.sqrt(n)) if sd > 0 else 0.0
+        a["roi"] = a["pnl"] / a["st"] if a["st"] else None
+        a["graded"] = a["w"] + a["l"]
+        a["pass"] = bool(n >= V20_GATE_N and a["z"] is not None and a["z"] >= V20_GATE_Z and a["roi"] is not None and a["roi"] > 0)
+    return out
+
+
+def _v20_score_line(k, a):
+    clv = f"{a['clv_mean'] * 100:+.2f}pp (z {a['z']:+.1f})" if a.get("z") is not None else "n/a"
+    roi = f"{a['roi']:+.1%}" if a.get("roi") is not None else "n/a"
+    cal = ""
+    if len(a["resid"]) >= 20:
+        d = sum(a["resid"]) / len(a["resid"])
+        se = _v20_math.sqrt(a["var"]) / len(a["resid"])
+        cal = f" | hit minus adjusted fair {d * 100:+.1f}pp ± {se * 100:.1f}"
+    return (f"    {k[0]} {k[1]} [{k[2]}]: {a['n']} logged | {a['w']}-{a['l']} | {a['pnl']:+.2f}u | ROI {roi} | "
+            f"market-close CLV {clv} on {a['n_clv']}/{V20_GATE_N}{cal} | {'PASSES THE GATE' if a['pass'] else 'paper'}")
+
+
+def _v20_wrap_fix():
+    kf = _v20_sys.modules.get("kronos_fix")
+    if kf is None or getattr(kf, "_v20", False):
+        return bool(kf is not None and getattr(kf, "_v20", False))
+    orig_gate, orig_call = kf.gate_groups, kf.call_reply
+
+    def gate_groups(con, force=False):
+        out = orig_gate(con, force)
+        if not V20_ON:
+            return out
+        try:
+            sc = _v20_scores(con)
+        except Exception as e:                                         # noqa: BLE001
+            sc = {}
+            _V20["err"] = f"gate scores failed: {str(e)[:120]}"
+        for k, gi in out.items():
+            m = _v20_re.match(r"^(\S+) (.+) \(price edge.*\)$", k)
+            if not m:
+                continue
+            a = sc.get((m.group(1), m.group(2), "all"))
+            if not (a and a["pass"]):
+                gi["tier"] = "PAPER"
+                gi["why"] = ("v2.0 gate: " + (f"{a['n_clv']}/{V20_GATE_N} v2.0 bets with a close, "
+                             f"CLV z {a['z']:+.1f}" if a and a.get("z") is not None else f"0/{V20_GATE_N} v2.0 bets with a close")
+                             + f" (needs {V20_GATE_N}+, z >= {V20_GATE_Z:g}, ROI above 0)")
+        return out
+
+    def call_reply(con, txt, now=None):
+        lines = [l.strip() for l in str(txt).splitlines() if l.strip()]
+        if len(lines) <= 1:
+            return orig_call(con, txt, now)
+        outs = []
+        for l in lines:
+            if not _v20_re.match(r"^/?call\b", l, _v20_re.I):
+                l = "call " + l
+            try:
+                outs.append(orig_call(con, l, now))
+            except Exception as e:                                     # noqa: BLE001
+                outs.append(f"'{l[:50]}': not logged ({str(e)[:60]})")
+        return "\n\n".join(outs)
+
+    kf.gate_groups, kf.call_reply, kf._v20 = gate_groups, call_reply, True
+    try:
+        kf._GATE["ts"] = 0.0                                          # drop the cached pre-v2.0 gate
+    except Exception:                                                  # noqa: BLE001
+        pass
+    return True
+
+
+# ---------------------------------------------------------------- 7) boosts: stored and graded
+def _v20_boost_log(con, text, now=None):
+    ke, kf = _v20_sys.modules.get("kronos_edge"), _v20_sys.modules.get("kronos_fix")
+    now = now or _v20_dt.now(_V20_UTC)
+    body = _v20_re.sub(r"^/?boost\s*", "", str(text).strip(), flags=_v20_re.I)
+    toks = body.split()
+    if ke is None or not toks:
+        return None
+    odds = ke._parse_odds(toks[-1])
+    if odds is None:
+        return None
+    legs_txt = [l.strip() for l in _v20_re.split(r"\s\+\s|\s&\s|\n", " ".join(toks[:-1])) if l.strip()]
+    legs, p = [], 1.0
+    for l in legs_txt:
+        r = ke.price_leg(con, l, now)
+        if not r.get("ok"):
+            return None
+        call = None
+        if kf is not None:
+            try:
+                call, _err = kf.parse_call(con, f"call {l} 2.00", now)
+            except Exception:                                          # noqa: BLE001
+                call = None
+        legs.append({"text": l, "fair": r["fair"], "desc": r.get("desc"), "call": call})
+        p *= float(r["fair"])
+    _v20_ensure(con)
+    ev = p * odds - 1.0
+    con.execute("insert into v20_boosts(ts, raw, odds, fair, ev, legs) values(?,?,?,?,?,?)",
+                (_v20_iso(now), str(text)[:300], odds, round(p, 4), round(ev, 4), _v20_json.dumps(legs, default=str)))
+    bid = con.execute("select last_insert_rowid()").fetchone()[0]
+    con.commit()
+    return bid, ev
+
+
+def _v20_boost_grade(con, now):
+    _v20_ensure(con)
+    n, nfl = 0, None
+    for b in con.execute("select * from v20_boosts where result='pending'").fetchall():
+        try:
+            legs = _v20_json.loads(b["legs"] or "[]")
+        except Exception:                                              # noqa: BLE001
+            legs = []
+        age_h = (now - (_v20_ts(b["ts"]) or now)).total_seconds() / 3600.0
+        res = []
+        for lg in legs:
+            c = lg.get("call")
+            if not c:
+                res.append("manual")
+                continue
+            ev = con.execute("select event_id, commence, home, away from events where event_id=?", (c["event_id"],)).fetchone()
+            if not ev:
+                res.append("manual")
+                continue
+            side, line = c["selection"], c["line"]
+            if str(c["market"]).endswith("anytime_td") or str(c["market"]).endswith("scorer_anytime"):
+                side, line = "Over", 0.5
+            try:
+                if c["sport"] == "NFL" and c.get("player") and nfl is None:
+                    nfl = _nfl_data(con, now)[0]
+                r = settle(con, c["sport"], ev, c["market"], side, c.get("player") or "", line, now, nfl)
+            except Exception:                                          # noqa: BLE001
+                r = None
+            res.append(r[0] if r and r[0] else None)
+        if not res or any(x is None for x in res):
+            if age_h > 96:
+                con.execute("update v20_boosts set result='manual', graded_ts=? where id=?", (_v20_iso(now), b["id"]))
+            continue
+        if "manual" in res:
+            out, pnl = "manual", None
+        elif "L" in res:
+            out, pnl = "L", -1.0
+        elif all(x == "W" for x in res):
+            out, pnl = "W", float(b["odds"]) - 1.0
+        else:
+            out, pnl = "V", 0.0                                        # a push or a void leg: stake back
+        con.execute("update v20_boosts set result=?, pnl=?, graded_ts=? where id=?", (out, pnl, _v20_iso(now), b["id"]))
+        n += 1
+    con.commit()
+    return n
+
+
+def _v20_boost_lines(con):
+    _v20_ensure(con)
+    rows = con.execute("select ev, result, pnl from v20_boosts").fetchall()
+    if not rows:
+        return ["    none logged yet. Send: boost Josh Allen over 249.5 pass yds 2.10"]
+    out = []
+    for name, sel in (("+EV (3%+ over fair)", lambda r: r["ev"] is not None and r["ev"] >= 0.03),
+                      ("the rest", lambda r: not (r["ev"] is not None and r["ev"] >= 0.03))):
+        g = [r for r in rows if sel(r)]
+        d = [r for r in g if r["result"] in ("W", "L")]
+        u = sum(float(r["pnl"] or 0) for r in d)
+        avg = sum(float(r["ev"] or 0) for r in g) / len(g) if g else 0.0
+        out.append(f"    {name}: {len(g)} logged, average EV {avg:+.1%} | {sum(r['result'] == 'W' for r in d)}-"
+                   f"{sum(r['result'] == 'L' for r in d)} | {u:+.2f}u | pending {sum(r['result'] == 'pending' for r in g)}")
+    return out
+
+
+def _v20_wrap_edge():
+    ke = _v20_sys.modules.get("kronos_edge")
+    if ke is None or getattr(ke, "_v20", False):
+        return bool(ke is not None and getattr(ke, "_v20", False))
+    orig_scan, orig_boost = ke.news_scan, ke.boost_reply
+
+    def news_scan(con, tg=None, now=None):
+        with _V20_NEWS_LOCK:                                           # the 10-minute loop and the 60-second loop never overlap
+            return orig_scan(con, tg=tg, now=now)
+
+    def boost_reply(con, text, now=None):
+        reply = orig_boost(con, text, now)
+        try:
+            rec = _v20_boost_log(con, text, now)
+            if rec:
+                reply += (f"\nLogged as boost #{rec[0]} ({'+EV: paper-traded' if rec[1] >= 0.03 else 'tracked'}); "
+                          "it is graded automatically.")
+        except Exception as e:                                         # noqa: BLE001
+            _V20["err"] = f"boost log failed: {str(e)[:120]}"
+        return reply
+
+    ke.news_scan, ke.boost_reply = news_scan, boost_reply
+    if V20_ON:
+        ke.NEWS_MAX_PULLS_DAY = V20_NEWS_PULLS_DAY
+        ke.ESPN = {k: v for k, v in ke.ESPN.items() if k in V20_SPORTS} or ke.ESPN
+    ke._v20 = True
+    return True
+
+
+# ---------------------------------------------------------------- 8) desk: record what each pull contained, slow the paused sports
+def _v20_patch_desk(g):
+    done = []
+    D = g.get("Desk")
+    if D is None or getattr(D, "_v20", False):
+        return done
+    _store0, _due0 = D.store, D._due
+
+    def store(self, con, sport, rows, now, is_close):
+        r = _store0(self, con, sport, rows, now, is_close)
+        try:
+            _v20_seen_write(con, rows, now)
+        except Exception as e:                                         # noqa: BLE001
+            _V20["err"] = f"seen write failed: {str(e)[:120]}"
+        return r
+
+    def _due(self, con, k, every_min, now):
+        if V20_ON and k.startswith("tape_") and k[5:] in V20_SLOW_SPORTS:
+            every_min = max(every_min, V20_SLOW_MIN)
+        return _due0(self, con, k, every_min, now)
+
+    D.store, D._due, D._v20 = store, _due, True
+    done.append("quote presence log")
+    done.append(f"{'/'.join(V20_SLOW_SPORTS)} game lines at most every {V20_SLOW_MIN} min")
+    slots = g.get("PROP_SLOTS_BY_SPORT")
+    if V20_ON and isinstance(slots, dict):
+        for sp in V20_NO_PROP_SPORTS:
+            slots[sp] = ()
+        done.append(f"{'/'.join(V20_NO_PROP_SPORTS)} prop pulls off")
+    return done
+
+
+# ---------------------------------------------------------------- 9) proof: walk-forward replay + the 4-6% bucket
+def _v20_first_mins(r):
+    a, b = _v20_ts(r["commence"]), _v20_ts(r["first_ts"])
+    if a is None or b is None:
+        return None
+    return min((a - b).total_seconds() / 60.0, 120.0)                  # an early sighting is logged at the 2-hour mark
+
+
+def _v20_stat(rows, fair_key="fair"):
+    n = len(rows)
+    if not n:
+        return "none"
+    w = sum(r["result"] == "W" for r in rows)
+    pnl = [((float(r["first_price"] or r["price"]) - 1.0) if r["result"] == "W" else -1.0) for r in rows]
+    m = sum(pnl) / n
+    se = _v20_math.sqrt(sum((x - m) ** 2 for x in pnl) / (n - 1)) / _v20_math.sqrt(n) if n > 1 else 0.0
+    f = sum(float(r[fair_key]) for r in rows) / n
+    return f"{w}/{n} hit ({w / n:.1%}) vs fair {f:.1%} | flat ROI {m:+.1%} ± {se:.1%}"
+
+
+def _v20_replay(con):
+    rows = [r for r in _v20_cand_rows(con) if r["price"] and float(r["first_price"] or r["price"]) > 1 and _v20_ts(r["commence"])]
+    if len(rows) < 50:
+        return [f"  replay: only {len(rows)} graded edges on file, needs 50+"]
+    rows.sort(key=lambda r: str(r["commence"]))
+    sums = {"all": [0.0, 0]}
+    stops, keep, i = {}, [], 0
+    while i < len(rows):
+        day = str(rows[i]["commence"])[:10]
+        j = i
+        while j < len(rows) and str(rows[j]["commence"])[:10] == day:
+            j += 1
+        tbl = _v20_bias_from(sums)                                     # only days BEFORE this one
+        for r in rows[i:j]:
+            price = float(r["first_price"] or r["price"])
+            mins = _v20_first_mins(r)
+            if r["sport"] not in V20_SPORTS:
+                why = "market paused"
+            elif r["line_adj"] or any(t in r["tags"] for t in V20_DIRTY):
+                why = "dirty row"
+            elif mins is not None and mins < V20_LATE_MIN:
+                why = "late flag"
+            else:
+                adj = float(r["fair"]) + _v20_bias_for(tbl, r["sport"], r["player"])
+                why = None if price * adj - 1.0 >= 0.015 else "bias"
+                if why is None:
+                    keep.append(dict(r, adj=adj))
+            if why:
+                stops[why] = stops.get(why, 0) + 1
+        for r in rows[i:j]:
+            d = (r["result"] == "W") - float(r["fair"])
+            for g_ in ("all", _v20_group(r["sport"], r["player"])):
+                a = sums.setdefault(g_, [0.0, 0])
+                a[0] += d
+                a[1] += 1
+        i = j
+    L_ = [f"  replay of the v2.0 rules over {len(rows)} graded edges, walk-forward (each day uses only earlier days' bias):",
+          f"    every edge as flagged before: {_v20_stat(rows)}",
+          f"    edges v2.0 would keep: {_v20_stat(keep, 'adj')}" if keep else "    edges v2.0 would keep: none",
+          "    stopped by: " + (", ".join(f"{k} {v}" for k, v in sorted(stops.items(), key=lambda kv: -kv[1])) or "nothing"),
+          "    (the ghost-quote and live-book checks cannot be replayed; they only apply to new flags)"]
+    return L_
+
+
+def _v20_audit(con):
+    rows = [r for r in _v20_cand_rows(con) if r["ev"] is not None and 0.04 <= float(r["ev"]) < 0.06]
+    if len(rows) < 30:
+        return [f"  4-6% bucket: only {len(rows)} graded rows"]
+    cuts = {}
+
+    def add(k, r):
+        cuts.setdefault(k, []).append(r)
+
+    for r in rows:
+        mins = _v20_first_mins(r)
+        add("timing: first seen " + ("under 60 min" if mins is not None and mins < 60 else "60 min or more" if mins is not None else "unknown"), r)
+        tag = next((t for t in V20_DIRTY if t in r["tags"]), None)
+        add("tag: " + (tag.lower() if tag else "clean"), r)
+        add("line: " + ("translated" if r["line_adj"] else "same line"), r)
+        add("books: " + ("consensus" if "CONSENSUS" in r["tags"] else "Pinnacle only"), r)
+        add(f"market: {r['sport']} {r['market'].replace('player_', '')}", r)
+        add(f"book: {r['book']}", r)
+        add("stop: " + str(r["stop"] or "").split(":")[0][:28], r)
+    L_ = [f"  4-6% bucket audit ({len(rows)} graded rows; overall {_v20_stat(rows)}):"]
+    for k, rs in sorted(cuts.items()):
+        if len(rs) >= 8:
+            L_.append(f"    {k}: {_v20_stat(rs)}")
+    return L_
+
+
+# ---------------------------------------------------------------- numbers layer: date gematria cannot earn weight
+_orig_number_scorecard_v20 = number_scorecard
+
+
+def number_scorecard(con):
+    out, eff = _orig_number_scorecard_v20(con)
+    if V20_ON:
+        eff.pop("date-gematria", None)
+        out = [ln + " | locked out in v2.0" if ln.strip().startswith("date-gematria:") else ln for ln in out]
+    return out, eff
+
+
+# ---------------------------------------------------------------- calls reminder
+def _v20_call_nudge(con, now):
+    if _v20_os.environ.get("V20_CALL_NUDGE", "1") == "0" or not _v20_has(con, "fix_calls"):
+        return None
+    et = now.astimezone(_V20_ET)
+    if et.hour < 11 or et.hour >= 20:
+        return None
+    day = et.strftime("%Y-%m-%d")
+    if (con.execute("select v from meta where k='v20_nudge_day'").fetchone() or [None])[0] == day:
+        return None
+    d0 = et.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(_V20_UTC)
+    if con.execute("select 1 from fix_calls where ts>=? limit 1", (_v20_iso(d0),)).fetchone():
+        return None
+    ph = ",".join("?" * len(V20_SPORTS))
+    n = con.execute(f"select count(*) from events where sport in ({ph}) and commence>? and commence<?",
+                    (*V20_SPORTS, _v20_iso(now), _v20_iso(d0 + _v20_td(hours=30)))).fetchone()[0]
+    if not n:
+        return None
+    con.execute("insert or replace into meta(k,v) values('v20_nudge_day', ?)", (day,))
+    con.commit()
+    total = con.execute("select count(*) from fix_calls").fetchone()[0]
+    msg = (f"KRONOS: no calls logged today ({total} all-time; the review needs 100 by Jan 11). {n} NFL/NBA games left today.\n"
+           "Paste your picks, one per line:\ncall Bears +3.5 1.84\ncall Josh Allen over 249.5 pass yds 1.87")
+    try:
+        _tg_out(msg)
+    except Exception:                                                  # noqa: BLE001
+        pass
+    _V20["nudge"] = day
+    return msg
+
+
+# ---------------------------------------------------------------- feed block
+def _v20_block():
+    if not V20_ON:
+        return f"\n\nFIX v2.0 ({V20}): OFF (FIX20=0)\n"
+    L_ = ["", "", f"FIX v2.0 ({V20}; CODE FROZEN until {V20_FREEZE_UNTIL}: no new signals, sports, price versions or tuning):",
+          f"  installed: {', '.join(k for k, v in _V20['installed'].items() if v) or 'starting'}"
+          + (f" | NOT installed: {', '.join(k for k, v in _V20['installed'].items() if not v)}" if not all(_V20['installed'].values()) else ""),
+          f"  desk: {_V20['desk']}"]
+    if _V20["err"]:
+        L_.append(f"  LAST ERROR: {_V20['err']}")
+    t = _V20["bias"]
+    if t:
+        L_.append("  fair-price bias subtracted from the final fair before an edge counts (replaces the v1.4 haircut, now off): " + ", ".join(
+            f"{g} {-v[0] * 100:.1f}pp (measured {('%+.1f' % (v[2] * 100)) if v[2] is not None else 'n/a'}pp, n {v[1]})"
+            for g, v in sorted(t.items(), key=lambda kv: -kv[1][1])))
+    es, stops = _V20["edge_state"], {}
+    for v in es.values():
+        if v:
+            stops[v] = stops.get(v, 0) + 1
+    st = "; ".join(f"{k} x{v}" for k, v in sorted(stops.items(), key=lambda kv: -kv[1])[:10]) or "none"
+    L_ += [f"  price edges since start: {len(es)} checked, {sum(v is None for v in es.values())} kept | stopped: {st}",
+           f"    last stop: {_V20['last_stop'] or 'none yet'}",
+           f"  news (every {V20_NEWS_POLL_SEC}s inside 4h of an NFL/NBA start, {V20_NEWS_PULLS_DAY} re-pulls a day): {_V20['news']} | "
+           f"ticks {_V20['news_ticks']}, follow-ups {_V20['followups']}, line-gap bets {_V20['gap']}"]
+    c = _v20_db()
+    try:
+        try:
+            sc = _v20_scores(c)
+            L_.append(f"  V2.0 SCOREBOARD (only bets flagged under these rules; gate = {V20_GATE_N}+ with a close, CLV z >= {V20_GATE_Z:g}, ROI above 0):")
+            L_ += [_v20_score_line(k, a) for k, a in sorted(sc.items())] or ["    no v2.0 bets logged yet"]
+        except Exception as e:                                         # noqa: BLE001
+            L_.append(f"  scoreboard failed: {str(e)[:120]}")
+        try:
+            n_calls = c.execute("select count(*) from fix_calls").fetchone()[0] if _v20_has(c, "fix_calls") else 0
+            L_.append(f"  calls logged: {n_calls}/100 by {V20_FREEZE_UNTIL} (paste several in one message, one per line)")
+            L_.append("  boosts:")
+            L_ += _v20_boost_lines(c)
+        except Exception as e:                                         # noqa: BLE001
+            L_.append(f"  calls/boosts failed: {str(e)[:120]}")
+    finally:
+        c.close()
+    L_ += _V20["replay"] + _V20["audit"]
+    return "\n".join(L_) + "\n"
+
+
+_orig_edge_block_v20 = _edge_block
+
+
+def _edge_block():
+    try:
+        return _v20_block() + _orig_edge_block_v20()
+    except Exception as _e:                                            # noqa: BLE001
+        return f"\n\nFIX v2.0: block failed ({str(_e)[:120]})\n" + _orig_edge_block_v20()
+
+
+# ---------------------------------------------------------------- loops
+def _v20_install():
+    g = getattr(_v20_sys.modules.get("__main__"), "__dict__", {})
+    if "Desk" in g and _V20["desk"] == "not patched yet" and globals().get("_V14", {}).get("desk") != "not patched yet":
+        try:
+            _V20["desk"] = ", ".join(_v20_patch_desk(g)) or "nothing to patch"
+        except Exception as e:                                         # noqa: BLE001
+            _V20["desk"] = f"patch failed: {str(e)[:150]}"
+    _V20["installed"] = {"price filter": _v20_wrap_price(), "gate + calls": _v20_wrap_fix(), "news + boosts": _v20_wrap_edge(),
+                         "desk": _V20["desk"] not in ("not patched yet",) and not _V20["desk"].startswith("patch failed")}
+    return all(_V20["installed"].values())
+
+
+def _v20_maintenance():
+    now = _v20_dt.now(_V20_UTC)
+    c = _v20_db()
+    try:
+        _v20_ensure(c)
+        for name, fn in (("close fill", _v20_close_fill), ("boost grade", _v20_boost_grade), ("call nudge", _v20_call_nudge)):
+            try:
+                fn(c, now)
+            except Exception as e:                                     # noqa: BLE001
+                _V20["err"] = f"{name} failed: {str(e)[:120]}"
+        try:
+            c.execute("delete from v20_seen where event_id in (select event_id from events where commence<?)",
+                      (_v20_iso(now - _v20_td(days=2)),))
+            c.execute("delete from v20_pull where event_id in (select event_id from events where commence<?)",
+                      (_v20_iso(now - _v20_td(days=2)),))
+            c.commit()
+        except Exception:                                              # noqa: BLE001
+            pass
+    finally:
+        c.close()
+
+
+def _v20_reports():
+    c = _v20_db()
+    try:
+        for key, fn in (("replay", _v20_replay), ("audit", _v20_audit)):
+            try:
+                _V20[key] = fn(c)
+            except Exception as e:                                     # noqa: BLE001
+                _V20[key] = [f"  {key} failed: {str(e)[:120]}"]
+        try:
+            _V20["bias"] = _v20_bias_table(c)
+            _V20["bias_ts"] = _v20_time.time()
+        except Exception:                                              # noqa: BLE001
+            pass
+    finally:
+        c.close()
+
+
+def _v20_loop():
+    for _ in range(240):                                               # modules and the desk register at start-up
+        try:
+            if _v20_install():
+                break
+        except Exception as e:                                         # noqa: BLE001
+            _V20["err"] = f"install failed: {str(e)[:150]}"
+        _v20_time.sleep(5)
+    print(f"[v2.0] installed: {_V20['installed']} | desk: {_V20['desk']}", flush=True)
+    if not V20_ON:
+        return
+    k = 0
+    while True:
+        try:
+            if not all(_V20["installed"].values()):
+                _v20_install()
+            if k % 360 == 2:                                           # start-up, then every 6 hours
+                _v20_reports()
+            if k % 10 == 3:                                            # every 10 minutes
+                _v20_maintenance()
+            _v20_news_tick()
+        except Exception as e:                                         # noqa: BLE001
+            _V20["err"] = f"{_v20_dt.now(_V20_UTC).isoformat(timespec='seconds')} loop: {str(e)[:150]}"
+        k += 1
+        _v20_time.sleep(V20_NEWS_POLL_SEC)
+
+
+if V20_ON:
+    HAIRCUT_ON = False                                                 # v1.4's half-strength haircut is replaced by the full bias above
+_v20_thr.Thread(target=_v20_loop, daemon=True).start()
+print(f"[v2.0] {V20} loaded ({'on' if V20_ON else 'OFF: FIX20=0'}); code frozen until {V20_FREEZE_UNTIL}", flush=True)
+
+
 if __name__ == "__main__":
     sys.argv = ["jerry_desk.py"] + sys.argv[1:]
     runpy.run_path("jerry_desk.py", run_name="__main__")
