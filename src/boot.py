@@ -3634,10 +3634,16 @@ def refresh(db_path, now=None):
                 p_home = _ncdf(p["margin"] / MARGIN_SD)
                 e = p_home - fair[0]
                 side = ev["home"] if e > 0 else ev["away"]
-                call = "Sit" if (gated or abs(e) < 0.04) else f"Lean {side}"
-                why = (f"Ratings margin {p['margin']:+.1f} implies {side} {max(p_home, 1 - p_home):.0%} to win versus "
-                       f"{max(fair):.0%} at fair. Moneyline is colour only — no backtest, no graded history, and "
+                # v1.5.2: the text quotes the side actually called (was max(), which printed the
+                # favourite's number on an underdog call), and an edge above 8% is a model error, not a bet
+                p_side, f_side = (p_home, fair[0]) if e > 0 else (1 - p_home, fair[1])
+                too_big = abs(e) > 0.08
+                call = "Sit" if (gated or abs(e) < 0.04 or too_big) else f"Lean {side}"
+                why = (f"Ratings margin {p['margin']:+.1f} implies {side} {p_side:.0%} to win versus "
+                       f"{f_side:.0%} at fair. Moneyline is colour only — no backtest, no graded history, and "
                        f"{min(p['games_h'], p['games_a'])} games of data on the thinner side.")
+                if too_big:
+                    why += f" Sit: edge {abs(e):.1%} is above the 8% sanity cap, treated as a model error."
                 rows.append((ev["event_id"], "h2h", ev["home"], "", None, p_home, fair[0], e, call,
                              f"NBA ratings margin {p['margin']:+.1f}", now.isoformat(timespec="seconds"), why))
                 rows.append((ev["event_id"], "h2h", ev["away"], "", None, 1 - p_home, fair[1], -e, "see home row", "", now.isoformat(timespec="seconds"), None))
@@ -12241,6 +12247,8 @@ def player_hits(con, sport, player, market, line, commence, dvals):
         if sport == "NFL" and market == "player_anytime_td":
             ck = _v15_sys.modules.get("jerry_grade")
             wk = ck.nfl_week_of(commence.isoformat()) if ck and hasattr(ck, "nfl_week_of") else None
+            if isinstance(wk, tuple):                                  # v1.5.2: (season, week) -> week
+                wk = wk[1]
             season = commence.year if commence.month >= 3 else commence.year - 1
             td = nfl_player_tds(player, season, wk) if wk else None
             if td is not None and num_type(td + 1):
@@ -12393,6 +12401,8 @@ def _v15_prop_value(con, row):
             return None
         season = c.year if c.month >= 3 else c.year - 1
         wk = jg.nfl_week_of(row["commence"]) if hasattr(jg, "nfl_week_of") else None
+        if isinstance(wk, tuple):                                      # v1.5.2: nfl_week_of returns (season, week)
+            wk = wk[1]
         df = _v15_nfl_week_df(season)
         if df is None or wk is None:
             return None
@@ -12761,6 +12771,60 @@ def _v15_block():
 
 _v15_thr.Thread(target=_v151_loop, daemon=True).start()
 print(f"[v1.5.1] {V151} loaded", flush=True)
+
+
+# ---------------------------------------------------------------- FIX v1.5.2 (2026-11-28)
+# 1. Numbers-layer NFL prop grading: nfl_week_of() returns (season, week); the grader compared the
+#    week column to the whole tuple and crashed every 30 min ("operands could not be broadcast").
+#    Same tuple fed the TD-milestone check, which failed silently. Both now use the week number.
+# 2. NBA moneyline: the reasoning text quoted the favourite's win % on underdog calls, and edges
+#    above 8% (BIG_EDGE, already called "a bug, not a bet" by the health check) still went out as Leans.
+#    They are now Sit at source, and this sweep demotes any upcoming Lean/Play above 8% from any model.
+V152 = "fix-v1.5.2-2026-11-28"
+_V152_CAP = float(_v15_os.environ.get("SANITY_EDGE_CAP", "0.08"))
+_V152 = {"status": "not run yet", "demoted": 0}
+
+
+def _v152_sweep():
+    now = _v15_dt.now(_V15_UTC).isoformat(timespec="seconds")
+    c = _v15_db()
+    try:
+        n = c.execute("""update model_probs set call='Sit',
+                         reasoning=coalesce(reasoning,'') || ' Sit (v1.5.2): edge above the sanity cap, treated as a model error.'
+                         where (call like 'Lean%' or call like 'Play%') and abs(coalesce(edge,0))>?
+                         and event_id in (select event_id from events where commence>?)""", (_V152_CAP, now)).rowcount
+        c.commit()
+    finally:
+        c.close()
+    return n
+
+
+def _v152_loop():
+    _v15_time.sleep(120)
+    while True:
+        try:
+            n = _v152_sweep()
+            _V152["demoted"] += n
+            _V152["status"] = (f"edge cap {_V152_CAP:.0%}: {_V152['demoted']} calls demoted to Sit this session"
+                               f" (last check {_v15_dt.now(_V15_ET).strftime('%I:%M %p ET')})")
+            if n:
+                print(f"[v1.5.2] demoted {n} calls above {_V152_CAP:.0%} edge to Sit", flush=True)
+        except Exception as e:                                         # noqa: BLE001
+            _V152["status"] = f"sweep failed: {str(e)[:150]}"
+        _v15_time.sleep(60)
+
+
+_orig_v15_block_v152 = _v15_block
+
+
+def _v15_block():
+    t = _orig_v15_block_v152()
+    extra = f"  sanity cap ({V152}): {_V152['status']}"
+    return t.replace("\nKRONOS NUMBERS", "\n" + extra + "\n\nKRONOS NUMBERS", 1)
+
+
+_v15_thr.Thread(target=_v152_loop, daemon=True).start()
+print(f"[v1.5.2] {V152} loaded", flush=True)
 
 
 if __name__ == "__main__":
