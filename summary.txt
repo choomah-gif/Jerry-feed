@@ -1,7 +1,7 @@
-KRONOS DESK SUMMARY  (generated 2026-11-29T02:49:50+00:00)
-credits left 1490 | budget/day 579 | spent today 585 | reset in 1.88d | backfill days {'NHL': 23}
-COLLECTOR: {"alive": true, "fenced_thread_alive": false, "generation": 1, "last_error": null, "last_finish": "2026-11-29T02:49:02+00:00", "last_heartbeat": "2026-11-29T02:49:02+00:00", "last_start": "2026-11-29T02:49:02+00:00", "restarts": 0, "stalled": false}
-CREDIT FORECAST: ~644/day over the last 3 days (NHL 201, NBA 188, NFL 162, EPL 91, UFC 2) -> ~1210 to reset vs 1490 left: on track | 10 books
+KRONOS DESK SUMMARY  (generated 2026-11-29T02:59:53+00:00)
+credits left 1487 | budget/day 580 | spent today 588 | reset in 1.88d | backfill days {'NHL': 23}
+COLLECTOR: {"alive": true, "fenced_thread_alive": false, "generation": 1, "last_error": null, "last_finish": "2026-11-29T02:59:03+00:00", "last_heartbeat": "2026-11-29T02:59:03+00:00", "last_start": "2026-11-29T02:59:03+00:00", "restarts": 0, "stalled": false}
+CREDIT FORECAST: ~638/day over the last 3 days (NHL 199, NBA 184, NFL 162, EPL 91, UFC 2) -> ~1199 to reset vs 1487 left: on track | 10 books
 UFC CARDS: 2026-11-28T16:12:13+00:00 [ESPN] 1 numbered cards: UFC 335: Oliveira vs. Lopes (8 fights)
 errors: {'error_NFL': '2026-11-26T21:00:14+00:00 HTTP Error 502: Bad Gateway'}
 
@@ -80,9 +80,6 @@ MODEL PAPER (projections vs market; currently losing to the close):
   n=1247 closed=954 CLV=-2.47 beat=0.117 graded=909 428-472-9 units=-10.47 ROI=-0.0402
 
 MODEL EDGES (KRONOS models vs Pinnacle fair price; [flag] = where the sharp and public money is):
-NBA 2026-11-29T21:10Z Los Angeles Lakers @ Memphis Grizzlies | >> Lean: Memphis Grizzlies +4 — KRONOS 75% vs market 50%
-NBA 2026-11-29T21:10Z Los Angeles Lakers @ Memphis Grizzlies | spreads  Memphis Grizzlies 4.0 | model 75.1% fair 50.3% edge +24.8 | Lean Memphis Grizzlies [AGAINST SHARP] | NBA ratings margin +4.5 vs line -4.0; ratio 0.85; games 21/20
-      why: The model's margin is +4.5 against a line of -4.0, from EPA per play and rest. It makes Memphis Grizzlies covering 75% versus 50% at fair. The disagreement is 0.89 error bands: real but small, which caps this at a quarter-unit Lean. The number on the other side was set by a book that can see rest and back-to-backs, late scratches, minutes restrictions — none of which this model ingests. Falsifier: The Memphis Grizzlies side trails by more than 11 at any point, or loses the turnover margin by 2+. NBA model has no backtest and no graded history. Market read [AGAINST SHARP]: sharp/steam alerts 0.0 for, 2.3 against. Caution: sharp money has moved the other way.
 NHL 2026-11-29T03:10Z Edmonton Oilers @ Seattle Kraken | >> Lean: Seattle Kraken +1.5 — KRONOS 65% vs market 62%
 NHL 2026-11-29T03:10Z Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5 | model 65.3% fair 61.9% edge +3.4 | Lean Seattle Kraken [PUBLIC · FADE PUBLIC] | xG 3.09-3.21; SEA G: Joey Daccord (Confirmed); EDM G: Devon Levi (Confirmed); B2B SEA,EDM; raw model 71.5%, anchored 35% to market, slate scale 1.15
       why:  Market read [PUBLIC · FADE PUBLIC]: sharp/steam alerts 0.3 for, 0.9 against; retail books discount it 1.7pp — the public is on the other side; DraftKings 60% of bets / 4% of money. Caution: this is the public side.
@@ -130,7 +127,7 @@ NFL 2026-11-29T21:05Z | KRONOS New England Patriots 17.0 @ Los Angeles Chargers 
 NBA 2026-11-29T21:10Z | KRONOS Boston Celtics 108.2 @ San Antonio Spurs 111.9 | market 104.5-109.5 | gap margin -1.2 (0.12), total +6.1 (0.44)
       no gap large enough to be a mispricing | ridge ratings; games 21/20
 NBA 2026-11-29T21:10Z | KRONOS Los Angeles Lakers 112.3 @ Memphis Grizzlies 116.7 | market 116.5-112.5 | gap margin +8.5 (0.85), total +0.0 (0.00)
-      EXPLOIT CANDIDATE [AGAINST SHARP]: Memphis Grizzlies spreads, 0.85 error bands; sharp/steam alerts 0.0 for, 2.3 against | ridge ratings; games 21/20
+      EXPLOIT CANDIDATE [AGAINST SHARP]: Memphis Grizzlies spreads, 0.85 error bands; sharp/steam alerts 0.0 for, 2.2 against | ridge ratings; games 21/20
 NFL 2026-11-29T21:25Z | KRONOS Washington Commanders 24.1 @ Arizona Cardinals 16.6 | market 24.0-17.5 | gap margin -1.0 (0.10), total -0.8 (0.08)
       no gap large enough to be a mispricing | EPA ridge + rest; injury adj -0.5 margin -0.0 total; ARI: 1 skill/OL out (+0.5)
 NFL 2026-11-29T21:25Z | KRONOS Seattle Seahawks 20.6 @ San Francisco 49ers 17.0 | market 21.0-20.0 | gap margin -2.6 (0.27), total -3.4 (0.37)
@@ -238,6 +235,38 @@ NHL: 234 games | margin KRONOS None vs market None | total KRONOS 1.92 vs market
 UCL: 34 games | margin KRONOS 1.56 vs market 1.45 | total KRONOS 1.43 vs market 1.41
 
 RECENT SIGNALS (Steam/Sharp/Move):
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.42->2.35 (pinnacle)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.63->1.67 (pinnacle)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5->1.5 1.59->1.53 (betmgm)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Edmonton Oilers -1.5->-1.5 2.4->2.55 (betmgm)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.4->2.25 (betmgm)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.59->1.67 (betmgm)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.4->2.3 (fanduel)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.59->1.64 (fanduel)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5->1.5 1.57->1.53 (betrivers)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Edmonton Oilers -1.5->-1.5 2.4->2.5 (betrivers)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.45->2.35 (betrivers)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.57->1.62 (betrivers)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5->1.5 1.61->1.53 (espnbet)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Edmonton Oilers -1.5->-1.5 2.4->2.6 (espnbet)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.45->2.35 (espnbet)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.59->1.65 (espnbet)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | totals  Under 6.5->6.5 1.88->1.8 (williamhill_us)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | totals  Over 6.5->6.5 1.92->2.05 (williamhill_us)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5->1.5 1.61->1.54 (williamhill_us)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Edmonton Oilers -1.5->-1.5 2.35->2.5 (williamhill_us)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.5->2.32 (williamhill_us)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.56->1.64 (williamhill_us)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.41->2.32 (betonlineag)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.62->1.67 (betonlineag)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.41->2.32 (lowvig)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.62->1.67 (lowvig)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | totals  Under 6.5->6.5 1.89->1.85 (draftkings)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | totals  Over 6.5->6.5 1.93->1.98 (draftkings)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Seattle Kraken 1.5->1.5 1.57->1.54 (draftkings)
+2026-11-29T02:58:03+00:00 Move NHL Edmonton Oilers @ Seattle Kraken | spreads  Edmonton Oilers -1.5->-1.5 2.45->2.54 (draftkings)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Seattle Kraken None->None 2.42->2.3 (draftkings)
+2026-11-29T02:58:03+00:00 Steam NHL Edmonton Oilers @ Seattle Kraken | h2h  Edmonton Oilers None->None 1.59->1.65 (draftkings)
 2026-11-29T02:06:57+00:00 Move NHL Anaheim Ducks @ Los Angeles Kings | h2h  Anaheim Ducks None->None 2.21->2.27 (williamhill_us)
 2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.5->37.5 1.88->2.0 (pinnacle)
 2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.5->37.5 1.99->1.88 (pinnacle)
@@ -246,38 +275,6 @@ RECENT SIGNALS (Steam/Sharp/Move):
 2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Las Vegas Raiders None->None 3.2->3.01 (pinnacle)
 2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Cleveland Browns None->None 1.39->1.43 (pinnacle)
 2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.5->38.5 1.87->1.83 (espnbet)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.5->38.5 1.95->2.0 (espnbet)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Las Vegas Raiders None->None 3.15->3.0 (espnbet)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Cleveland Browns None->None 1.38->1.42 (espnbet)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.0->38.5 1.91->1.91 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.0->38.5 1.93->1.93 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Las Vegas Raiders None->None 3.2->3.1 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Cleveland Browns None->None 1.36->1.4 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.0->38.0 1.93->1.93 (lowvig)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.0->38.0 1.93->1.93 (lowvig)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.0->38.0 1.91->1.91 (betonlineag)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.0->38.0 1.91->1.91 (betonlineag)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.5->38.5 1.93->1.91 (betrivers)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.5->38.5 1.88->1.91 (betrivers)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.5->38.5 1.83->1.94 (fanduel)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.5->38.5 2.0->1.88 (fanduel)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Under 39.0->38.0 1.88->1.93 (williamhill_us)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 39.0->38.0 1.93->1.89 (williamhill_us)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | totals  Over 38.5->38.5 1.88->1.92 (draftkings)
-2026-11-29T02:03:56+00:00 Steam NFL Las Vegas Raiders @ Cleveland Browns | h2h  Cleveland Browns None->None 1.34->1.36 (draftkings)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 42.0->41.0 1.92->1.94 (pinnacle)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 42.0->41.0 1.95->1.93 (pinnacle)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 41.5->41.0 1.91->1.95 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 41.5->41.0 1.93->1.89 (betmgm)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 42.0->41.0 1.87->1.91 (betonlineag)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 42.0->41.0 1.95->1.91 (betonlineag)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 42.0->41.0 1.88->1.93 (lowvig)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 42.0->41.0 1.98->1.93 (lowvig)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 42.5->42.0 1.93->1.88 (betrivers)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 42.5->42.0 1.88->1.93 (betrivers)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 42.0->41.0 1.93->1.93 (williamhill_us)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Over 42.0->41.0 1.89->1.89 (williamhill_us)
-2026-11-29T02:03:56+00:00 Steam NFL Seattle Seahawks @ San Francisco 49ers | totals  Under 41.5->41.5 1.93->1.88 (draftkings)
 
 UPCOMING BOARD (Pinnacle or sharpest; decimal odds):
 NFL 2026-11-29T18:00:00Z Baltimore Ravens @ Houston Texans  id=60d0c074801985c1062795362a24200e
@@ -550,10 +547,10 @@ NHL 2026-11-29T02:09:19Z Anaheim Ducks @ Los Angeles Kings  id=b593db6702ca42144
    TOTAL: Over 6.5 1.98 (open 6.5 1.99, best 1.98) / Under 6.5 1.91 (open 6.5 1.88, best 1.91)
    moves: {'Move': 19, 'Sharp': 9}
 NHL 2026-11-29T03:10:00Z Edmonton Oilers @ Seattle Kraken  id=94344b740781b59e4e387c487269635a
-   ML: Edmonton Oilers  1.63 (open 1.61, best 1.63) / Seattle Kraken  2.42 (open 2.48, best 2.5)
-   SPREAD: Edmonton Oilers -1.5 2.51 (open -1.5 2.48, best 2.52) / Seattle Kraken 1.5 1.58 (open 1.5 1.59, best 1.61)
-   TOTAL: Over 6.5 2.01 (open 6.5 1.88, best 2.01) / Under 6.5 1.88 (open 6.5 1.99, best 1.89)
-   moves: {'Move': 6, 'Sharp': 21, 'Steam': 12}
+   ML: Edmonton Oilers  1.67 (open 1.61, best 1.67) / Seattle Kraken  2.35 (open 2.48, best 2.35)
+   SPREAD: Edmonton Oilers -1.5 2.55 (open -1.5 2.48, best 2.6) / Seattle Kraken 1.5 1.56 (open 1.5 1.59, best 1.56)
+   TOTAL: Over 6.5 2.02 (open 6.5 1.88, best 2.05) / Under 6.5 1.87 (open 6.5 1.99, best 1.87)
+   moves: {'Move': 20, 'Sharp': 21, 'Steam': 30}
 NHL 2026-11-29T19:10:00Z Minnesota Wild @ Chicago Blackhawks  id=2e9a7d84e410bdc748e3ae873274abe8
    ML: Chicago Blackhawks  3.09 (open 3.04, best 3.25) / Minnesota Wild  1.41 (open 1.43, best 1.41)
    SPREAD: Chicago Blackhawks 1.5 1.87 (open 1.5 1.89, best 1.88) / Minnesota Wild -1.5 1.98 (open -1.5 1.93, best 2.0)
@@ -662,7 +659,7 @@ FIX v2.0 (fix-v2.0-2026-11-28; CODE FROZEN until 2027-01-11: no new signals, spo
   fair-price bias subtracted from the final fair before an edge counts (replaces the v1.4 haircut, now off): all 4.0pp (measured -4.5pp, n 703), NBA props 3.7pp (measured -3.6pp, n 562), NFL props 4.1pp (measured -4.5pp, n 58), NBA game lines 3.1pp (measured +2.7pp, n 50), NFL game lines 4.9pp (measured -19.6pp, n 18), NHL game lines 5.8pp (measured -42.0pp, n 15)
   price edges since start: 2 checked, 0 kept | stopped: v2 market: NHL price edges are paused x1; v2 late: # min to start and no fresh Out x1
     last stop: Nov 28 07:48 PM ET Ryan Rollins Under draftkings 1.81: v2 late: 22 min to start and no fresh Out
-  news (every 60s inside 4h of an NFL/NBA start, 24 re-pulls a day): 09:48 PM ET idle: no NFL/NBA game inside 4 hours | ticks 114, follow-ups 0, line-gap bets 0
+  news (every 60s inside 4h of an NFL/NBA start, 24 re-pulls a day): 09:59 PM ET idle: no NFL/NBA game inside 4 hours | ticks 114, follow-ups 0, line-gap bets 0
   V2.0 SCOREBOARD (only bets flagged under these rules; gate = 150+ with a close, CLV z >= 2, ROI above 0):
     no v2.0 bets logged yet
   calls logged: 0/100 by 2027-01-11 (paste several in one message, one per line)
@@ -688,9 +685,9 @@ FIX v2.0 (fix-v2.0-2026-11-28; CODE FROZEN until 2027-01-11: no new signals, spo
     timing: first seen under 60 min: 14/31 hit (45.2%) vs fair 51.9% | flat ROI -11.8% ± 17.9%
 
 
-KRONOS SIM (fix-v1.5-2026-11-24; 10,000 runs per game from KRONOS's own projection, at the sharp line; fair = sharp no-vig): 2026-11-29T02:20+00:00 25 games x 10,000 runs
-  NHL Sat 11/28 10:10PM ET Edmonton Oilers @ Seattle Kraken | KRONOS sim Edmonton Oilers 4 - Seattle Kraken 3 | Seattle Kraken win 47% (fair 40%)
-     Seattle Kraken +1.5 covers 71% (fair 62%) | total 6.5: Over 42% / Under 58% (fair Over 48%)
+KRONOS SIM (fix-v1.5-2026-11-24; 10,000 runs per game from KRONOS's own projection, at the sharp line; fair = sharp no-vig): 2026-11-29T02:50+00:00 25 games x 10,000 runs
+  NHL Sat 11/28 10:10PM ET Edmonton Oilers @ Seattle Kraken | KRONOS sim Edmonton Oilers 4 - Seattle Kraken 3 | Seattle Kraken win 48% (fair 40%)
+     Seattle Kraken +1.5 covers 71% (fair 62%) | total 6.5: Over 44% / Under 56% (fair Over 48%)
   EPL Sun 11/29 07:00AM ET Liverpool @ Everton | KRONOS sim Liverpool 1 - Everton 1 | Everton 29% / draw 25% / Liverpool 46% (fair 20%)
      Everton +0.75 covers 54% (fair 51%) | total 3: Over 42% / Under 58% (fair Over 50%)
   EPL Sun 11/29 09:05AM ET Bournemouth @ Fulham | KRONOS sim Bournemouth 1 - Fulham 1 | Fulham 34% / draw 28% / Bournemouth 38% (fair 33%)
@@ -705,8 +702,8 @@ KRONOS SIM (fix-v1.5-2026-11-24; 10,000 runs per game from KRONOS's own projecti
      Arsenal -0.5 covers 49% (fair 49%) | total 2.75: Over 48% / Under 52% (fair Over 53%)
   NFL Sun 11/29 01:00PM ET Baltimore Ravens @ Houston Texans | KRONOS sim Baltimore Ravens 21 - Houston Texans 27 | Houston Texans win 69% (fair 73%)
      Houston Texans -6.5 covers 47% (fair 50%) | total 47.5: Over 52% / Under 48% (fair Over 50%)
-  NFL Sun 11/29 01:00PM ET New Orleans Saints @ Cincinnati Bengals | KRONOS sim New Orleans Saints 19 - Cincinnati Bengals 30 | Cincinnati Bengals win 82% (fair 83%)
-     Cincinnati Bengals -10.5 covers 51% (fair 45%) | total 48: Over 52% / Under 48% (fair Over 50%)
+  NFL Sun 11/29 01:00PM ET New Orleans Saints @ Cincinnati Bengals | KRONOS sim New Orleans Saints 18 - Cincinnati Bengals 29 | Cincinnati Bengals win 82% (fair 83%)
+     Cincinnati Bengals -10.5 covers 51% (fair 45%) | total 48: Over 49% / Under 51% (fair Over 50%)
   NFL Sun 11/29 01:00PM ET New York Giants @ Indianapolis Colts | KRONOS sim New York Giants 25 - Indianapolis Colts 18 | Indianapolis Colts win 27% (fair 28%)
      Indianapolis Colts +5.5 covers 44% (fair 51%) | total 42: Over 51% / Under 49% (fair Over 49%)
   NFL Sun 11/29 01:00PM ET Atlanta Falcons @ Minnesota Vikings | KRONOS sim Atlanta Falcons 17 - Minnesota Vikings 24 | Minnesota Vikings win 72% (fair 74%)
@@ -715,37 +712,37 @@ KRONOS SIM (fix-v1.5-2026-11-24; 10,000 runs per game from KRONOS's own projecti
      Jacksonville Jaguars -14.5 covers 46% (fair 47%) | total 48.5: Over 53% / Under 47% (fair Over 49%)
   NFL Sun 11/29 01:00PM ET New York Jets @ Miami Dolphins | KRONOS sim New York Jets 22 - Miami Dolphins 16 | Miami Dolphins win 31% (fair 31%)
      Miami Dolphins +5.5 covers 49% (fair 49%) | total 40: Over 46% / Under 54% (fair Over 50%)
-  NHL Sun 11/29 02:10PM ET Minnesota Wild @ Chicago Blackhawks | KRONOS sim Minnesota Wild 4 - Chicago Blackhawks 2 | Chicago Blackhawks win 25% (fair 30%)
-     total 6: Over 45% / Under 55% (fair Over 50%)
+  NHL Sun 11/29 02:10PM ET Minnesota Wild @ Chicago Blackhawks | KRONOS sim Minnesota Wild 4 - Chicago Blackhawks 2 | Chicago Blackhawks win 26% (fair 30%)
+     total 6: Over 46% / Under 54% (fair Over 50%)
   NBA Sun 11/29 03:40PM ET Miami Heat @ Cleveland Cavaliers | KRONOS sim Miami Heat 116 - Cleveland Cavaliers 118 | Cleveland Cavaliers win 56% (fair 52%)
      Cleveland Cavaliers -1.5 covers 51% (fair 50%) | total 238.5: Over 40% / Under 60% (fair Over 50%)
-  NFL Sun 11/29 04:05PM ET New England Patriots @ Los Angeles Chargers | KRONOS sim New England Patriots 16 - Los Angeles Chargers 13 | Los Angeles Chargers win 39% (fair 37%)
-     Los Angeles Chargers +3.5 covers 51% (fair 53%) | total 35.5: Over 32% / Under 68% (fair Over 50%)
+  NFL Sun 11/29 04:05PM ET New England Patriots @ Los Angeles Chargers | KRONOS sim New England Patriots 17 - Los Angeles Chargers 12 | Los Angeles Chargers win 36% (fair 37%)
+     Los Angeles Chargers +3.5 covers 48% (fair 53%) | total 35.5: Over 32% / Under 68% (fair Over 50%)
   NBA Sun 11/29 04:10PM ET Boston Celtics @ San Antonio Spurs | KRONOS sim Boston Celtics 108 - San Antonio Spurs 112 | San Antonio Spurs win 61% (fair 65%)
      San Antonio Spurs -5 covers 46% (fair 50%) | total 214: Over 62% / Under 38% (fair Over 50%)
   NBA Sun 11/29 04:10PM ET Los Angeles Lakers @ Memphis Grizzlies | KRONOS sim Los Angeles Lakers 112 - Memphis Grizzlies 116 | Memphis Grizzlies win 63% (fair 39%)
      Memphis Grizzlies +4 covers 74% (fair 50%) | total 229: Over 49% / Under 51% (fair Over 50%)
   NFL Sun 11/29 04:25PM ET Washington Commanders @ Arizona Cardinals | KRONOS sim Washington Commanders 24 - Arizona Cardinals 16 | Arizona Cardinals win 26% (fair 27%)
      Arizona Cardinals +6.5 covers 47% (fair 50%) | total 41.5: Over 47% / Under 53% (fair Over 50%)
-  NFL Sun 11/29 04:25PM ET Seattle Seahawks @ San Francisco 49ers | KRONOS sim Seattle Seahawks 21 - San Francisco 49ers 17 | San Francisco 49ers win 38% (fair 47%)
-     San Francisco 49ers +1 covers 41% (fair 48%) | total 41: Over 42% / Under 58% (fair Over 50%)
-  NHL Sun 11/29 05:00PM ET Vancouver Canucks @ Boston Bruins | KRONOS sim Vancouver Canucks 2 - Boston Bruins 4 | Boston Bruins win 80% (fair 73%)
-     total 6.5: Over 56% / Under 44% (fair Over 50%)
+  NFL Sun 11/29 04:25PM ET Seattle Seahawks @ San Francisco 49ers | KRONOS sim Seattle Seahawks 20 - San Francisco 49ers 17 | San Francisco 49ers win 38% (fair 47%)
+     San Francisco 49ers +1 covers 41% (fair 48%) | total 41: Over 39% / Under 61% (fair Over 50%)
+  NHL Sun 11/29 05:00PM ET Vancouver Canucks @ Boston Bruins | KRONOS sim Vancouver Canucks 2 - Boston Bruins 5 | Boston Bruins win 80% (fair 73%)
+     total 6.5: Over 57% / Under 43% (fair Over 50%)
   NBA Sun 11/29 06:10PM ET Atlanta Hawks @ New York Knicks | KRONOS sim Atlanta Hawks 109 - New York Knicks 113 | New York Knicks win 60% (fair 70%)
      New York Knicks -6.5 covers 41% (fair 50%) | total 217: Over 60% / Under 40% (fair Over 50%)
   NBA Sun 11/29 06:10PM ET Denver Nuggets @ Toronto Raptors | KRONOS sim Denver Nuggets 114 - Toronto Raptors 115 | Toronto Raptors win 51% (fair 39%)
      Toronto Raptors +3.5 covers 61% (fair 49%) | total 224: Over 57% / Under 43% (fair Over 49%)
-  NFL Sun 11/29 08:20PM ET Las Vegas Raiders @ Cleveland Browns | KRONOS sim Las Vegas Raiders 17 - Cleveland Browns 23 | Cleveland Browns win 72% (fair 69%)
-     Cleveland Browns -6 covers 52% (fair 50%) | total 37.5: Over 57% / Under 43% (fair Over 52%)
+  NFL Sun 11/29 08:20PM ET Las Vegas Raiders @ Cleveland Browns | KRONOS sim Las Vegas Raiders 15 - Cleveland Browns 22 | Cleveland Browns win 74% (fair 69%)
+     Cleveland Browns -6 covers 55% (fair 50%) | total 37.5: Over 50% / Under 50% (fair Over 52%)
   NFL Mon 11/30 08:15PM ET Carolina Panthers @ Tampa Bay Buccaneers | KRONOS sim Carolina Panthers 21 - Tampa Bay Buccaneers 24 | Tampa Bay Buccaneers win 59% (fair 61%)
      Tampa Bay Buccaneers -3 covers 49% (fair 50%) | total 43.5: Over 53% / Under 47% (fair Over 51%)
 
   clock prop pulls (fix-v1.5.1-2026-11-24): no clock pulls pending
 
-  sanity cap (fix-v1.5.2-2026-11-28): edge cap 8%: 1 calls demoted to Sit this session (last check 09:49 PM ET)
+  sanity cap (fix-v1.5.2-2026-11-28): edge cap 8%: 2 calls demoted to Sit this session (last check 09:59 PM ET)
 
 KRONOS NUMBERS (numerology + gematria + milestones, all sports; logged with the fair price, graded, earns weight only by beating the price):
-  scan: 2026-11-29T02:20+00:00 29 games, 51 team sides and 0 props with alignments logged | grading: 2026-11-29T02:20+00:00 graded 27 of 637 due (0 too old to grade) | rosters: up to date
+  scan: 2026-11-29T02:50+00:00 30 games, 51 team sides and 0 props with alignments logged | grading: 2026-11-29T02:50+00:00 graded 0 of 610 due (0 too old to grade) | rosters: up to date
   scorecard by number type (hit rate vs the fair price):
   date-gematria: 72/194 hit (37%) vs fair 48% | beat the price by -11.1pp (z -3.2) | hurting (z <= -2) | locked out in v2.0
   karmic: 96/194 hit (49%) vs fair 50% | beat the price by -0.2pp (z -0.1) | not proven (194/200, needs z >= 2)
@@ -809,6 +806,8 @@ KRONOS NUMBERS (numerology + gematria + milestones, all sports; logged with the 
      Portland Trail Blazers: Portland Trail Blazers going for win #14 this season (20 games on file)
   NBA Sun 11/29 08:40PM ET Los Angeles Clippers @ Golden State Warriors | date 86/66/23
      Los Angeles Clippers: Los Angeles Clippers going for win #16 this season (20 games on file)
+  NBA Sun 11/29 09:10PM ET Minnesota Timberwolves @ Sacramento Kings | date 86/66/23
+     Minnesota Timberwolves: Minnesota Timberwolves reduction = 111
 
 
 FIX v1.4 (fix-v1.4-2026-11-24; honest-numbers batch):
@@ -845,34 +844,34 @@ FIX v1.3 (fix-v1.3.1-2026-11-21; price version locked at price-v9, filters no lo
   cleanup: 2026-11-29T02:48+00:00 cleared 0 settled quarantine rows, 0 old errors
 
 
-FAST LEARNING (every 60 min; grades every flagged edge and probability leg): 2026-11-29T01:55:31+00:00 98 settled, book weights for 9 prop markets
+FAST LEARNING (every 60 min; grades every flagged edge and probability leg): 2026-11-29T02:55:34+00:00 132 settled, book weights for 9 prop markets
   every flagged edge, by what happened to it:
-    unavailable: 564/1090 hit (52%) vs fair 54% | flat ROI -0.6%
-    below minimum: 201/418 hit (48%) vs fair 54% | flat ROI -7.9%
-    soft book led (v1.3 stop): 44/86 hit (51%) vs fair 54% | flat ROI -0.6%
+    unavailable: 565/1095 hit (52%) vs fair 54% | flat ROI -0.9%
+    below minimum: 203/422 hit (48%) vs fair 54% | flat ROI -7.8%
+    soft book led (v1.3 stop): 52/94 hit (55%) vs fair 54% | flat ROI +7.7%
     filter: 26/53 hit (49%) vs fair 52% | flat ROI -5.9%
     passed: 18/46 hit (39%) vs fair 53% | flat ROI -23.0%
     below line-adj minimum: 23/38 hit (61%) vs fair 53% | flat ROI +16.4%
   by edge size:
-    1-2%: 372/733 hit (51%) vs fair 53% | flat ROI -2.9%
-    2-4%: 333/646 hit (52%) vs fair 54% | flat ROI -1.8%
-    4-6%: 73/183 hit (40%) vs fair 54% | flat ROI -23.2%
-    6%+: 98/169 hit (58%) vs fair 55% | flat ROI +16.2%
+    1-2%: 377/741 hit (51%) vs fair 53% | flat ROI -2.6%
+    2-4%: 335/651 hit (51%) vs fair 54% | flat ROI -2.0%
+    4-6%: 76/186 hit (41%) vs fair 54% | flat ROI -21.3%
+    6%+: 99/170 hit (58%) vs fair 55% | flat ROI +16.8%
   by sport and type:
-    NBA props: 703/1382 hit (51%) vs fair 54% | flat ROI -2.5%
+    NBA props: 714/1396 hit (51%) vs fair 54% | flat ROI -1.9%
     NFL props: 98/189 hit (52%) vs fair 54% | flat ROI -1.2%
-    NBA game lines: 54/105 hit (51%) vs fair 55% | flat ROI +3.0%
+    NBA game lines: 54/106 hit (51%) vs fair 55% | flat ROI +2.0%
     NFL game lines: 14/29 hit (48%) vs fair 52% | flat ROI -4.4%
-    NHL game lines: 7/26 hit (27%) vs fair 54% | flat ROI -50.4%
+    NHL game lines: 7/28 hit (25%) vs fair 54% | flat ROI -54.0%
   by book:
-    draftkings: 528/1039 hit (51%) vs fair 54% | flat ROI -3.3%
-    fanduel: 348/692 hit (50%) vs fair 53% | flat ROI -2.0%
+    draftkings: 535/1051 hit (51%) vs fair 54% | flat ROI -3.1%
+    fanduel: 352/697 hit (51%) vs fair 53% | flat ROI -1.5%
   probability legs, hit rate against the implied chance (the test of the mismatch method):
-    MISMATCH legs: 472/884 hit (53%) vs implied 53% | +6.9 hits against the price
-    all other legs (control): 4785/9540 hit (50%) vs implied 50% | -1.1 hits against the price
-    ROLE UP legs (teammate out, better without him): 434/848 hit (51%) vs implied 50% | +6.1 hits against the price
+    MISMATCH legs: 474/888 hit (53%) vs implied 53% | +6.7 hits against the price
+    all other legs (control): 4819/9608 hit (50%) vs implied 50% | -1.1 hits against the price
+    ROLE UP legs (teammate out, better without him): 444/867 hit (51%) vs implied 50% | +6.5 hits against the price
     ANCHOR legs (65%+): 39/57 hit (68%) vs implied 67% | +0.8 hits against the price
-    NBA mismatch: 383/729 hit (53%) vs implied 53% | -0.3 hits against the price
+    NBA mismatch: 385/733 hit (53%) vs implied 53% | -0.5 hits against the price
     NFL mismatch: 89/155 hit (57%) vs implied 53% | +7.2 hits against the price
   book weights for prop fair prices (1x = average; higher = early price closer to the close):
     NBA player_assists: espnbet 1.26x (rmse 2.3pp, n 1557), williamhill_us 1.26x (rmse 2.3pp, n 833), hardrockbet 1.25x (rmse 2.3pp, n 515), betonlineag 1.04x (rmse 2.5pp, n 1645), fanatics 1.01x (rmse 2.5pp, n 54), draftkings 1x (rmse 2.5pp, n 1546), pinnacle 0.95x (rmse 2.6pp, n 829), fanduel 0.95x (rmse 2.6pp, n 1276), betmgm 0.79x (rmse 2.9pp, n 1307), betrivers 0.72x (rmse 3.0pp, n 1471), bovada 0.41x (rmse 3.9pp, n 220)
@@ -895,20 +894,20 @@ FAST LEARNING (every 60 min; grades every flagged edge and probability leg): 202
     pinnacle: median 39 min to move (n 6047; 172 not moved yet)
 
 
-PROBABILITY TRACK (prob-v2-2026-11-13; every 30 min): 2026-11-29T02:23:31+00:00 0 legs scored, 0 mismatches, 0 role-up, 0 logged, 0 to the control log
+PROBABILITY TRACK (prob-v2-2026-11-13; every 30 min): 2026-11-29T02:53:31+00:00 0 legs scored, 0 mismatches, 0 role-up, 0 logged, 0 to the control log
   record: 840 hit of 1635 graded, expected 842.1 | called 50%-60%: 484/930 | called 60%-70%: 67/109
   no mismatch legs on the board
 
 
-WATCHDOG (every 15 min; Telegram only when something is wrong): 2026-11-29T02:36:43+00:00 1 open, 0 message line(s) sent
+WATCHDOG (every 15 min; Telegram only when something is wrong): 2026-11-29T02:51:44+00:00 1 open, 0 message line(s) sent
   deploy: in sync with choomah-gif/Jerrybot@main (boot.py, jerry_desk.py, jerry_live.py)
-  OPEN since 2026-11-28T05:07Z: Credits run out early: ~713/day for 1.9 days needs 1348, only 1094 above the reserve.
+  OPEN since 2026-11-28T05:07Z: Credits run out early: ~713/day for 1.9 days needs 1341, only 1090 above the reserve.
 
 
 KRONOS FIX (rules-v2-2026-11-10: plays at DraftKings/FanDuel only, live-money gate, projection gate, alt/early paper, news credit priority, learning-layer cleanup, signal audit):
   patches: books ['jerry_reason.BET_BOOKS', 'kronos_ledger.CT_BOOKS', 'kronos_edge.CT', 'kronos_drops.CT_BOOKS']; ledger ok; learning ok; edge ok; rulebook 11 rules (v2); learning loop ok; desk ['BETTABLE', 'BACKFILL_SHARE', 'SHARP_EVERY']
   No plays right now. A play needs a DraftKings or FanDuel price 2%+ better than the sharp fair price, inside 2 hours of start, in a market the ledger has proven.
-  last build 2026-11-29T02:49:51+00:00: 0 plays, 0 paper-only edges, 0 held by correlation caps
+  last build 2026-11-29T02:59:53+00:00: 0 plays, 0 paper-only edges, 0 held by correlation caps
   PLAYS SCORECARD (every play sent): 34 plays | 16-18-0 | -0.42u | ROI -4.4% | pending 0
   PLAYS SENT (last 3 days, newest first):
   LIVE-MONEY GATE (rules v2: LIVE = 150+ closed bets with a valid CLV on the current price version and the 95% floor of mean CLV above 0; no pilot tier; everything else PAPER):
@@ -963,7 +962,7 @@ KRONOS EDGE (edge-v1-2026-11-01: BET tier on EV at CT prices, news re-pulls, boo
   GAME CARD (checklist #15: play/sit/confidence, one line per game today; game lines only, logged 90 min before start; the prop shadow card is separate):
    no games locked yet today
   No plays right now. A play needs a DraftKings or FanDuel price 2%+ better than the sharp fair price, inside 2 hours of start, in a market the ledger has proven.
-  news scan: {"ts": "2026-11-29T02:39:51+00:00"}
+  news scan: {"ts": "2026-11-29T02:59:51+00:00"}
   2026-11-29T00:09:50+00:00 alt NBA: KRONOS alt line | DraftKings alternate_spreads Milwaukee Bucks +22.5 at 1.32 | fair 79.2% from Pinnacle's main +13 (50.9%) using normal model (sd 12.0) | EV +4.6% | best rung of the ladder; check the price before betting
   2026-11-29T00:09:50+00:00 alt NBA: KRONOS alt line | FanDuel alternate_spreads Indiana Pacers +6.5 at 1.39 | fair 76.5% from Pinnacle's main -2 (50.5%) using normal model (sd 12.0) | EV +6.3% | best rung of the ladder; check the price before betting
   2026-11-28T23:35:28+00:00 news NBA: KRONOS NEWS: Josh Giddey (Chicago Bulls) now listed Out | Indiana Pacers @ Chicago Bulls, Sat 8:10 PM ET | Daily re-pull limit (6) reached; check prices by hand.
@@ -1109,7 +1108,7 @@ KRONOS LEDGER (ledger-v2-2026-11-01: one pick per market for every tracked match
   UCL market: 3 picks, 0 pending | 0-2-1 | +0.00u on 0.00u (n/a) | CLV avg 0.1pp, beat close 67%
   UCL model: 51 picks, 0 pending | 18-32-1 | +0.00u on 0.00u (n/a) | CLV avg -0.3pp, beat close 53%
   by grade: B 1-1 -0.04u; BET 6-4 +0.21u; C 9-9 -0.52u; D 7-3 +0.35u; LEAN 266-250 +0.00u
-  last grading pass: 2026-11-29T02:49:29+00:00 {"due": 4, "graded": 3, "held_extra_time": 0}
+  last grading pass: 2026-11-29T02:59:29+00:00 {"due": 1, "graded": 0, "held_extra_time": 0}
   soccer model: {"data": {"espn_calls": 0, "rows": 0, "europe_days_left": 0, "matches_on_file": 5915, "errors": []}, "fit": "cached 2026-11-29T01:49:14+00:00", "rows": 30, "matched": 6, "unmatched": []}
 
 
@@ -1123,7 +1122,7 @@ KRONOS MASTER (master-v1-2026-11-01: shared rulebook, roster + schedule layers, 
   backtest EPL: {"sport": "EPL", "seasons": ["2425", "2526", "2627"], "matches": 368, "log_loss": {"model": 0.9874, "market_close": 0.9747, "blend": 0.9753}, "picks_vs_open": {"n": 293, "clv_avg_pp": -0.8, "beat_close": 0.348, "roi_flat": 0.018}, "read": "market alone is still better than the blend; raw model worse than market by 0.0127 log loss", "ts": "2026-11-29T00:01:31+00:00"}
 
 
-DROPPING ODDS (KRONOS's own 20-book tape, next 48h; odds drop % = (old-new)/old, positive = shortened; flag >=5%, heavy >=10%; computed 2026-11-29T02:49:51+00:00; 36 sides):
+DROPPING ODDS (KRONOS's own 20-book tape, next 48h; odds drop % = (old-new)/old, positive = shortened; flag >=5%, heavy >=10%; computed 2026-11-29T02:59:53+00:00; 37 sides):
   rules: R1 only SHARP-LED drops count as sharp evidence; R2 RETAIL-ONLY drops are public money; R3 PRICED IN (best CT EV < 0) = do not chase; R4 act only on STALE CT PRICE (Pinnacle >=5% in 1h, CT EV >= +2%); R5 a drop on confirmed team news is information, not an edge
 NFL Sun 4:25PM ET Washington Commanders @ Arizona Cardinals | h2h Arizona Cardinals to win | Pinnacle open +11.9% 1h +5.7% 6h +5.7% 24h +5.2% | all books open -27.4% 1h +2.0% (10 books) | MIXED | best CT DraftKings 3.76 EV +4.7% | [HEAVY DROP · STALE CT PRICE]
 NFL Sun 8:20PM ET Las Vegas Raiders @ Cleveland Browns | h2h Las Vegas Raiders to win | Pinnacle open -2.4% 1h +5.9% 6h -2.0% 24h -2.0% | all books open -10.0% 1h +2.4% (10 books) | NONE | best CT DraftKings 3.29 EV +6.0% | [STALE CT PRICE]
@@ -1138,11 +1137,12 @@ NFL Sun 1:00PM ET Tennessee Titans @ Jacksonville Jaguars | h2h Tennessee Titans
 EPL Sun 9:05AM ET Bournemouth @ Fulham | totals Under 2.75 | Pinnacle open +6.6% 1h +0.0% 6h +0.0% 24h +1.1% | all books open +6.6% 1h +0.0% (1 book) | NONE | no CT price | [DROPPING]
 NFL Sun 1:00PM ET New Orleans Saints @ Cincinnati Bengals | spreads New Orleans Saints +10.5 | Pinnacle open +6.4% 1h +0.0% 6h +0.0% 24h +6.4% | all books open +3.2% 1h +0.0% (2 books) | NONE | line 10->10.5 | no CT price | [DROPPING]
 EPL Sun 7:00AM ET Liverpool @ Everton | totals Over 3 | Pinnacle open +1.5% 1h +0.0% 6h +1.5% 24h +1.5% | all books open +6.1% 1h +0.0% (3 books) | SHARP-LED | line 2.75->3 | no CT price | [DROPPING · SHARP-LED DROP · LINE MOVE]
+NHL Sat 10:10PM ET Edmonton Oilers @ Seattle Kraken | totals Under 6.5 | Pinnacle open +6.0% 1h +0.5% 6h +0.5% 24h +6.0% | all books open +5.3% 1h +0.8% (9 books) | MIXED | best CT FanDuel 1.87 EV -2.9% | [DROPPING · PRICED IN]
 NFL Sun 1:00PM ET New York Giants @ Indianapolis Colts | h2h Indianapolis Colts to win | Pinnacle open +5.9% 1h -4.4% 6h -4.4% 24h -2.2% | all books open -2.6% 1h -0.9% (10 books) | NONE | best CT DraftKings 3.17 EV -7.9% | [DROPPING · PRICED IN]
 NFL Sun 1:00PM ET Tennessee Titans @ Jacksonville Jaguars | spreads Tennessee Titans +14.5 | Pinnacle open +5.7% 1h -1.1% 6h -1.1% 24h -1.7% | all books open +1.0% 1h -0.1% (9 books) | NONE | best CT FanDuel 1.83 EV -2.6% | [DROPPING · PRICED IN]
 EPL Sun 11:30AM ET Manchester City @ Arsenal | totals Over 2.75 | Pinnacle open +5.6% 1h +0.0% 6h +0.5% 24h +8.5% | all books open +5.6% 1h +0.0% (1 book) | NONE | no CT price | [DROPPING]
-NHL Sat 10:10PM ET Edmonton Oilers @ Seattle Kraken | totals Under 6.5 | Pinnacle open +5.5% 1h +0.0% 6h +0.0% 24h +5.5% | all books open +4.5% 1h +0.0% (9 books) | NONE | best CT DraftKings 1.89 EV -2.3% | [DROPPING · PRICED IN]
 NFL Mon 8:15PM ET Carolina Panthers @ Tampa Bay Buccaneers | h2h Tampa Bay Buccaneers to win | Pinnacle open +4.8% 1h +0.6% 6h +0.6% 24h +0.6% | all books open +5.3% 1h +0.2% (10 books) | NONE | best CT DraftKings 1.60 EV -2.9% | [DROPPING · PRICED IN]
+NHL Sat 10:10PM ET Edmonton Oilers @ Seattle Kraken | h2h Seattle Kraken to win | Pinnacle open +5.2% 1h +2.9% 6h +5.2% 24h +5.2% | all books open +4.0% 1h +4.6% (9 books) | SHARP-LED | best CT DraftKings 2.30 EV -4.5% | [DROPPING · SHARP-LED DROP · PRICED IN]
 EPL Sun 9:05AM ET Hull City @ Crystal Palace | totals Under 2.75 | Pinnacle open +5.2% 1h +0.0% 6h +1.6% 24h +2.7% | all books open +5.2% 1h +0.0% (1 book) | SHARP-LED | no CT price | [DROPPING · SHARP-LED DROP]
 EPL Sun 9:05AM ET Bournemouth @ Fulham | h2h Bournemouth to win | Pinnacle open +5.0% 1h +0.0% 6h +3.2% 24h +1.2% | all books open +3.9% 1h +0.0% (10 books) | SHARP-LED | best CT DraftKings 2.45 EV -2.9% | [DROPPING · SHARP-LED DROP · PRICED IN]
 EPL Sun 9:05AM ET Hull City @ Crystal Palace | spreads Hull City +0.5 | Pinnacle open +0.0% 1h +0.0% 6h -0.5% 24h -0.5% | all books open +3.0% 1h +0.0% (3 books) | NONE | line 0.75->0.5 | no CT price | [LINE MOVE]
@@ -1164,366 +1164,366 @@ NFL Sun 1:00PM ET New Orleans Saints @ Cincinnati Bengals | spreads Cincinnati B
   telegram: 2026-11-29T02:08:40+00:00 ok
 
 
-GAME SIGNALS (all 22 KRONOS signals on both sides of every game line, every tracked game in the next 36h; 154 sides; computed 2026-11-29T02:49:51+00:00; signals still at weight 0 until graduated, so they inform but do not move prices; pick-time copy frozen 90 min before start; 0 pending paper bets given signals this pass):
+GAME SIGNALS (all 22 KRONOS signals on both sides of every game line, every tracked game in the next 36h; 154 sides; computed 2026-11-29T02:59:53+00:00; signals still at weight 0 until graduated, so they inform but do not move prices; pick-time copy frozen 90 min before start; 0 pending paper bets given signals this pass):
 NHL 2026-11-29T03:10Z Edmonton Oilers @ Seattle Kraken | KRONOS Edmonton Oilers 3.2 @ Seattle Kraken 3.1
-  h2h Edmonton Oilers | sharp book 1.63 fair 60.1% | KRONOS 57.2% [see home row] | sim (raw projection) 51.9% | best CT draftkings 1.59 (EV -4.4%) | money [NEUTRAL]
-      signals: drop_pct +0.5%, steam -0.40, rlm 1, shade_pp +2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -4.4%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 1, b2b_flag 0
-  h2h Seattle Kraken | sharp book 2.42 fair 39.9% | KRONOS 42.8% [Sit] | sim (raw projection) 48.1% | best CT draftkings 2.42 (EV -3.5%) | money [SHARP]
-      signals: drop_pct -0.6%, steam +0.40, rlm 0, shade_pp -2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -3.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff -1, b2b_flag 0
-  spreads Edmonton Oilers -1.5 | sharp book 2.51 fair 38.1% | KRONOS 34.7% [see home row] | sim (raw projection) 28.6% | best CT fanduel 2.48 (EV -5.5%) | money [NEUTRAL]
-      signals: drop_pct -0.1%, steam +0.60, rlm 0, shade_pp +1.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -5.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 1, b2b_flag 0
-  spreads Seattle Kraken +1.5 | sharp book 1.58 fair 61.9% | KRONOS 65.3% [Lean Seattle Kraken] | sim (raw projection) 71.4% | best CT draftkings 1.57 (EV -2.8%) | money [PUBLIC]
-      signals: drop_pct +0.2%, steam -0.60, rlm 0, shade_pp -1.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -2.8%, is_fav 1, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff -1, b2b_flag 0
-  totals Over 6.5 | sharp book 2.01 fair 48.3% | KRONOS 46.8% [see Under row] | sim (raw projection) 44.2% | best CT fanduel 1.98 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct -4.7%, steam -4.70, rlm 0, shade_pp +0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
-  totals Under 6.5 | sharp book 1.88 fair 51.7% | KRONOS 53.2% [Sit] | sim (raw projection) 55.8% | best CT draftkings 1.89 (EV -2.2%) | money [SHARP]
-      signals: drop_pct +4.8%, steam +4.70, rlm 0, shade_pp -0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.34, edge -2.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+  h2h Edmonton Oilers | sharp book 1.67 fair 58.8% | KRONOS 57.2% [see home row] | sim (raw projection) 51.9% | best CT draftkings 1.65 (EV -3.0%) | money [NEUTRAL]
+      signals: drop_pct -3.0%, steam -18.40, rlm 1, shade_pp +0.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -3.0%, is_fav 1, is_home 0, drop_1h -0.025, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 1, b2b_flag 0
+  h2h Seattle Kraken | sharp book 2.35 fair 41.2% | KRONOS 42.8% [Sit] | sim (raw projection) 48.1% | best CT draftkings 2.3 (EV -5.2%) | money [SHARP]
+      signals: drop_pct +4.2%, steam +18.40, rlm 0, shade_pp -0.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -5.1%, is_fav 0, is_home 1, drop_1h 0.029, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff -1, b2b_flag 0
+  spreads Edmonton Oilers -1.5 | sharp book 2.55 fair 37.4% | KRONOS 34.7% [see home row] | sim (raw projection) 28.6% | best CT draftkings 2.54 (EV -5.1%) | money [NEUTRAL]
+      signals: drop_pct -3.8%, steam +0.60, rlm 0, shade_pp -1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -5.1%, is_fav 0, is_home 0, drop_1h -0.016, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 1, b2b_flag 0
+  spreads Seattle Kraken +1.5 | sharp book 1.56 fair 62.6% | KRONOS 65.3% [Lean Seattle Kraken] | sim (raw projection) 71.4% | best CT draftkings 1.54 (EV -3.5%) | money [SHARP]
+      signals: drop_pct +2.8%, steam -0.60, rlm 0, shade_pp +1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -3.5%, is_fav 1, is_home 1, drop_1h 0.013, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff -1, b2b_flag 0
+  totals Over 6.5 | sharp book 2.02 fair 48.0% | KRONOS 46.8% [see Under row] | sim (raw projection) 44.2% | best CT draftkings 1.98 (EV -5.0%) | money [NEUTRAL]
+      signals: drop_pct -5.8%, steam -4.60, rlm 0, shade_pp +0.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -5.0%, is_fav n/a, is_home n/a, drop_1h -0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+  totals Under 6.5 | sharp book 1.87 fair 52.0% | KRONOS 53.2% [Sit] | sim (raw projection) 55.8% | best CT fanduel 1.87 (EV -2.7%) | money [SHARP]
+      signals: drop_pct +5.6%, steam +4.60, rlm 0, shade_pp -0.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 0.17, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T12:00Z Liverpool @ Everton | KRONOS Liverpool 1.6 @ Everton 1.3 | market margin -0.8 total 3.2
   h2h Draw | sharp book 4.02 fair 23.8% | KRONOS 24.8% [Sit] | sim n/a | best CT draftkings 4 (EV -4.9%) | money [AGAINST]
-      signals: drop_pct -16.1%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -4.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -16.1%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -4.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Everton | sharp book 4.65 fair 20.5% | KRONOS 23.8% [Lean Everton] | sim n/a | best CT fanduel 4.6 (EV -5.9%) | money [AGAINST]
-      signals: drop_pct -29.4%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -5.9%, is_fav 0, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -29.4%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -5.9%, is_fav 0, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Liverpool | sharp book 1.76 fair 55.8% | KRONOS 51.4% [Sit] | sim n/a | best CT draftkings 1.74 (EV -2.9%) | money [SHARP]
-      signals: drop_pct +10.6%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -2.9%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +10.6%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -2.9%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Everton +0.75 | sharp book 1.93 fair 50.5% | KRONOS 54.8% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam -0.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -2.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -0.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -2.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Liverpool -0.75 | sharp book 1.97 fair 49.5% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam +0.20, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +0.20, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 3 | sharp book 1.93 fair 50.4% | KRONOS 47.6% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +9.2%, steam +3.40, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +9.2%, steam +3.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 3 | sharp book 1.96 fair 49.6% | KRONOS n/a | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -9.0%, steam -3.40, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9.17, edge -2.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -9.0%, steam -3.30, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 9, edge -2.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T14:05Z Bournemouth @ Fulham | KRONOS Bournemouth 1.2 @ Fulham 1.2 | market margin -0.2 total 2.8
   h2h Bournemouth | sharp book 2.45 fair 39.8% | KRONOS 38.4% [Sit] | sim n/a | best CT draftkings 2.45 (EV -2.5%) | money [SHARP]
-      signals: drop_pct +4.1%, steam +1.00, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +4.1%, steam +1.00, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Draw | sharp book 3.51 fair 27.5% | KRONOS 28.4% [Sit] | sim n/a | best CT draftkings 3.45 (EV -5.1%) | money [SHARP]
-      signals: drop_pct +1.1%, steam +0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -5.1%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.1%, steam +0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -5.1%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Fulham | sharp book 2.97 fair 32.7% | KRONOS 33.2% [Sit] | sim n/a | best CT draftkings 2.9 (EV -5.3%) | money [AGAINST]
-      signals: drop_pct -8.6%, steam -1.00, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -5.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -8.6%, steam -1.00, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -5.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Bournemouth +0 | sharp book 1.78 fair 55.0% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +7.7%, steam +0.50, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.1%, is_fav 1, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +7.7%, steam +0.50, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.1%, is_fav 1, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Fulham +0 | sharp book 2.16 fair 45.0% | KRONOS 46.4% [Sit] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -9.1%, steam -0.50, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -9.1%, steam -0.50, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 2.75 | sharp book 2.07 fair 46.8% | KRONOS 42.9% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -9.2%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -9.2%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 2.75 | sharp book 1.83 fair 53.2% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +7.1%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +7.1%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T14:05Z Newcastle United @ Brighton and Hove Albion | KRONOS Newcastle United 1.0 @ Brighton and Hove Albion 1.9 | market margin +1.0 total 3.2
   h2h Brighton and Hove Albion | sharp book 1.6 fair 61.5% | KRONOS 59.2% [Sit] | sim n/a | best CT draftkings 1.56 (EV -4.1%) | money [AGAINST]
-      signals: drop_pct -0.9%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -4.1%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.9%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -4.1%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Draw | sharp book 4.54 fair 20.9% | KRONOS 22.2% [Sit] | sim n/a | best CT draftkings 4.5 (EV -5.9%) | money [NEUTRAL]
-      signals: drop_pct -2.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -5.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -2.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -5.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Newcastle United | sharp book 5.36 fair 17.6% | KRONOS 18.6% [Sit] | sim n/a | best CT fanduel 5.6 (EV -1.4%) | money [NEUTRAL]
-      signals: drop_pct -2.1%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -1.4%, is_fav 0, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -2.1%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -1.4%, is_fav 0, is_home 0, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Brighton and Hove Albion -1 | sharp book 1.98 fair 49.3% | KRONOS 47.4% [Sit] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -1.7%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -1.7%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Newcastle United +1 | sharp book 1.93 fair 50.7% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +1.1%, steam +0.70, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.1%, steam +0.70, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 3 | sharp book 1.87 fair 52.0% | KRONOS 49.0% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -0.4%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.4%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 3 | sharp book 2.02 fair 48.0% | KRONOS n/a | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -0.5%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.5%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T14:05Z Hull City @ Crystal Palace | KRONOS Hull City 1.3 @ Crystal Palace 1.4 | market margin +0.6 total 2.8
   h2h Crystal Palace | sharp book 1.96 fair 50.0% | KRONOS 45.7% [Sit] | sim n/a | best CT draftkings 1.95 (EV -2.5%) | money [AGAINST]
-      signals: drop_pct -4.5%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -4.5%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Draw | sharp book 3.74 fair 25.7% | KRONOS 26.5% [Sit] | sim n/a | best CT fanduel 3.7 (EV -4.9%) | money [SHARP]
-      signals: drop_pct +2.9%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -4.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +2.9%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -4.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Hull City | sharp book 3.95 fair 24.3% | KRONOS 27.8% [Lean Hull City] | sim n/a | best CT fanduel 4 (EV -2.8%) | money [NEUTRAL]
-      signals: drop_pct +1.2%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.2%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Crystal Palace -0.5 | sharp book 1.96 fair 49.7% | KRONOS 45.9% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -5.7%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -5.7%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Hull City +0.5 | sharp book 1.94 fair 50.3% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +4.7%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +4.7%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 2.75 | sharp book 2.08 fair 46.7% | KRONOS 46.1% [Sit] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -8.2%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.9%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -8.2%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.9%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 2.75 | sharp book 1.83 fair 53.3% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +5.5%, steam +0.70, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.4%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +5.5%, steam +0.70, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.4%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T14:05Z Tottenham Hotspur @ Sunderland | KRONOS Tottenham Hotspur 1.3 @ Sunderland 1.0 | market margin -0.6 total 2.6
   h2h Draw | sharp book 3.51 fair 27.4% | KRONOS 28.6% [Sit] | sim n/a | best CT fanduel 3.5 (EV -4.2%) | money [AGAINST]
-      signals: drop_pct -4.5%, steam -6.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -4.2%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -4.5%, steam -6.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -4.2%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Sunderland | sharp book 4.26 fair 22.4% | KRONOS 24.6% [Sit] | sim n/a | best CT fanduel 4.1 (EV -8.1%) | money [AGAINST]
-      signals: drop_pct -19.3%, steam -6.50, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -8.1%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -19.3%, steam -6.40, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -8.1%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Tottenham Hotspur | sharp book 1.95 fair 50.2% | KRONOS 46.8% [Sit] | sim n/a | best CT draftkings 1.95 (EV -2.1%) | money [SHARP]
-      signals: drop_pct +13.1%, steam +6.50, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.1%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +13.1%, steam +6.40, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.1%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Sunderland +0.5 | sharp book 1.95 fair 50.0% | KRONOS 53.0% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -12.4%, steam -2.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -12.4%, steam -2.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Tottenham Hotspur -0.5 | sharp book 1.95 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +13.0%, steam +2.30, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +13.0%, steam +2.30, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.5%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 2.5 | sharp book 2.02 fair 48.0% | KRONOS 45.0% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -2.3%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -2.3%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 2.5 | sharp book 1.87 fair 52.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +1.9%, steam 0, rlm 0, shade_pp -0.3, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.25, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.9%, steam 0, rlm 0, shade_pp -0.3, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 11.09, edge -2.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 EPL 2026-11-29T16:30Z Manchester City @ Arsenal | KRONOS Manchester City 1.0 @ Arsenal 1.6 | market margin +0.5 total 3.0
   h2h Arsenal | sharp book 2.01 fair 48.7% | KRONOS 48.6% [Sit] | sim n/a | best CT draftkings 2 (EV -2.5%) | money [NEUTRAL]
-      signals: drop_pct -4.4%, steam -1.10, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -4.4%, steam -1.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -2.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Draw | sharp book 3.83 fair 25.1% | KRONOS 26.0% [Sit] | sim n/a | best CT draftkings 3.75 (EV -5.9%) | money [AGAINST]
-      signals: drop_pct -8.4%, steam -0.80, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -5.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -8.4%, steam -0.80, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -5.9%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   h2h Manchester City | sharp book 3.68 fair 26.2% | KRONOS 25.4% [Sit] | sim n/a | best CT fanduel 3.6 (EV -5.8%) | money [NEUTRAL]
-      signals: drop_pct -5.1%, steam +2.10, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -5.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -5.1%, steam +2.00, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -5.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Arsenal -0.5 | sharp book 2.01 fair 48.5% | KRONOS 48.8% [Sit] | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct -0.3%, steam -0.10, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -2.4%, is_fav 0, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.3%, steam -0.10, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -2.4%, is_fav 0, is_home 1, drop_1h 0, pin_led 1, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   spreads Manchester City +0.5 | sharp book 1.9 fair 51.5% | KRONOS n/a | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -1.0%, steam +0.10, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -2.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -1.0%, steam +0.10, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -2.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Over 2.75 | sharp book 1.84 fair 52.9% | KRONOS 48.6% [Sit (not offered at your books)] | sim n/a | best CT no CT price | money [SHARP]
-      signals: drop_pct +6.0%, steam +3.40, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -2.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +6.0%, steam +3.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -2.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 2.75 | sharp book 2.06 fair 47.1% | KRONOS n/a | sim n/a | best CT no CT price | money [AGAINST]
-      signals: drop_pct -8.7%, steam -3.40, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.67, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -8.7%, steam -3.30, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 13.5, edge -3.1%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z Baltimore Ravens @ Houston Texans | KRONOS Baltimore Ravens 21.5 @ Houston Texans 27.1 | market margin +6.5 total 47.5
   h2h Baltimore Ravens | sharp book 3.49 fair 26.6% | KRONOS 27.7% [see home row] | sim (raw projection) 33.3% | best CT draftkings 3.65 (EV -2.8%) | money [NEUTRAL]
-      signals: drop_pct -4.9%, steam 0, rlm 0, shade_pp -1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -2.8%, is_fav 0, is_home 0, drop_1h 0.006, pin_led 0, coach_ats n/a, role_ats 0.124, spot_ats 0.033, h2h_ats 0.214, ref_over n/a, out_diff 1, rest_diff -2, b2b_flag 0
+      signals: drop_pct -4.9%, steam 0, rlm 0, shade_pp -1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -2.8%, is_fav 0, is_home 0, drop_1h 0.006, pin_led 0, coach_ats n/a, role_ats 0.124, spot_ats 0.033, h2h_ats 0.214, ref_over n/a, out_diff 1, rest_diff -2, b2b_flag 0
   h2h Houston Texans | sharp book 1.34 fair 73.4% | KRONOS 72.3% [Sit (edge too large — check inputs)] | sim (raw projection) 66.7% | best CT fanduel 1.33 (EV -2.4%) | money [AGAINST]
-      signals: drop_pct +1.5%, steam 0, rlm 1, shade_pp +1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -2.4%, is_fav 1, is_home 1, drop_1h -0.008, pin_led 0, coach_ats -0.095, role_ats -0.124, spot_ats -0.033, h2h_ats -0.214, ref_over n/a, out_diff -1, rest_diff 2, b2b_flag 0
+      signals: drop_pct +1.5%, steam 0, rlm 1, shade_pp +1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -2.4%, is_fav 1, is_home 1, drop_1h -0.008, pin_led 0, coach_ats -0.095, role_ats -0.124, spot_ats -0.033, h2h_ats -0.214, ref_over n/a, out_diff -1, rest_diff 2, b2b_flag 0
   spreads Baltimore Ravens +6.5 | sharp book 1.95 fair 49.7% | KRONOS 50.2% [see home row] | sim (raw projection) 52.8% | best CT draftkings 1.95 (EV -3.0%) | money [SHARP]
-      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -3.0%, is_fav 0, is_home 0, drop_1h 0.01, pin_led 1, coach_ats n/a, role_ats 0.124, spot_ats 0.033, h2h_ats 0.214, ref_over n/a, out_diff 1, rest_diff -2, b2b_flag 0
+      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -3.0%, is_fav 0, is_home 0, drop_1h 0.01, pin_led 1, coach_ats n/a, role_ats 0.124, spot_ats 0.033, h2h_ats 0.214, ref_over n/a, out_diff 1, rest_diff -2, b2b_flag 0
   spreads Houston Texans -6.5 | sharp book 1.93 fair 50.3% | KRONOS 49.8% [Sit] | sim (raw projection) 47.2% | best CT fanduel 1.91 (EV -4.0%) | money [NEUTRAL]
-      signals: drop_pct +0.4%, steam 0, rlm 1, shade_pp +0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -4.0%, is_fav 1, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.095, role_ats -0.124, spot_ats -0.033, h2h_ats -0.214, ref_over n/a, out_diff -1, rest_diff 2, b2b_flag 0
+      signals: drop_pct +0.4%, steam 0, rlm 1, shade_pp +0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -4.0%, is_fav 1, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.095, role_ats -0.124, spot_ats -0.033, h2h_ats -0.214, ref_over n/a, out_diff -1, rest_diff 2, b2b_flag 0
   totals Over 47.5 | sharp book 1.94 fair 49.9% | KRONOS 50.4% [see Under row] | sim (raw projection) 53.2% | best CT fanduel 1.95 (EV -2.8%) | money [SHARP]
-      signals: drop_pct n/a, steam +0.70, rlm 0, shade_pp -1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -2.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +0.70, rlm 0, shade_pp -1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -2.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 47.5 | sharp book 1.93 fair 50.1% | KRONOS 49.6% [Sit] | sim (raw projection) 46.8% | best CT draftkings 1.88 (EV -5.7%) | money [AGAINST]
-      signals: drop_pct n/a, steam -0.70, rlm 0, shade_pp +1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -5.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -0.70, rlm 0, shade_pp +1.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -5.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z New Orleans Saints @ Cincinnati Bengals | KRONOS New Orleans Saints 18.7 @ Cincinnati Bengals 29.4 | market margin +10.5 total 48.0
   h2h Cincinnati Bengals | sharp book 1.18 fair 83.4% | KRONOS 83.2% [Sit] | sim (raw projection) 79.7% | best CT draftkings 1.18 (EV -1.5%) | money [PUBLIC]
-      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp +1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -1.6%, is_fav 1, is_home 1, drop_1h 0.008, pin_led 0, coach_ats 0.017, role_ats -0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff -2, b2b_flag 0
+      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp +1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -1.6%, is_fav 1, is_home 1, drop_1h 0.008, pin_led 0, coach_ats 0.017, role_ats -0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff -2, b2b_flag 0
   h2h New Orleans Saints | sharp book 5.17 fair 16.6% | KRONOS 16.8% [see home row] | sim (raw projection) 20.3% | best CT fanduel 5.4 (EV -10.5%) | money [SHARP]
-      signals: drop_pct -7.7%, steam 0, rlm 0, shade_pp -1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -10.5%, is_fav 0, is_home 0, drop_1h -0.028, pin_led 0, coach_ats -0.024, role_ats 0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 2, b2b_flag 0
+      signals: drop_pct -7.7%, steam 0, rlm 0, shade_pp -1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -10.5%, is_fav 0, is_home 0, drop_1h -0.028, pin_led 0, coach_ats -0.024, role_ats 0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 2, b2b_flag 0
   spreads Cincinnati Bengals -10.5 | sharp book 2.16 fair 44.7% | KRONOS 45.6% [Sit (edge too large — check inputs)] | sim (raw projection) 50.9% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct n/a, steam -4.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -3.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats 0.017, role_ats -0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff -2, b2b_flag 0
+      signals: drop_pct n/a, steam -4.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -3.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats 0.017, role_ats -0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff -2, b2b_flag 0
   spreads New Orleans Saints +10.5 | sharp book 1.76 fair 55.3% | KRONOS 54.4% [see home row] | sim (raw projection) 49.1% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct n/a, steam +4.30, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -2.6%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats -0.024, role_ats 0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 2, b2b_flag 0
+      signals: drop_pct n/a, steam +4.20, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -2.6%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats -0.024, role_ats 0.126, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 2, b2b_flag 0
   totals Over 48 | sharp book 1.93 fair 50.1% | KRONOS 50.2% [see Under row] | sim (raw projection) 50.3% | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam -10.40, rlm 1, shade_pp +0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -10.20, rlm 1, shade_pp +0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 48 | sharp book 1.94 fair 49.9% | KRONOS 49.8% [Sit] | sim (raw projection) 49.7% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam +10.40, rlm 0, shade_pp -0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15.17, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +10.20, rlm 0, shade_pp -0.7, role_change 0, injury_q 0, snap_pct n/a, wind_mph 13.6, hours 15, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z New York Giants @ Indianapolis Colts | KRONOS New York Giants 24.9 @ Indianapolis Colts 17.8 | market margin -5.5 total 42.0
   h2h Indianapolis Colts | sharp book 3.32 fair 27.9% | KRONOS 28.2% [Sit] | sim (raw projection) 29.2% | best CT draftkings 3.17 (EV -11.6%) | money [NEUTRAL]
-      signals: drop_pct -0.6%, steam -1.40, rlm 0, shade_pp +3.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -11.6%, is_fav 0, is_home 1, drop_1h -0.044, pin_led 0, coach_ats -0.024, role_ats -0.087, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff 2, b2b_flag 0
+      signals: drop_pct -0.6%, steam -1.40, rlm 0, shade_pp +3.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -11.6%, is_fav 0, is_home 1, drop_1h -0.044, pin_led 0, coach_ats -0.024, role_ats -0.087, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff 2, b2b_flag 0
   h2h New York Giants | sharp book 1.36 fair 72.1% | KRONOS 71.8% [see home row] | sim (raw projection) 70.8% | best CT fanduel 1.4 (EV +0.9%) | money [NEUTRAL]
-      signals: drop_pct +0.8%, steam +1.40, rlm 1, shade_pp -3.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge +0.9%, is_fav 1, is_home 0, drop_1h 0.022, pin_led 0, coach_ats 0.045, role_ats 0.087, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff -2, b2b_flag 0
+      signals: drop_pct +0.8%, steam +1.40, rlm 1, shade_pp -3.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge +0.9%, is_fav 1, is_home 0, drop_1h 0.022, pin_led 0, coach_ats 0.045, role_ats 0.087, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff -2, b2b_flag 0
   spreads Indianapolis Colts +5.5 | sharp book 1.92 fair 50.7% | KRONOS 49.8% [Sit] | sim (raw projection) 45.0% | best CT draftkings 1.89 (EV -4.2%) | money [SHARP]
-      signals: drop_pct n/a, steam +1.40, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -4.2%, is_fav 1, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.024, role_ats -0.087, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff 2, b2b_flag 0
+      signals: drop_pct n/a, steam +1.40, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -4.2%, is_fav 1, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.024, role_ats -0.087, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff 2, b2b_flag 0
   spreads New York Giants -5.5 | sharp book 1.97 fair 49.3% | KRONOS 50.2% [see home row] | sim (raw projection) 55.0% | best CT fanduel 1.95 (EV -3.8%) | money [AGAINST]
-      signals: drop_pct n/a, steam -1.40, rlm 1, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -3.8%, is_fav 0, is_home 0, drop_1h 0.005, pin_led 0, coach_ats 0.045, role_ats 0.087, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff -2, b2b_flag 0
+      signals: drop_pct n/a, steam -1.40, rlm 1, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -3.8%, is_fav 0, is_home 0, drop_1h 0.005, pin_led 0, coach_ats 0.045, role_ats 0.087, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff -2, b2b_flag 0
   totals Over 42 | sharp book 1.96 fair 49.3% | KRONOS 49.7% [see Under row] | sim (raw projection) 52.0% | best CT no CT price | money [SHARP]
-      signals: drop_pct +1.0%, steam +0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.0%, steam +0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 42 | sharp book 1.91 fair 50.7% | KRONOS 50.3% [Sit] | sim (raw projection) 48.0% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct -1.6%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -1.6%, steam -0.70, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z Atlanta Falcons @ Minnesota Vikings | KRONOS Atlanta Falcons 17.7 @ Minnesota Vikings 24.4 | market margin +7.0 total 41.5
   h2h Atlanta Falcons | sharp book 3.55 fair 26.1% | KRONOS 26.8% [see home row] | sim (raw projection) 30.1% | best CT fanduel 3.65 (EV -4.8%) | money [NEUTRAL]
-      signals: drop_pct +0.7%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -4.8%, is_fav 0, is_home 0, drop_1h 0.006, pin_led 1, coach_ats -0.129, role_ats 0.062, spot_ats 0, h2h_ats -0.167, ref_over n/a, out_diff -2, rest_diff 8, b2b_flag 0
+      signals: drop_pct +0.7%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -4.8%, is_fav 0, is_home 0, drop_1h 0.006, pin_led 1, coach_ats -0.129, role_ats 0.062, spot_ats 0, h2h_ats -0.167, ref_over n/a, out_diff -2, rest_diff 8, b2b_flag 0
   h2h Minnesota Vikings | sharp book 1.33 fair 73.9% | KRONOS 73.2% [Sit] | sim (raw projection) 69.9% | best CT draftkings 1.33 (EV -1.7%) | money [AGAINST]
-      signals: drop_pct -1.0%, steam 0, rlm 1, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -1.7%, is_fav 1, is_home 1, drop_1h -0.008, pin_led 0, coach_ats 0.038, role_ats -0.062, spot_ats 0, h2h_ats 0.167, ref_over n/a, out_diff 2, rest_diff -8, b2b_flag 0
+      signals: drop_pct -1.0%, steam 0, rlm 1, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -1.7%, is_fav 1, is_home 1, drop_1h -0.008, pin_led 0, coach_ats 0.038, role_ats -0.062, spot_ats 0, h2h_ats 0.167, ref_over n/a, out_diff 2, rest_diff -8, b2b_flag 0
   spreads Atlanta Falcons +7 | sharp book 1.85 fair 52.6% | KRONOS 52.3% [see home row] | sim (raw projection) 50.7% | best CT fanduel 1.87 (EV -1.7%) | money [SHARP]
-      signals: drop_pct +3.0%, steam +7.30, rlm 0, shade_pp -2.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -1.7%, is_fav 1, is_home 0, drop_1h 0.005, pin_led 1, coach_ats -0.129, role_ats 0.062, spot_ats 0, h2h_ats -0.167, ref_over n/a, out_diff -2, rest_diff 8, b2b_flag 0
+      signals: drop_pct +3.0%, steam +7.10, rlm 0, shade_pp -2.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -1.7%, is_fav 1, is_home 0, drop_1h 0.005, pin_led 1, coach_ats -0.129, role_ats 0.062, spot_ats 0, h2h_ats -0.167, ref_over n/a, out_diff -2, rest_diff 8, b2b_flag 0
   spreads Minnesota Vikings -7 | sharp book 2.04 fair 47.4% | KRONOS 47.7% [Sit] | sim (raw projection) 49.3% | best CT fanduel 1.95 (EV -7.5%) | money [AGAINST]
-      signals: drop_pct -2.9%, steam -7.30, rlm 1, shade_pp +2.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -7.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats 0.038, role_ats -0.062, spot_ats 0, h2h_ats 0.167, ref_over n/a, out_diff 2, rest_diff -8, b2b_flag 0
+      signals: drop_pct -2.9%, steam -7.10, rlm 1, shade_pp +2.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -7.5%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats 0.038, role_ats -0.062, spot_ats 0, h2h_ats 0.167, ref_over n/a, out_diff 2, rest_diff -8, b2b_flag 0
   totals Over 41.5 | sharp book 1.93 fair 50.0% | KRONOS 50.3% [see Under row] | sim (raw projection) 51.8% | best CT draftkings 1.92 (EV -4.0%) | money [SHARP]
-      signals: drop_pct +0.0%, steam +0.70, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -4.0%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam +0.70, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -4.0%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 41.5 | sharp book 1.93 fair 50.0% | KRONOS 49.7% [Sit] | sim (raw projection) 48.2% | best CT draftkings 1.91 (EV -4.5%) | money [PUBLIC]
-      signals: drop_pct +0.0%, steam -0.70, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15.17, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam -0.70, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 15, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z Tennessee Titans @ Jacksonville Jaguars | KRONOS Tennessee Titans 18.2 @ Jacksonville Jaguars 31.5 | market margin +14.5 total 48.5
   h2h Jacksonville Jaguars | sharp book 1.11 fair 89.2% | KRONOS 88.4% [Sit] | sim (raw projection) 84.7% | best CT draftkings 1.11 (EV -0.9%) | money [AGAINST]
-      signals: drop_pct -1.2%, steam 0, rlm 1, shade_pp +0.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -0.9%, is_fav 1, is_home 1, drop_1h -0.009, pin_led 0, coach_ats 0.143, role_ats 0.274, spot_ats 0.025, h2h_ats 0.2, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
+      signals: drop_pct -1.2%, steam 0, rlm 1, shade_pp +0.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -0.9%, is_fav 1, is_home 1, drop_1h -0.009, pin_led 0, coach_ats 0.143, role_ats 0.274, spot_ats 0.025, h2h_ats 0.2, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
   h2h Tennessee Titans | sharp book 7.72 fair 10.8% | KRONOS 11.6% [see home row] | sim (raw projection) 15.3% | best CT fanduel 7.6 (EV -18.2%) | money [SHARP]
-      signals: drop_pct +5.5%, steam 0, rlm 0, shade_pp -0.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -18.2%, is_fav 0, is_home 0, drop_1h 0.009, pin_led 0, coach_ats -0.145, role_ats -0.274, spot_ats -0.025, h2h_ats -0.2, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
+      signals: drop_pct +5.5%, steam 0, rlm 0, shade_pp -0.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -18.2%, is_fav 0, is_home 0, drop_1h 0.009, pin_led 0, coach_ats -0.145, role_ats -0.274, spot_ats -0.025, h2h_ats -0.2, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
   spreads Jacksonville Jaguars -14.5 | sharp book 2.08 fair 46.7% | KRONOS 46.6% [Sit] | sim (raw projection) 46.3% | best CT fanduel 2 (EV -6.7%) | money [AGAINST]
-      signals: drop_pct -4.6%, steam -0.50, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -6.7%, is_fav 0, is_home 1, drop_1h 0.01, pin_led 1, coach_ats 0.143, role_ats 0.274, spot_ats 0.025, h2h_ats 0.2, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
+      signals: drop_pct -4.6%, steam -0.50, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -6.7%, is_fav 0, is_home 1, drop_1h 0.01, pin_led 1, coach_ats 0.143, role_ats 0.274, spot_ats 0.025, h2h_ats 0.2, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
   spreads Tennessee Titans +14.5 | sharp book 1.83 fair 53.3% | KRONOS 53.4% [see home row] | sim (raw projection) 53.7% | best CT fanduel 1.83 (EV -2.4%) | money [SHARP]
-      signals: drop_pct +4.1%, steam +0.50, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -2.4%, is_fav 1, is_home 0, drop_1h -0.011, pin_led 0, coach_ats -0.145, role_ats -0.274, spot_ats -0.025, h2h_ats -0.2, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
+      signals: drop_pct +4.1%, steam +0.50, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -2.4%, is_fav 1, is_home 0, drop_1h -0.011, pin_led 0, coach_ats -0.145, role_ats -0.274, spot_ats -0.025, h2h_ats -0.2, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
   totals Over 48.5 | sharp book 1.99 fair 48.5% | KRONOS 49.3% [see Under row] | sim (raw projection) 53.7% | best CT draftkings 1.95 (EV -5.4%) | money [SHARP]
-      signals: drop_pct n/a, steam -0.40, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -5.4%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -0.40, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -5.4%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 48.5 | sharp book 1.88 fair 51.5% | KRONOS 50.7% [Sit] | sim (raw projection) 46.3% | best CT draftkings 1.87 (EV -3.7%) | money [AGAINST]
-      signals: drop_pct n/a, steam +0.40, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15.17, edge -3.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +0.40, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 7.2, hours 15, edge -3.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T18:00Z New York Jets @ Miami Dolphins | KRONOS New York Jets 22.4 @ Miami Dolphins 16.6 | market margin -5.5 total 40.0
   h2h Miami Dolphins | sharp book 3.06 fair 30.5% | KRONOS 30.8% [Sit] | sim (raw projection) 32.8% | best CT fanduel 3.2 (EV -2.3%) | money [NEUTRAL]
-      signals: drop_pct -15.5%, steam 0, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -2.3%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.08, role_ats -0.024, spot_ats -0.027, h2h_ats 0.1, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 0
+      signals: drop_pct -15.5%, steam 0, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -2.3%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.08, role_ats -0.024, spot_ats -0.027, h2h_ats 0.1, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 0
   h2h New York Jets | sharp book 1.41 fair 69.5% | KRONOS 69.2% [see home row] | sim (raw projection) 67.2% | best CT draftkings 1.38 (EV -4.1%) | money [SHARP]
-      signals: drop_pct +8.9%, steam 0, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -4.1%, is_fav 1, is_home 0, drop_1h 0.007, pin_led 0, coach_ats n/a, role_ats 0.024, spot_ats 0.027, h2h_ats -0.1, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 0
+      signals: drop_pct +8.9%, steam 0, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -4.1%, is_fav 1, is_home 0, drop_1h 0.007, pin_led 0, coach_ats n/a, role_ats 0.024, spot_ats 0.027, h2h_ats -0.1, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 0
   spreads Miami Dolphins +5.5 | sharp book 1.98 fair 49.1% | KRONOS 48.7% [Sit] | sim (raw projection) 49.1% | best CT fanduel 1.94 (EV -4.8%) | money [AGAINST]
-      signals: drop_pct n/a, steam -6.50, rlm 0, shade_pp +1.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -4.8%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.08, role_ats -0.024, spot_ats -0.027, h2h_ats 0.1, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 0
+      signals: drop_pct n/a, steam -6.40, rlm 0, shade_pp +1.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -4.8%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.08, role_ats -0.024, spot_ats -0.027, h2h_ats 0.1, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 0
   spreads New York Jets -5.5 | sharp book 1.91 fair 50.9% | KRONOS 51.3% [see home row] | sim (raw projection) 50.9% | best CT draftkings 1.91 (EV -2.7%) | money [SHARP]
-      signals: drop_pct n/a, steam +6.50, rlm 0, shade_pp -1.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -2.7%, is_fav 1, is_home 0, drop_1h 0.01, pin_led 0, coach_ats n/a, role_ats 0.024, spot_ats 0.027, h2h_ats -0.1, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 0
+      signals: drop_pct n/a, steam +6.40, rlm 0, shade_pp -1.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -2.7%, is_fav 1, is_home 0, drop_1h 0.01, pin_led 0, coach_ats n/a, role_ats 0.024, spot_ats 0.027, h2h_ats -0.1, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 0
   totals Over 40 | sharp book 1.93 fair 50.0% | KRONOS 49.6% [see Under row] | sim (raw projection) 47.1% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct n/a, steam 0, rlm 1, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam 0, rlm 1, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 40 | sharp book 1.93 fair 50.0% | KRONOS 50.4% [Sit] | sim (raw projection) 52.9% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam 0, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam 0, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 1.8, hours 15, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NHL 2026-11-29T19:10Z Minnesota Wild @ Chicago Blackhawks | KRONOS Minnesota Wild 3.8 @ Chicago Blackhawks 2.2
   h2h Chicago Blackhawks | sharp book 3.09 fair 30.4% | KRONOS 28.4% [Sit (goalie unconfirmed)] | sim (raw projection) 26.2% | best CT fanduel 3.2 (EV -2.7%) | money [AGAINST]
-      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp -2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.34, edge -2.7%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
+      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp -2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.17, edge -2.7%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 0
   h2h Minnesota Wild | sharp book 1.41 fair 69.6% | KRONOS 71.6% [see home row] | sim (raw projection) 73.8% | best CT draftkings 1.4 (EV -2.6%) | money [SHARP]
-      signals: drop_pct +0.7%, steam 0, rlm 0, shade_pp +2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.34, edge -2.6%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
+      signals: drop_pct +0.7%, steam 0, rlm 0, shade_pp +2.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.17, edge -2.6%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 0
   totals Over 6 | sharp book 1.91 fair 50.4% | KRONOS 49.3% [see Under row] | sim (raw projection) 39.4% | best CT no CT price | money [SHARP]
-      signals: drop_pct +1.8%, steam +1.30, rlm 0, shade_pp -1.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.34, edge -3.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +1.8%, steam +1.30, rlm 0, shade_pp -1.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.17, edge -3.7%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 6 | sharp book 1.94 fair 49.6% | KRONOS 50.7% [Sit (goalie unconfirmed)] | sim (raw projection) 44.6% | best CT no CT price | money [AGAINST]
-      signals: drop_pct -1.7%, steam -1.30, rlm 0, shade_pp +1.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.34, edge -3.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -1.7%, steam -1.30, rlm 0, shade_pp +1.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 16.17, edge -3.8%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T20:40Z Miami Heat @ Cleveland Cavaliers | KRONOS Miami Heat 116.0 @ Cleveland Cavaliers 117.9 | market margin +1.5 total 238.5
   h2h Cleveland Cavaliers | sharp book 1.86 fair 52.3% | KRONOS 56.1% [Sit] | sim (raw projection) 56.3% | best CT fanduel 1.83 (EV -4.3%) | money [PUBLIC]
-      signals: drop_pct -0.0%, steam 0, rlm 0, shade_pp +1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -4.3%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag -1
+      signals: drop_pct -0.0%, steam 0, rlm 0, shade_pp +1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -4.3%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag -1
   h2h Miami Heat | sharp book 2.03 fair 47.7% | KRONOS 43.9% [see home row] | sim (raw projection) 43.7% | best CT draftkings 2.05 (EV -2.2%) | money [NEUTRAL]
-      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp -1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -2.2%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 1
+      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp -1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -2.2%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 1
   spreads Cleveland Cavaliers -1.5 | sharp book 1.93 fair 50.3% | KRONOS 51.3% [Sit] | sim (raw projection) 51.4% | best CT draftkings 1.91 (EV -4.0%) | money [NEUTRAL]
-      signals: drop_pct -0.5%, steam 0, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -4.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag -1
+      signals: drop_pct -0.5%, steam 0, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -4.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag -1
   spreads Miami Heat +1.5 | sharp book 1.95 fair 49.7% | KRONOS 48.7% [see home row] | sim (raw projection) 48.6% | best CT draftkings 1.91 (EV -5.0%) | money [NEUTRAL]
-      signals: drop_pct +0.5%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -5.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 1
+      signals: drop_pct +0.5%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -5.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 1
   totals Over 238.5 | sharp book 1.93 fair 50.0% | KRONOS 39.7% [see Under row] | sim (raw projection) 39.1% | best CT draftkings 1.91 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct -0.6%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.6%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 238.5 | sharp book 1.93 fair 50.0% | KRONOS 60.3% [Sit] | sim (raw projection) 60.9% | best CT draftkings 1.91 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.84, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 17.67, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T21:05Z New England Patriots @ Los Angeles Chargers | KRONOS New England Patriots 17.0 @ Los Angeles Chargers 12.6 | market margin -3.5 total 35.5
   h2h Los Angeles Chargers | sharp book 2.6 fair 36.8% | KRONOS 36.9% [Sit] | sim (raw projection) 36.8% | best CT draftkings 2.46 (EV -9.5%) | money [AGAINST]
-      signals: drop_pct -34.4%, steam -20.10, rlm 0, shade_pp +2.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -9.5%, is_fav 0, is_home 1, drop_1h -0.097, pin_led 0, coach_ats -0.086, role_ats -0.1, spot_ats 0.025, h2h_ats -0.214, ref_over n/a, out_diff -2, rest_diff -7, b2b_flag 0
+      signals: drop_pct -34.4%, steam -19.80, rlm 0, shade_pp +2.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -9.5%, is_fav 0, is_home 1, drop_1h -0.097, pin_led 0, coach_ats -0.086, role_ats -0.1, spot_ats 0.025, h2h_ats -0.214, ref_over n/a, out_diff -2, rest_diff -7, b2b_flag 0
   h2h New England Patriots | sharp book 1.55 fair 63.2% | KRONOS 63.1% [see home row] | sim (raw projection) 63.2% | best CT fanduel 1.58 (EV -0.1%) | money [SHARP]
-      signals: drop_pct +53.4%, steam +20.10, rlm 0, shade_pp -2.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -0.1%, is_fav 1, is_home 0, drop_1h 0.061, pin_led 0, coach_ats 0.067, role_ats 0.1, spot_ats -0.025, h2h_ats 0.214, ref_over n/a, out_diff 2, rest_diff 7, b2b_flag 0
+      signals: drop_pct +53.4%, steam +19.80, rlm 0, shade_pp -2.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -0.1%, is_fav 1, is_home 0, drop_1h 0.061, pin_led 0, coach_ats 0.067, role_ats 0.1, spot_ats -0.025, h2h_ats 0.214, ref_over n/a, out_diff 2, rest_diff 7, b2b_flag 0
   spreads Los Angeles Chargers +3.5 | sharp book 1.85 fair 52.7% | KRONOS 51.9% [Sit] | sim (raw projection) 47.3% | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam -18.10, rlm 0, shade_pp -0.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -2.6%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats -0.086, role_ats -0.1, spot_ats 0.025, h2h_ats -0.214, ref_over n/a, out_diff -2, rest_diff -7, b2b_flag 0
+      signals: drop_pct n/a, steam -17.80, rlm 0, shade_pp -0.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -2.6%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats -0.086, role_ats -0.1, spot_ats 0.025, h2h_ats -0.214, ref_over n/a, out_diff -2, rest_diff -7, b2b_flag 0
   spreads New England Patriots -3.5 | sharp book 2.05 fair 47.3% | KRONOS 48.1% [see home row] | sim (raw projection) 52.7% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam +18.10, rlm 0, shade_pp +0.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -3.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats 0.067, role_ats 0.1, spot_ats -0.025, h2h_ats 0.214, ref_over n/a, out_diff 2, rest_diff 7, b2b_flag 0
+      signals: drop_pct n/a, steam +17.80, rlm 0, shade_pp +0.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -3.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats 0.067, role_ats 0.1, spot_ats -0.025, h2h_ats 0.214, ref_over n/a, out_diff 2, rest_diff 7, b2b_flag 0
   totals Over 35.5 | sharp book 1.93 fair 50.1% | KRONOS 47.5% [see Under row] | sim (raw projection) 33.1% | best CT draftkings 1.96 (EV -1.7%) | money [SHARP]
-      signals: drop_pct +2.1%, steam +2.10, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -1.7%, is_fav n/a, is_home n/a, drop_1h -0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +2.1%, steam +2.20, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -1.7%, is_fav n/a, is_home n/a, drop_1h -0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 35.5 | sharp book 1.94 fair 49.9% | KRONOS 52.5% [Sit (edge too large — check inputs)] | sim (raw projection) 66.9% | best CT fanduel 1.91 (EV -4.8%) | money [NEUTRAL]
-      signals: drop_pct -2.1%, steam -2.10, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.25, edge -4.8%, is_fav n/a, is_home n/a, drop_1h 0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -2.1%, steam -2.20, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.09, edge -4.8%, is_fav n/a, is_home n/a, drop_1h 0.005, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T21:10Z Boston Celtics @ San Antonio Spurs | KRONOS Boston Celtics 108.2 @ San Antonio Spurs 111.9 | market margin +5.0 total 214.0
   h2h Boston Celtics | sharp book 2.71 fair 35.1% | KRONOS 38.2% [see home row] | sim (raw projection) 37.7% | best CT draftkings 2.66 (EV -6.6%) | money [NEUTRAL]
-      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp +0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -6.6%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
+      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp +0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -6.6%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
   h2h San Antonio Spurs | sharp book 1.51 fair 64.9% | KRONOS 61.8% [Sit] | sim (raw projection) 62.3% | best CT fanduel 1.52 (EV -1.4%) | money [NEUTRAL]
-      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp -0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -1.4%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
+      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp -0.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -1.4%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
   spreads Boston Celtics +5 | sharp book 1.93 fair 50.3% | KRONOS 53.9% [see home row] | sim (raw projection) 54.1% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
   spreads San Antonio Spurs -5 | sharp book 1.95 fair 49.7% | KRONOS 46.1% [Sit] | sim (raw projection) 45.9% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.0%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.0%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
   totals Over 214 | sharp book 1.94 fair 49.9% | KRONOS 63.3% [see Under row] | sim (raw projection) 64.0% | best CT no CT price | money [SHARP]
-      signals: drop_pct +0.0%, steam +15.50, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam +15.20, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 214 | sharp book 1.93 fair 50.1% | KRONOS 36.7% [Sit] | sim (raw projection) 36.0% | best CT no CT price | money [AGAINST]
-      signals: drop_pct +0.0%, steam -15.50, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam -15.20, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T21:10Z Los Angeles Lakers @ Memphis Grizzlies | KRONOS Los Angeles Lakers 112.3 @ Memphis Grizzlies 116.7 | market margin -4.0 total 229.0
   h2h Los Angeles Lakers | sharp book 1.59 fair 61.5% | KRONOS 36.0% [see home row] | sim (raw projection) 35.5% | best CT fanduel 1.57 (EV -3.5%) | money [PUBLIC]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 1
   h2h Memphis Grizzlies | sharp book 2.48 fair 38.5% | KRONOS 64.0% [Sit] | sim (raw projection) 64.5% | best CT draftkings 2.51 (EV -3.3%) | money [NEUTRAL]
-      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -1.9, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.3%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 1
   spreads Los Angeles Lakers -4 | sharp book 1.95 fair 49.7% | KRONOS 24.9% [see home row] | sim (raw projection) 24.0% | best CT no CT price | money [SHARP]
-      signals: drop_pct +0.0%, steam +2.30, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 1
-  spreads Memphis Grizzlies +4 | sharp book 1.93 fair 50.3% | KRONOS 75.1% [Lean Memphis Grizzlies] | sim (raw projection) 76.0% | best CT no CT price | money [AGAINST]
-      signals: drop_pct +0.0%, steam -2.30, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam +2.20, rlm 0, shade_pp +0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 1
+  spreads Memphis Grizzlies +4 | sharp book 1.93 fair 50.3% | KRONOS 75.1% [Sit] | sim (raw projection) 76.0% | best CT no CT price | money [AGAINST]
+      signals: drop_pct +0.0%, steam -2.20, rlm 0, shade_pp -0.5, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 1
   totals Over 229 | sharp book 1.93 fair 50.0% | KRONOS 50.0% [see Under row] | sim (raw projection) 50.0% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 229 | sharp book 1.93 fair 50.0% | KRONOS 50.0% [Sit] | sim (raw projection) 50.0% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.34, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 18.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T21:25Z Washington Commanders @ Arizona Cardinals | KRONOS Washington Commanders 24.1 @ Arizona Cardinals 16.6 | market margin -6.5 total 41.5
   h2h Arizona Cardinals | sharp book 3.47 fair 26.7% | KRONOS 27.0% [Sit] | sim (raw projection) 28.3% | best CT draftkings 3.76 (EV +0.4%) | money [SHARP]
-      signals: drop_pct -7.4%, steam +3.70, rlm 0, shade_pp -3.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge +0.4%, is_fav 0, is_home 1, drop_1h 0.057, pin_led 0, coach_ats -0.124, role_ats -0.115, spot_ats -0.027, h2h_ats 0, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag 0
+      signals: drop_pct -7.4%, steam +3.60, rlm 0, shade_pp -3.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge +0.4%, is_fav 0, is_home 1, drop_1h 0.057, pin_led 0, coach_ats -0.124, role_ats -0.115, spot_ats -0.027, h2h_ats 0, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag 0
   h2h Washington Commanders | sharp book 1.34 fair 73.3% | KRONOS 73.0% [see home row] | sim (raw projection) 71.7% | best CT fanduel 1.31 (EV -4.0%) | money [AGAINST]
-      signals: drop_pct -2.5%, steam -3.70, rlm 1, shade_pp +3.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge -4.0%, is_fav 1, is_home 0, drop_1h -0.023, pin_led 0, coach_ats 0.064, role_ats 0.115, spot_ats 0.027, h2h_ats -0, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 0
+      signals: drop_pct -2.5%, steam -3.60, rlm 1, shade_pp +3.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge -4.0%, is_fav 1, is_home 0, drop_1h -0.023, pin_led 0, coach_ats 0.064, role_ats 0.115, spot_ats 0.027, h2h_ats -0, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 0
   spreads Arizona Cardinals +6.5 | sharp book 1.93 fair 50.4% | KRONOS 49.9% [Sit] | sim (raw projection) 47.0% | best CT draftkings 1.94 (EV -2.2%) | money [SHARP]
-      signals: drop_pct +1.3%, steam +4.30, rlm 0, shade_pp -1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge -2.2%, is_fav 1, is_home 1, drop_1h 0.02, pin_led 0, coach_ats -0.124, role_ats -0.115, spot_ats -0.027, h2h_ats 0, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag 0
+      signals: drop_pct +1.3%, steam +4.20, rlm 0, shade_pp -1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge -2.2%, is_fav 1, is_home 1, drop_1h 0.02, pin_led 0, coach_ats -0.124, role_ats -0.115, spot_ats -0.027, h2h_ats 0, ref_over n/a, out_diff -2, rest_diff 2, b2b_flag 0
   spreads Washington Commanders -6.5 | sharp book 1.96 fair 49.6% | KRONOS 50.1% [see home row] | sim (raw projection) 53.0% | best CT draftkings 1.88 (EV -6.8%) | money [AGAINST]
-      signals: drop_pct -1.1%, steam -4.30, rlm 1, shade_pp +1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge -6.8%, is_fav 0, is_home 0, drop_1h -0.021, pin_led 0, coach_ats 0.064, role_ats 0.115, spot_ats 0.027, h2h_ats -0, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 0
+      signals: drop_pct -1.1%, steam -4.20, rlm 1, shade_pp +1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge -6.8%, is_fav 0, is_home 0, drop_1h -0.021, pin_led 0, coach_ats 0.064, role_ats 0.115, spot_ats 0.027, h2h_ats -0, ref_over n/a, out_diff 2, rest_diff -2, b2b_flag 0
   totals Over 41.5 | sharp book 1.92 fair 50.4% | KRONOS 50.0% [see Under row] | sim (raw projection) 47.8% | best CT draftkings 1.92 (EV -3.2%) | money [SHARP]
-      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 41.5 | sharp book 1.95 fair 49.6% | KRONOS 50.0% [Sit] | sim (raw projection) 52.2% | best CT fanduel 1.95 (EV -3.3%) | money [NEUTRAL]
-      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.59, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp +0.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph 0, hours 18.42, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-29T21:25Z Seattle Seahawks @ San Francisco 49ers | KRONOS Seattle Seahawks 20.6 @ San Francisco 49ers 17.0 | market margin -1.0 total 41.0
   h2h San Francisco 49ers | sharp book 2.07 fair 46.8% | KRONOS 45.7% [Sit (edge too large — check inputs)] | sim (raw projection) 39.2% | best CT draftkings 2.03 (EV -5.0%) | money [AGAINST]
-      signals: drop_pct -18.8%, steam -0.10, rlm 1, shade_pp +2.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -5.0%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.216, role_ats -0.064, spot_ats -0.033, h2h_ats 0.1, ref_over n/a, out_diff -1, rest_diff -8, b2b_flag 0
+      signals: drop_pct -18.8%, steam -0.10, rlm 1, shade_pp +2.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -5.0%, is_fav 0, is_home 1, drop_1h -0.01, pin_led 0, coach_ats -0.216, role_ats -0.064, spot_ats -0.033, h2h_ats 0.1, ref_over n/a, out_diff -1, rest_diff -8, b2b_flag 0
   h2h Seattle Seahawks | sharp book 1.83 fair 53.2% | KRONOS 54.3% [see home row] | sim (raw projection) 60.8% | best CT fanduel 1.86 (EV -1.0%) | money [SHARP]
-      signals: drop_pct +27.7%, steam +0.10, rlm 0, shade_pp -2.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -1.0%, is_fav 1, is_home 0, drop_1h 0.011, pin_led 0, coach_ats 0.057, role_ats 0.064, spot_ats 0.033, h2h_ats -0.1, ref_over n/a, out_diff 1, rest_diff 8, b2b_flag 0
+      signals: drop_pct +27.7%, steam +0.10, rlm 0, shade_pp -2.2, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -1.0%, is_fav 1, is_home 0, drop_1h 0.011, pin_led 0, coach_ats 0.057, role_ats 0.064, spot_ats 0.033, h2h_ats -0.1, ref_over n/a, out_diff 1, rest_diff 8, b2b_flag 0
   spreads San Francisco 49ers +1 | sharp book 2 fair 48.4% | KRONOS 47.5% [Sit] | sim (raw projection) 42.2% | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam +0.20, rlm 1, shade_pp +1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -3.2%, is_fav 0, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.216, role_ats -0.064, spot_ats -0.033, h2h_ats 0.1, ref_over n/a, out_diff -1, rest_diff -8, b2b_flag 0
+      signals: drop_pct n/a, steam +0.30, rlm 1, shade_pp +1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -3.2%, is_fav 0, is_home 1, drop_1h -0.005, pin_led 0, coach_ats -0.216, role_ats -0.064, spot_ats -0.033, h2h_ats 0.1, ref_over n/a, out_diff -1, rest_diff -8, b2b_flag 0
   spreads Seattle Seahawks -1 | sharp book 1.88 fair 51.6% | KRONOS 52.5% [see home row] | sim (raw projection) 57.8% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam -0.20, rlm 0, shade_pp -1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -2.9%, is_fav 1, is_home 0, drop_1h 0.005, pin_led 0, coach_ats 0.057, role_ats 0.064, spot_ats 0.033, h2h_ats -0.1, ref_over n/a, out_diff 1, rest_diff 8, b2b_flag 0
+      signals: drop_pct n/a, steam -0.30, rlm 0, shade_pp -1.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -2.9%, is_fav 1, is_home 0, drop_1h 0.005, pin_led 0, coach_ats 0.057, role_ats 0.064, spot_ats 0.033, h2h_ats -0.1, ref_over n/a, out_diff 1, rest_diff 8, b2b_flag 0
   totals Over 41 | sharp book 1.93 fair 50.1% | KRONOS 48.6% [see Under row] | sim (raw projection) 40.1% | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam -19.80, rlm 1, shade_pp +1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -19.40, rlm 1, shade_pp +1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 41 | sharp book 1.94 fair 49.9% | KRONOS 51.4% [Sit (edge too large — check inputs)] | sim (raw projection) 59.9% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam +19.80, rlm 0, shade_pp -1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.59, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +19.40, rlm 0, shade_pp -1.1, role_change 0, injury_q 0, snap_pct n/a, wind_mph 11.3, hours 18.42, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NHL 2026-11-29T22:00Z Vancouver Canucks @ Boston Bruins | KRONOS Vancouver Canucks 2.4 @ Boston Bruins 4.7
   h2h Boston Bruins | sharp book 1.34 fair 73.3% | KRONOS 75.5% [Sit (sanity check failed)] | sim (raw projection) 80.4% | best CT fanduel 1.36 (EV -0.3%) | money [SHARP]
-      signals: drop_pct +1.6%, steam +1.00, rlm 0, shade_pp -2.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -0.3%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 0
+      signals: drop_pct +1.6%, steam +1.00, rlm 0, shade_pp -2.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19, edge -0.3%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 3, rest_diff 0, b2b_flag 0
   h2h Vancouver Canucks | sharp book 3.48 fair 26.7% | KRONOS 24.5% [see home row] | sim (raw projection) 19.6% | best CT draftkings 3.3 (EV -12.0%) | money [AGAINST]
-      signals: drop_pct -2.9%, steam -1.00, rlm 0, shade_pp +2.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -12.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 0
+      signals: drop_pct -2.9%, steam -1.00, rlm 0, shade_pp +2.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19, edge -12.0%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -3, rest_diff 0, b2b_flag 0
   totals Over 6.5 | sharp book 1.93 fair 50.0% | KRONOS 52.2% [see Under row] | sim (raw projection) 57.4% | best CT draftkings 1.93 (EV -3.5%) | money [NEUTRAL]
-      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct -0.3%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 6.5 | sharp book 1.93 fair 50.0% | KRONOS 47.8% [Sit (sanity check failed)] | sim (raw projection) 42.6% | best CT fanduel 1.91 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct +0.3%, steam 0, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.3%, steam 0, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19, edge -4.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T22:10Z Phoenix Suns @ Utah Jazz | KRONOS: no projection for this game
   spreads Phoenix Suns -5 | sharp book 1.94 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.34, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
   spreads Utah Jazz +5 | sharp book 1.94 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.34, edge -3.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.0, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -3.0%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
   totals Over 223 | sharp book 1.93 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.34, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 223 | sharp book 1.93 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.34, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 19.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T23:10Z Atlanta Hawks @ New York Knicks | KRONOS Atlanta Hawks 109.5 @ New York Knicks 112.9 | market margin +6.5 total 217.0
   h2h Atlanta Hawks | sharp book 3.14 fair 29.9% | KRONOS 39.3% [see home row] | sim (raw projection) 38.8% | best CT fanduel 3.05 (EV -8.8%) | money [PUBLIC]
-      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp +1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -8.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
+      signals: drop_pct -0.2%, steam 0, rlm 0, shade_pp +1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -8.8%, is_fav 0, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
   h2h New York Knicks | sharp book 1.4 fair 70.1% | KRONOS 60.7% [Sit] | sim (raw projection) 61.2% | best CT draftkings 1.41 (EV -1.1%) | money [NEUTRAL]
-      signals: drop_pct +0.1%, steam 0, rlm 0, shade_pp -1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -1.1%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.1%, steam 0, rlm 0, shade_pp -1.6, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -1.1%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
   spreads Atlanta Hawks +6.5 | sharp book 1.94 fair 50.0% | KRONOS 59.8% [see home row] | sim (raw projection) 60.2% | best CT fanduel 1.91 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -4.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.2%, steam 0, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -4.5%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -1, rest_diff 0, b2b_flag 1
   spreads New York Knicks -6.5 | sharp book 1.94 fair 50.0% | KRONOS 40.2% [Sit] | sim (raw projection) 39.8% | best CT fanduel 1.91 (EV -4.5%) | money [NEUTRAL]
-      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -4.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
+      signals: drop_pct -0.1%, steam 0, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -4.5%, is_fav 1, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 1, rest_diff 0, b2b_flag 1
   totals Over 217 | sharp book 1.92 fair 50.4% | KRONOS 61.7% [see Under row] | sim (raw projection) 62.4% | best CT no CT price | money [AGAINST]
-      signals: drop_pct +0.0%, steam -7.90, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam -7.70, rlm 0, shade_pp -0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 217 | sharp book 1.95 fair 49.6% | KRONOS 38.3% [Sit] | sim (raw projection) 37.6% | best CT no CT price | money [SHARP]
-      signals: drop_pct +0.0%, steam +7.90, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam +7.70, rlm 0, shade_pp +0.8, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.3%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-29T23:10Z Denver Nuggets @ Toronto Raptors | KRONOS Denver Nuggets 113.8 @ Toronto Raptors 114.0 | market margin -3.5 total 224.0
   h2h Denver Nuggets | sharp book 1.61 fair 60.6% | KRONOS 49.2% [see home row] | sim (raw projection) 49.1% | best CT fanduel 1.6 (EV -3.0%) | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.0%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
   h2h Toronto Raptors | sharp book 2.43 fair 39.4% | KRONOS 50.8% [Sit] | sim (raw projection) 50.9% | best CT draftkings 2.42 (EV -4.8%) | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -4.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -4.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
   spreads Denver Nuggets -3.5 | sharp book 1.92 fair 50.7% | KRONOS 38.2% [see home row] | sim (raw projection) 37.7% | best CT draftkings 1.91 (EV -3.2%) | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp -1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.2%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
   spreads Toronto Raptors +3.5 | sharp book 1.97 fair 49.3% | KRONOS 61.8% [Sit] | sim (raw projection) 62.3% | best CT draftkings 1.91 (EV -5.8%) | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -5.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp +1.0, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -5.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
   totals Over 224 | sharp book 1.95 fair 49.5% | KRONOS 58.5% [see Under row] | sim (raw projection) 58.9% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.6%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 224 | sharp book 1.91 fair 50.5% | KRONOS 41.5% [Sit] | sim (raw projection) 41.1% | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.34, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph n/a, hours 20.17, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NFL 2026-11-30T01:20Z Las Vegas Raiders @ Cleveland Browns | KRONOS Las Vegas Raiders 15.4 @ Cleveland Browns 22.7 | market margin +6.0 total 37.5
   h2h Cleveland Browns | sharp book 1.43 fair 68.6% | KRONOS 68.9% [Sit] | sim (raw projection) 71.3% | best CT fanduel 1.39 (EV -4.6%) | money [SHARP]
-      signals: drop_pct +4.3%, steam +5.80, rlm 0, shade_pp +2.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge -4.6%, is_fav 1, is_home 1, drop_1h -0.029, pin_led 0, coach_ats n/a, role_ats 0.202, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff 7, b2b_flag 0
+      signals: drop_pct +4.3%, steam +5.60, rlm 0, shade_pp +2.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge -4.6%, is_fav 1, is_home 1, drop_1h -0.029, pin_led 0, coach_ats n/a, role_ats 0.202, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff 7, b2b_flag 0
   h2h Las Vegas Raiders | sharp book 3.01 fair 31.4% | KRONOS 31.1% [see home row] | sim (raw projection) 28.7% | best CT draftkings 3.29 (EV +3.2%) | money [NEUTRAL]
-      signals: drop_pct -8.7%, steam -5.80, rlm 0, shade_pp -2.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge +3.2%, is_fav 0, is_home 0, drop_1h 0.059, pin_led 0, coach_ats -0.024, role_ats -0.202, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff -7, b2b_flag 0
+      signals: drop_pct -8.7%, steam -5.60, rlm 0, shade_pp -2.4, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge +3.2%, is_fav 0, is_home 0, drop_1h 0.059, pin_led 0, coach_ats -0.024, role_ats -0.202, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff -7, b2b_flag 0
   spreads Cleveland Browns -6 | sharp book 1.96 fair 49.6% | KRONOS 50.2% [Sit] | sim (raw projection) 54.0% | best CT draftkings 1.92 (EV -4.8%) | money [SHARP]
-      signals: drop_pct n/a, steam +14.00, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge -4.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats 0.202, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff 7, b2b_flag 0
+      signals: drop_pct n/a, steam +13.70, rlm 0, shade_pp +0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge -4.8%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats 0.202, spot_ats 0.027, h2h_ats n/a, ref_over n/a, out_diff 4, rest_diff 7, b2b_flag 0
   spreads Las Vegas Raiders +6 | sharp book 1.93 fair 50.4% | KRONOS 49.8% [see home row] | sim (raw projection) 46.0% | best CT draftkings 1.91 (EV -3.7%) | money [NEUTRAL]
-      signals: drop_pct n/a, steam -14.00, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge -3.7%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats -0.024, role_ats -0.202, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff -7, b2b_flag 0
+      signals: drop_pct n/a, steam -13.70, rlm 0, shade_pp -0.3, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge -3.7%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats -0.024, role_ats -0.202, spot_ats -0.027, h2h_ats n/a, ref_over n/a, out_diff -4, rest_diff -7, b2b_flag 0
   totals Over 37.5 | sharp book 1.88 fair 51.6% | KRONOS 51.6% [see Under row] | sim (raw projection) 51.7% | best CT no CT price | money [AGAINST]
-      signals: drop_pct n/a, steam -18.10, rlm 1, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge -2.9%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam -17.80, rlm 1, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge -2.9%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 37.5 | sharp book 2 fair 48.4% | KRONOS 48.4% [Sit] | sim (raw projection) 48.3% | best CT no CT price | money [SHARP]
-      signals: drop_pct n/a, steam +18.10, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.5, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct n/a, steam +17.80, rlm 0, shade_pp n/a, role_change 0, injury_q 0, snap_pct n/a, wind_mph 19.6, hours 22.34, edge -3.2%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 NBA 2026-11-30T01:40Z Los Angeles Clippers @ Golden State Warriors | KRONOS: no projection for this game
   spreads Golden State Warriors -3.5 | sharp book 1.99 fair 48.8% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.84, edge -2.9%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.67, edge -2.9%, is_fav 0, is_home 1, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff -2, rest_diff 0, b2b_flag 1
   spreads Los Angeles Clippers +3.5 | sharp book 1.9 fair 51.2% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.84, edge -2.7%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.67, edge -2.7%, is_fav 1, is_home 0, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff 2, rest_diff 0, b2b_flag 1
   totals Over 216 | sharp book 1.93 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.84, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.67, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
   totals Under 216 | sharp book 1.93 fair 50.0% | KRONOS n/a | sim n/a | best CT no CT price | money [NEUTRAL]
-      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.84, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
+      signals: drop_pct +0.0%, steam 0, rlm 0, shade_pp n/a, role_change n/a, injury_q 0, snap_pct n/a, wind_mph n/a, hours 22.67, edge -3.5%, is_fav n/a, is_home n/a, drop_1h 0, pin_led 0, coach_ats n/a, role_ats n/a, spot_ats n/a, h2h_ats n/a, ref_over n/a, out_diff n/a, rest_diff n/a, b2b_flag n/a
       contradiction check: clear
 
 
