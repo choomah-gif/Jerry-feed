@@ -1,4 +1,5 @@
 """boot.py — starts the Jerry desk with two live fixes, no edits to the other files.
+(2026-12-17 fix-v2.0.1: ESPN shield + NBA results fallback from cdn.nba.com — see the FIX v2.0.1 blocks.)
 1) NHL: MoneyPuck spells ice time 'icetime' in some CSVs and 'iceTime' in others -> both names always exist.
 2) MLB: adds an MLB model to the hourly run (negative binomial on runs scored/allowed + starter FIP + home edge),
    priced against Pinnacle. Unvalidated, so calls are capped at Lean.
@@ -9,6 +10,184 @@ import numpy as np
 import pandas as pd
 import requests
 from scipy.stats import nbinom
+
+# ---------- fix v2.0.1 (2026-12-17): ESPN shield
+# Outage fix, not tuning (the v2.0 freeze stands). Since ~2026-12-13 ESPN answers the desk with HTTP 403 on
+# NBA/NFL/NHL/soccer, which stopped NBA prop grading, roster/injury pulls and the soccer backfill.
+# Every ESPN (and cdn.nba.com) request from any module now goes out with full browser headers, is paced
+# (one ESPN call per ESPN_MIN_GAP_SEC), and on 403/429/5xx is retried with back-off, then on ESPN's
+# second host (site.web.api.espn.com). Other hosts are untouched. ESPN_SHIELD=0 in Railway turns it off.
+import os as _sh_os
+import threading as _sh_thr
+import time as _sh_time
+import urllib.error as _sh_ue
+import urllib.request as _sh_ur
+from urllib.parse import urlsplit as _sh_split
+import requests.sessions as _sh_rs
+
+SHIELD_VER = "fix-v2.0.1-espn-shield-2026-12-17"
+SHIELD_ON = _sh_os.environ.get("ESPN_SHIELD", "1") != "0"
+_SH_GAP = float(_sh_os.environ.get("ESPN_MIN_GAP_SEC", "0.6"))
+_SH_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+          "Chrome/131.0.0.0 Safari/537.36")
+_SH_ALT = {"site.api.espn.com": "site.web.api.espn.com"}
+_SH_RETRY = (403, 429, 500, 502, 503, 504)
+_SH = {"calls": 0, "ok": 0, "retried_ok": 0, "alt_host_ok": 0, "fail": 0, "codes": {}, "last_error": "", "last_ok": ""}
+_SH_LOCK = _sh_thr.Lock()
+_SH_LAST = [0.0]
+
+
+def _sh_kind(url):
+    try:
+        h = (_sh_split(str(url)).hostname or "").lower()
+    except Exception:                                                  # noqa: BLE001
+        return None
+    if h == "espn.com" or h.endswith(".espn.com"):
+        return "espn"
+    if h == "nba.com" or h.endswith(".nba.com"):
+        return "nba"
+    return None
+
+
+def _sh_headers(kind):
+    site = "https://www.espn.com" if kind == "espn" else "https://www.nba.com"
+    return {"User-Agent": _SH_UA, "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9", "Referer": site + "/", "Origin": site}
+
+
+def _sh_merge(old, kind):
+    new = _sh_headers(kind)
+    low = {k.lower() for k in new}
+    out = {k: v for k, v in (old or {}).items() if str(k).lower() not in low}
+    out.update(new)
+    return out
+
+
+def _sh_pace(kind):
+    if kind != "espn":
+        return
+    with _SH_LOCK:
+        d = _SH_LAST[0] + _SH_GAP - _sh_time.monotonic()
+        if d > 0:
+            _sh_time.sleep(d)
+        _SH_LAST[0] = _sh_time.monotonic()
+
+
+_SH_STREAK = {"n": 0, "ts": 0.0}                                       # back-to-back full failures
+
+
+def _sh_plan(url):
+    """[(url, pause_before)]: same host now, same host after 2 s, then the alternate host (or a last try).
+    After 3 full failures in a row (within 10 min) each host gets one quick try, so the loops don't stall."""
+    h = _sh_split(str(url)).hostname or ""
+    alt = _SH_ALT.get(h)
+    if _SH_STREAK["n"] >= 3 and _sh_time.monotonic() - _SH_STREAK["ts"] < 600:
+        return [(url, 0.0)] + ([(str(url).replace(f"//{h}", f"//{alt}", 1), 0.0)] if alt else [])
+    plan = [(url, 0.0), (url, 2.0)]
+    if alt:
+        au = str(url).replace(f"//{h}", f"//{alt}", 1)
+        plan += [(au, 0.0), (au, 4.0)]
+    else:
+        plan += [(url, 6.0)]
+    return plan
+
+
+def _sh_now():
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _sh_ok(i, alt):
+    _SH_STREAK["n"] = 0
+    _SH["ok"] += 1
+    _SH["last_ok"] = _sh_now()
+    if alt:
+        _SH["alt_host_ok"] += 1
+    elif i:
+        _SH["retried_ok"] += 1
+
+
+def _sh_failed():
+    _SH["fail"] += 1
+    _SH_STREAK["n"] += 1
+    _SH_STREAK["ts"] = _sh_time.monotonic()
+
+
+def _sh_bad(code, url):
+    k = str(code)
+    _SH["codes"][k] = _SH["codes"].get(k, 0) + 1
+    _SH["last_error"] = f"{_sh_now()} {k} {str(url)[:90]}"
+
+
+_sh_req0 = _sh_rs.Session.request
+
+
+def _sh_request(self, method, url, *a, **k):
+    kind = _sh_kind(url) if SHIELD_ON else None
+    if not kind:
+        return _sh_req0(self, method, url, *a, **k)
+    k["headers"] = _sh_merge(k.get("headers"), kind)
+    _SH["calls"] += 1
+    plan = _sh_plan(url)
+    r = None
+    for i, (u, pause) in enumerate(plan):
+        if pause:
+            _sh_time.sleep(pause)
+        _sh_pace(kind)
+        try:
+            r = _sh_req0(self, method, u, *a, **k)
+        except Exception as e:                                         # noqa: BLE001
+            _sh_bad(type(e).__name__, u)
+            if i == len(plan) - 1:
+                _sh_failed()
+                raise
+            continue
+        if r.status_code not in _SH_RETRY:
+            _sh_ok(i, u != url)
+            return r
+        _sh_bad(r.status_code, u)
+    _sh_failed()
+    return r
+
+
+_sh_open0 = _sh_ur.urlopen
+
+
+def _sh_urlopen(url, *a, **k):
+    full = url.full_url if isinstance(url, _sh_ur.Request) else str(url)
+    kind = _sh_kind(full) if SHIELD_ON else None
+    if not kind:
+        return _sh_open0(url, *a, **k)
+    if isinstance(url, _sh_ur.Request):
+        data, method, old = url.data, url.get_method(), dict(url.header_items())
+    else:
+        data, method, old = None, None, {}
+    hdr = _sh_merge(old, kind)
+    _SH["calls"] += 1
+    plan = _sh_plan(full)
+    for i, (u, pause) in enumerate(plan):
+        if pause:
+            _sh_time.sleep(pause)
+        _sh_pace(kind)
+        try:
+            resp = _sh_open0(_sh_ur.Request(u, data=data, headers=hdr, method=method), *a, **k)
+            _sh_ok(i, u != full)
+            return resp
+        except _sh_ue.HTTPError as e:
+            _sh_bad(e.code, u)
+            if e.code not in _SH_RETRY or i == len(plan) - 1:
+                _sh_failed()
+                raise
+        except Exception as e:                                         # noqa: BLE001
+            _sh_bad(type(e).__name__, u)
+            if i == len(plan) - 1:
+                _sh_failed()
+                raise
+
+
+if SHIELD_ON:
+    _sh_rs.Session.request = _sh_request
+    _sh_ur.urlopen = _sh_urlopen
+print(f"[shield] {SHIELD_VER} {'on' if SHIELD_ON else 'OFF (ESPN_SHIELD=0)'}", flush=True)
 
 UTC = timezone.utc
 
@@ -13980,6 +14159,282 @@ if V20_ON:
     HAIRCUT_ON = False                                                 # v1.4's half-strength haircut is replaced by the full bias above
 _v20_thr.Thread(target=_v20_loop, daemon=True).start()
 print(f"[v2.0] {V20} loaded ({'on' if V20_ON else 'OFF: FIX20=0'}); code frozen until {V20_FREEZE_UNTIL}", flush=True)
+
+
+
+
+# ---------------------------------------------------------------- fix v2.0.1 part 2: NBA results fallback
+# If ESPN can't give an NBA final (403, timeout, or a box that doesn't add up), the same game is taken from the
+# NBA's own public CDN (schedule + box score) and stored in the same tables, so grading carries on. A game already
+# stored for that date and matchup is never stored twice. A one-time backfill re-ingests every NBA day since
+# Dec 1 and grades the props left pending by the outage.
+import re as _nb_re
+import unicodedata as _nb_ud
+
+NBA_CDN_SCHED = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+NBA_CDN_BOX = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{}.json"
+NB_BACKFILL_FROM = os.environ.get("NBA_BACKFILL_FROM", "2026-12-01")
+_NB = {"installed": False, "games": 0, "incomplete": 0, "errors": 0, "espn_errors": 0, "last": "", "backfill": "",
+       "self_test": ""}
+_NB_SCHED = {"ts": 0.0, "rows": []}
+
+
+def _nb_fold(s):
+    """'Nikola Jokić' -> 'Nikola Jokic' (ESPN and the odds feed spell names without accents)."""
+    return "".join(c for c in _nb_ud.normalize("NFKD", str(s or "")) if not _nb_ud.combining(c)).strip()
+
+
+def _nb_get(url):
+    r = requests.get(url, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def _nb_team(t):
+    return _nb_fold(f"{t.get('teamCity', '')} {t.get('teamName', '')}")
+
+
+def _nb_schedule():
+    if _NB_SCHED["rows"] and _sh_time.time() - _NB_SCHED["ts"] < 1800:
+        return _NB_SCHED["rows"]
+    js = _nb_get(NBA_CDN_SCHED)
+    rows = []
+    for gd in (js.get("leagueSchedule") or {}).get("gameDates", []):
+        for g in gd.get("games", []):
+            gid = str(g.get("gameId") or "")
+            if not gid.startswith("002") and not gid.startswith("006"):   # regular season + NBA Cup only
+                continue
+            rows.append({"id": gid, "day": str(g.get("gameDateEst") or "")[:10],
+                         "status": int(g.get("gameStatus") or 0),
+                         "home": _nb_team(g.get("homeTeam") or {}), "away": _nb_team(g.get("awayTeam") or {})})
+    _NB_SCHED.update(ts=_sh_time.time(), rows=rows)
+    return rows
+
+
+def _nb_min(v):
+    m = _nb_re.match(r"PT(\d+)M([\d.]+)S", str(v or ""))
+    return round(int(m.group(1)) + float(m.group(2)) / 60.0, 1) if m else None
+
+
+def _nb_box(gid):
+    g = _nb_get(NBA_CDN_BOX.format(gid))["game"]
+    box, tot = {}, {}
+    for side in ("homeTeam", "awayTeam"):
+        t = g[side]
+        name = _nb_team(t)
+        lines = []
+        for p in t.get("players", []):
+            s = p.get("statistics") or {}
+            mins = _nb_min(s.get("minutes") or s.get("minutesCalculated"))
+            played = str(p.get("played", "0")) == "1" and (mins or 0) > 0
+            nm = _nb_fold(p.get("name") or f"{p.get('firstName', '')} {p.get('familyName', '')}")
+            def f(k):
+                try:
+                    return float(s.get(k)) if played else None
+                except (TypeError, ValueError):
+                    return None
+            lines.append({"player": nm, "pts": f("points"), "reb": f("reboundsTotal"), "ast": f("assists"),
+                          "fg3m": f("threePointersMade"), "blk": f("blocks"), "min": mins if played else None,
+                          "played": played, "pos": str(p.get("position") or "")})
+        box[name] = lines
+        ts = t.get("statistics") or {}
+        try:
+            tot[name] = (float(ts["fieldGoalsAttempted"]) - float(ts["reboundsOffensive"]) + float(ts["turnovers"])
+                         + 0.44 * float(ts["freeThrowsAttempted"]))
+        except (KeyError, TypeError, ValueError):
+            pass
+    poss = sum(tot.values()) / 2.0 if len(tot) == 2 else None
+    gg = {"home": _nb_team(g["homeTeam"]), "away": _nb_team(g["awayTeam"]),
+          "hs": int(g["homeTeam"]["score"]), "as": int(g["awayTeam"]["score"])}
+    return box, poss, gg
+
+
+def _nb_ingest(con, day, now_iso):
+    """Store every final NBA game for this US date that isn't stored yet. Returns games stored."""
+    F = sys.modules["jerry_feeds"]
+    F._ensure(con)
+    have = {frozenset((F._team_key(r[0]), F._team_key(r[1])))
+            for r in con.execute("select home, away from game_results where sport='NBA' and game_date=?", (day,))}
+    n = 0
+    for s in _nb_schedule():
+        if s["day"] != day or s["status"] != 3:
+            continue
+        key = frozenset((F._team_key(s["home"]), F._team_key(s["away"])))
+        if key in have:
+            continue
+        sid = f"nba:{s['id']}"
+        try:
+            box, poss, gg = _nb_box(s["id"])
+        except Exception as e:                                         # noqa: BLE001
+            _NB["errors"] += 1
+            _NB["last"] = f"{now_iso} box {s['id']}: {str(e)[:100]}"
+            continue
+        gg["id"] = sid
+        ok, why = F.box_complete("NBA", box, gg)
+        if not ok:
+            _NB["incomplete"] += 1
+            con.execute("insert or replace into meta(k,v) values(?,?)",
+                        (f"feed_incomplete_NBA_{sid}", f"{now_iso} {gg['away']} @ {gg['home']}: {why}"))
+            continue
+        con.execute("insert or replace into game_results values(?,?,?,?,?,?,?,?,?)",
+                    ("NBA", day, gg["home"], gg["away"], gg["hs"], gg["as"], poss, sid, now_iso))
+        for team, lines in box.items():
+            for ln in lines:
+                pn = F._norm(ln["player"])
+                if not pn:
+                    continue
+                con.execute("insert or replace into box_lines values(?,?,?,?,?,?,?)",
+                            ("NBA", day, sid, team, ln["player"], pn, json.dumps(ln)))
+                con.execute("insert or replace into player_team values(?,?,?,?)", ("NBA", pn, team, now_iso))
+        have.add(key)
+        n += 1
+    con.commit()
+    _NB["games"] += n
+    return n
+
+
+def _nb_wrap(orig):
+    def ingest_day(con, sport, day, now_iso):
+        n = 0
+        try:
+            n = orig(con, sport, day, now_iso) or 0
+        except Exception as e:                                         # noqa: BLE001
+            if sport != "NBA":
+                raise
+            _NB["espn_errors"] += 1
+            _NB["last"] = f"{now_iso} ESPN {day}: {str(e)[:100]}"
+        if sport == "NBA":
+            try:
+                n += _nb_ingest(con, day, now_iso)
+            except Exception as e:                                     # noqa: BLE001
+                _NB["errors"] += 1
+                _NB["last"] = f"{now_iso} CDN {day}: {str(e)[:100]}"
+        return n
+    ingest_day._nb_shield = True
+    return ingest_day
+
+
+def _nb_gp_wrap(orig):
+    """grade_props took the oldest 400 pending props only, so 400+ stuck rows (the outage left 669) blocked
+    every newer prop from grading. Same pass, wider window."""
+    def grade_props(con, sport, now_iso, lookback_days=3, limit=400):
+        return orig(con, sport, now_iso, lookback_days, max(int(limit or 0), 3000))
+    grade_props._nb_shield = True
+    return grade_props
+
+
+def _nb_db():
+    c = sqlite3.connect(os.path.join(os.environ.get("JERRY_DATA_DIR", "/data"), "desk.db"), timeout=60)
+    c.row_factory = sqlite3.Row
+    return c
+
+
+def _nb_self_test():
+    out = []
+    for label, url in (("ESPN NBA", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"),
+                       ("ESPN NFL injuries", "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"),
+                       ("ESPN EPL", "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"),
+                       ("NBA CDN", NBA_CDN_SCHED)):
+        try:
+            r = requests.get(url, timeout=30)
+            out.append(f"{label} {r.status_code}")
+        except Exception as e:                                         # noqa: BLE001
+            out.append(f"{label} {type(e).__name__}")
+    return f"{_sh_now()} " + " | ".join(out)
+
+
+def _nb_backfill():
+    F = sys.modules["jerry_feeds"]
+    c = _nb_db()
+    try:
+        c.execute("create table if not exists meta(k text primary key, v text)")
+        key = f"nba_shield_backfill_{NB_BACKFILL_FROM}"
+        done = c.execute("select v from meta where k=?", (key,)).fetchone()
+        if done:
+            return f"done earlier: {done[0]}"
+        now = datetime.now(UTC)
+        now_iso = now.isoformat(timespec="seconds")
+        d, end, got = datetime.fromisoformat(NB_BACKFILL_FROM).date(), now.date(), 0
+        while d <= end:
+            got += F.ingest_day(c, "NBA", d.isoformat(), now_iso)
+            d += timedelta(days=1)
+        g = v = q = 0
+        for _ in range(4):
+            r = F.grade_props(c, "NBA", now_iso, limit=3000)
+            g, v, q = g + r.get("graded", 0), v + r.get("voided", 0), q + r.get("quarantined", 0)
+            if not r.get("graded"):
+                break
+        left = c.execute("""select count(*) from bets where result='pending' and sport='NBA'
+                            and market like 'player_%' and commence < ?""", (now_iso,)).fetchone()[0]
+        msg = f"{now_iso} {got} games stored since {NB_BACKFILL_FROM}; graded {g} (void {v}), quarantined {q}, still pending {left}"
+        c.execute("insert or replace into meta(k,v) values(?,?)", (key, msg))
+        c.commit()
+        return msg
+    finally:
+        c.close()
+
+
+def _nb_loop():
+    for _ in range(240):                                               # wait for jerry_feeds to register
+        F = sys.modules.get("jerry_feeds")
+        if F is not None and hasattr(F, "ingest_day"):
+            if not getattr(F.ingest_day, "_nb_shield", False):
+                F.ingest_day = _nb_wrap(F.ingest_day)
+            if not getattr(F.grade_props, "_nb_shield", False):
+                F.grade_props = _nb_gp_wrap(F.grade_props)
+            _NB["installed"] = True
+            break
+        _sh_time.sleep(5)
+    print(f"[shield] NBA fallback installed: {_NB['installed']}", flush=True)
+    if not _NB["installed"]:
+        return
+    _sh_time.sleep(90)                                                 # let the desk finish starting up
+    try:
+        _NB["self_test"] = _nb_self_test()
+    except Exception as e:                                             # noqa: BLE001
+        _NB["self_test"] = f"failed: {str(e)[:100]}"
+    for attempt in range(3):
+        try:
+            _NB["backfill"] = _nb_backfill()
+            break
+        except Exception as e:                                         # noqa: BLE001
+            _NB["backfill"] = f"attempt {attempt + 1} failed: {str(e)[:150]}"
+            _sh_time.sleep(300)
+    print(f"[shield] backfill: {_NB['backfill']}", flush=True)
+    while True:                                                        # hourly reachability check for the feed
+        _sh_time.sleep(3600)
+        try:
+            _NB["self_test"] = _nb_self_test()
+        except Exception as e:                                         # noqa: BLE001
+            _NB["self_test"] = f"failed: {str(e)[:100]}"
+
+
+def _shield_block():
+    codes = ", ".join(f"{k} x{v}" for k, v in sorted(_SH["codes"].items())) or "none"
+    L_ = ["", "", f"FIX v2.0.1 ({SHIELD_VER}; outage fix, freeze unchanged): ESPN shield {'on' if SHIELD_ON else 'OFF'}",
+          f"  ESPN/NBA calls {_SH['calls']} | ok {_SH['ok']} (after retry {_SH['retried_ok']}, via alternate host "
+          f"{_SH['alt_host_ok']}) | failed {_SH['fail']} | error codes seen: {codes}",
+          f"  last ok: {_SH['last_ok'] or '-'} | last error: {_SH['last_error'] or '-'}",
+          f"  reachability: {_NB['self_test'] or 'pending (runs 90 s after start, then hourly)'}",
+          f"  NBA fallback (cdn.nba.com): installed {_NB['installed']} | games stored {_NB['games']} | "
+          f"incomplete {_NB['incomplete']} | errors {_NB['errors']} | ESPN NBA failures {_NB['espn_errors']}",
+          f"  last fallback note: {_NB['last'] or '-'}",
+          f"  backfill: {_NB['backfill'] or 'pending'}"]
+    return "\n".join(L_) + "\n"
+
+
+_orig_edge_block_shield = _edge_block
+
+
+def _edge_block():
+    try:
+        s = _shield_block()
+    except Exception as _e:                                            # noqa: BLE001
+        s = f"\n\nFIX v2.0.1: block failed ({str(_e)[:120]})\n"
+    return s + _orig_edge_block_shield()
+
+
+_sh_thr.Thread(target=_nb_loop, daemon=True).start()
 
 
 if __name__ == "__main__":
