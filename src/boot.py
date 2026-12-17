@@ -1,5 +1,5 @@
 """boot.py — starts the Jerry desk with two live fixes, no edits to the other files.
-(2026-12-17 fix-v2.0.1: ESPN shield + NBA results fallback from cdn.nba.com — see the FIX v2.0.1 blocks; v2.0.2 adds the read-only /api/stuck diagnosis.)
+(2026-12-17 fix-v2.0.1-v2.0.3: ESPN shield, NBA results fallback, /api/stuck diagnosis, result gap filler, one-game-per-write ingest — see the FIX v2.0.1 blocks.)
 1) NHL: MoneyPuck spells ice time 'icetime' in some CSVs and 'iceTime' in others -> both names always exist.
 2) MLB: adds an MLB model to the hourly run (negative binomial on runs scored/allowed + starter FIP + home edge),
    priced against Pinnacle. Unvalidated, so calls are capped at Lean.
@@ -14275,6 +14275,7 @@ def _nb_ingest(con, day, now_iso):
             _NB["incomplete"] += 1
             con.execute("insert or replace into meta(k,v) values(?,?)",
                         (f"feed_incomplete_NBA_{sid}", f"{now_iso} {gg['away']} @ {gg['home']}: {why}"))
+            con.commit()
             continue
         con.execute("insert or replace into game_results values(?,?,?,?,?,?,?,?,?)",
                     ("NBA", day, gg["home"], gg["away"], gg["hs"], gg["as"], poss, sid, now_iso))
@@ -14286,10 +14287,53 @@ def _nb_ingest(con, day, now_iso):
                 con.execute("insert or replace into box_lines values(?,?,?,?,?,?,?)",
                             ("NBA", day, sid, team, ln["player"], pn, json.dumps(ln)))
                 con.execute("insert or replace into player_team values(?,?,?,?)", ("NBA", pn, team, now_iso))
+        con.commit()                                                   # one game per write: never hold the lock across a download
         have.add(key)
         n += 1
     con.commit()
     _NB["games"] += n
+    return n
+
+
+def _ingest_safe(con, sport, day, now_iso):
+    """jerry_feeds.ingest_day, same steps and tables, but every download happens with no write open and each
+    game is committed on its own. The original kept one write transaction open across a whole day of box-score
+    downloads (with the shield's retries, up to minutes), which is what other threads saw as 'database is locked'."""
+    F = sys.modules["jerry_feeds"]
+    F._ensure(con)
+    con.commit()
+    games = F.espn_nba_games(day) if sport == "NBA" else F.nhl_games(day)
+    n = 0
+    for g in games:
+        if con.execute("select 1 from game_results where sport=? and source_id=?", (sport, g["id"])).fetchone():
+            continue
+        try:
+            if sport == "NBA":
+                box, poss = F.espn_nba_box(g["id"])
+            else:
+                box, poss = F.nhl_box(g["id"]), None
+        except Exception as e:                                         # noqa: BLE001
+            con.execute("insert or replace into meta(k,v) values(?,?)", (f"feed_error_{sport}", f"{now_iso} {g['id']} {str(e)[:120]}"))
+            con.commit()
+            continue
+        ok_box, why_box = F.box_complete(sport, box, g)
+        if not ok_box:
+            con.execute("insert or replace into meta(k,v) values(?,?)",
+                        (f"feed_incomplete_{sport}_{g['id']}", f"{now_iso} {g['away']} @ {g['home']}: {why_box}"))
+            con.commit()
+            continue
+        con.execute("insert or replace into game_results values(?,?,?,?,?,?,?,?,?)",
+                    (sport, day, g["home"], g["away"], g["hs"], g["as"], poss, g["id"], now_iso))
+        for team, lines in box.items():
+            for ln in lines:
+                pn = F._norm(ln["player"])
+                if not pn:
+                    continue
+                con.execute("insert or replace into box_lines values(?,?,?,?,?,?,?)",
+                            (sport, day, g["id"], team, ln["player"], pn, json.dumps(ln)))
+                con.execute("insert or replace into player_team values(?,?,?,?)", (sport, pn, team, now_iso))
+        con.commit()
+        n += 1
     return n
 
 
@@ -14379,7 +14423,7 @@ def _nb_loop():
         F = sys.modules.get("jerry_feeds")
         if F is not None and hasattr(F, "ingest_day"):
             if not getattr(F.ingest_day, "_nb_shield", False):
-                F.ingest_day = _nb_wrap(F.ingest_day)
+                F.ingest_day = _nb_wrap(_ingest_safe)
             if not getattr(F.grade_props, "_nb_shield", False):
                 F.grade_props = _nb_gp_wrap(F.grade_props)
             _NB["installed"] = True
@@ -14435,8 +14479,6 @@ def _edge_block():
 
 
 _sh_thr.Thread(target=_nb_loop, daemon=True).start()
-
-
 
 
 # ---------------------------------------------------------------- fix v2.0.2: /api/stuck (read-only diagnosis)
@@ -14584,6 +14626,106 @@ class _StuckServer(_PrevTHS_st):
 
 _hs.ThreadingHTTPServer = _StuckServer
 print(f"[stuck] {STUCK_VER}: /api/stuck route added", flush=True)
+
+
+# ---------------------------------------------------------------- fix v2.0.3: result gap filler
+# /api/stuck showed all 636 stuck NBA props are from games played Dec 10-15 (US dates) and that no NBA game at all
+# is stored for those dates: the feed only re-reads the last 2 days, and the Dec 17 backfill hit ESPN's limiter.
+# Every 20 minutes this finds US dates that have props pending 6 h+ after start but whose matchup isn't stored,
+# re-reads up to 3 of those dates (slowly, 20 s apart), then runs the normal grading pass. It stops by itself
+# once nothing is missing. Each date is tried at most every 2 hours.
+GAP_VER = "fix-v2.0.3-gap-filler-2026-12-17"
+GAP_EVERY_SEC, GAP_DAYS_PER_PASS, GAP_RETRY_SEC = 1200, 3, 7200
+_GAP = {"passes": 0, "days_tried": 0, "games": 0, "graded": 0, "voided": 0, "missing": "", "last": "", "err": "",
+        "tried": {}}
+
+
+def _gap_missing(c, F):
+    """{(sport, us_date): props waiting} for pending props whose matchup has no stored game within a day."""
+    cut = (datetime.now(UTC) - timedelta(hours=6)).isoformat(timespec="seconds")
+    out = {}
+    for b in c.execute("""select sport, commence, game from bets where result='pending' and market like 'player_%'
+                          and sport in ('NBA','NHL') and commence < ?""", (cut,)):
+        try:
+            away, home = [x.strip() for x in (b["game"] or "").split("@")]
+            t = datetime.fromisoformat(str(b["commence"]).replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            continue
+        us = (t - timedelta(hours=5)).date()                           # US date the game was played
+        lo, hi = (us - timedelta(days=1)).isoformat(), (us + timedelta(days=1)).isoformat()
+        keys = {F._team_key(home), F._team_key(away)}
+        hit = any({F._team_key(g[0]), F._team_key(g[1])} == keys for g in c.execute(
+            "select home, away from game_results where sport=? and game_date between ? and ?", (b["sport"], lo, hi)))
+        if not hit:
+            k = (b["sport"], us.isoformat())
+            out[k] = out.get(k, 0) + 1
+    return out
+
+
+def _gap_pass():
+    F = sys.modules.get("jerry_feeds")
+    if F is None:
+        return
+    c = _nb_db()
+    try:
+        F._ensure(c)
+        c.commit()
+        miss = _gap_missing(c, F)
+        _GAP["missing"] = ", ".join(f"{s} {d[5:]} ({n})" for (s, d), n in sorted(miss.items())) or "none"
+        if not miss:
+            return
+        now = datetime.now(UTC)
+        now_iso = now.isoformat(timespec="seconds")
+        todo = [k for k in sorted(miss, key=lambda k: -miss[k])
+                if _sh_time.time() - _GAP["tried"].get(k, 0) > GAP_RETRY_SEC][:GAP_DAYS_PER_PASS]
+        sports = set()
+        for i, (sp, day) in enumerate(todo):
+            if i:
+                _sh_time.sleep(20)
+            _GAP["tried"][(sp, day)] = _sh_time.time()
+            _GAP["days_tried"] += 1
+            try:
+                got = F.ingest_day(c, sp, day, now_iso)
+                _GAP["games"] += got
+                _GAP["last"] = f"{now_iso} {sp} {day}: {got} games stored"
+                sports.add(sp)
+            except Exception as e:                                     # noqa: BLE001
+                _GAP["last"] = f"{now_iso} {sp} {day}: {str(e)[:120]}"
+        for sp in sports:
+            r = F.grade_props(c, sp, now_iso)
+            _GAP["graded"] += r.get("graded", 0)
+            _GAP["voided"] += r.get("voided", 0)
+        c.commit()
+    finally:
+        c.close()
+        _GAP["passes"] += 1
+
+
+def _gap_loop():
+    _sh_time.sleep(240)                                                # after start-up and the shield's own checks
+    while True:
+        try:
+            _gap_pass()
+            _GAP["err"] = ""
+        except Exception as e:                                         # noqa: BLE001
+            _GAP["err"] = f"{_sh_now()} {str(e)[:150]}"
+        _sh_time.sleep(GAP_EVERY_SEC)
+
+
+_orig_shield_block_gap = _shield_block
+
+
+def _shield_block():
+    g = _GAP
+    return (_orig_shield_block_gap()
+            + f"  GAP FILLER ({GAP_VER}): passes {g['passes']} | dates re-read {g['days_tried']} | games stored "
+              f"{g['games']} | graded {g['graded']} (void {g['voided']})\n"
+              f"    dates still missing (props waiting): {g['missing'] or 'first pass runs 4 min after start'}\n"
+              f"    last: {g['last'] or '-'}{' | error: ' + g['err'] if g['err'] else ''}\n")
+
+
+_sh_thr.Thread(target=_gap_loop, daemon=True).start()
+print(f"[gap] {GAP_VER} loaded", flush=True)
 
 
 if __name__ == "__main__":
