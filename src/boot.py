@@ -1,5 +1,5 @@
 """boot.py — starts the Jerry desk with two live fixes, no edits to the other files.
-(2026-12-17 fix-v2.0.1: ESPN shield + NBA results fallback from cdn.nba.com — see the FIX v2.0.1 blocks.)
+(2026-12-17 fix-v2.0.1: ESPN shield + NBA results fallback from cdn.nba.com — see the FIX v2.0.1 blocks; v2.0.2 adds the read-only /api/stuck diagnosis.)
 1) NHL: MoneyPuck spells ice time 'icetime' in some CSVs and 'iceTime' in others -> both names always exist.
 2) MLB: adds an MLB model to the hourly run (negative binomial on runs scored/allowed + starter FIP + home edge),
    priced against Pinnacle. Unvalidated, so calls are capped at Lean.
@@ -14435,6 +14435,155 @@ def _edge_block():
 
 
 _sh_thr.Thread(target=_nb_loop, daemon=True).start()
+
+
+
+
+# ---------------------------------------------------------------- fix v2.0.2: /api/stuck (read-only diagnosis)
+# Why do NBA/NHL props stay pending 24 h+ after start? For each one, walk the same steps grade_props takes and
+# report the first step that fails. Reads only; changes nothing. /api/stuck?sport=NBA&limit=200
+STUCK_VER = "fix-v2.0.2-stuck-diagnosis-2026-12-17"
+
+
+def _st_con():
+    db = os.path.join(os.environ.get("JERRY_DATA_DIR", "/data"), "desk.db")
+    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=30)
+    c.row_factory = sqlite3.Row
+    return c
+
+
+def _st_diag(sport=None, limit=200):
+    F = sys.modules["jerry_feeds"]
+    now = datetime.now(UTC)
+    cut = (now - timedelta(hours=24)).isoformat(timespec="seconds")
+    c = _st_con()
+    try:
+        q = """select id, sport, market, player, selection, line, commence, game, coalesce(paper,0) paper
+               from bets where result='pending' and market like 'player_%' and sport in ('NBA','NHL') and commence < ?"""
+        args = [cut]
+        if sport:
+            q += " and sport=?"
+            args.append(sport)
+        rows = [dict(r) for r in c.execute(q + " order by commence, id", args)]
+        statmap = {"NBA": F.NBA_PROP_STAT, "NHL": F.NHL_PROP_STAT}
+        reasons, by_day, items, unmatched = {}, {}, [], {}
+        stored_cache = {}
+        for b in rows:
+            day = (b["commence"] or "")[:10]
+            why, det = None, {}
+            if not statmap.get(b["sport"], {}).get(b["market"]):
+                why = "market not gradeable"
+            else:
+                try:
+                    away, home = [x.strip() for x in (b["game"] or "").split("@")]
+                except ValueError:
+                    away = home = None
+                    why = "bad game string"
+            if not why:
+                d0 = datetime.fromisoformat(day)
+                lo, hi = (d0 - timedelta(days=1)).strftime("%Y-%m-%d"), (d0 + timedelta(days=1)).strftime("%Y-%m-%d")
+                key = (b["sport"], lo, hi)
+                if key not in stored_cache:
+                    stored_cache[key] = [dict(g) for g in c.execute(
+                        """select source_id, game_date, home, away from game_results
+                           where sport=? and game_date between ? and ?""", (b["sport"], lo, hi))]
+                hk, ak = F._team_key(home), F._team_key(away)
+                games = [g for g in stored_cache[key] if {F._team_key(g["home"]), F._team_key(g["away"])} == {hk, ak}]
+                det["team_keys"] = [ak, hk]
+                if not games:
+                    why = "no stored game for these teams (date +/-1)"
+                    unmatched.setdefault(f"{b['sport']} {day} {b['game']}", sorted(
+                        f"{g['game_date']} {g['away']} @ {g['home']}" for g in stored_cache[key]))
+                else:
+                    games.sort(key=lambda g: abs((datetime.fromisoformat(g["game_date"]) - d0).days))
+                    g = games[0]
+                    det["source_id"], det["game_date"] = g["source_id"], g["game_date"]
+                    names = [r[0] for r in c.execute("select player from box_lines where sport=? and source_id=?",
+                                                     (b["sport"], g["source_id"]))]
+                    det["box_players"] = len(names)
+                    if not names:
+                        why = "game stored but no box lines"
+                    else:
+                        pn = F._norm(b["player"])
+                        sn = (pn.split() or [""])[-1]
+                        exact = [n for n in names if F._norm(n) == pn]
+                        sur = [n for n in names if (F._norm(n).split() or [""])[-1] == sn]
+                        if exact:
+                            why = "gradeable now (exact name in box) - grading pass not reaching it"
+                        elif sur:
+                            why = "name differs from box (surname match)"
+                            det["box_names"] = sur[:3]
+                        else:
+                            why = "player not in box"
+            reasons[why] = reasons.get(why, 0) + 1
+            by_day.setdefault(day, {}).setdefault(why, 0)
+            by_day[day][why] += 1
+            if len(items) < limit:
+                items.append({**b, "why": why, **det})
+        incomplete = [dict(r) for r in c.execute(
+            "select k, v from meta where k like 'feed_incomplete_%' order by v desc limit 40")]
+        errs = [dict(r) for r in c.execute(
+            "select k, v from meta where k like 'feed_error_%' or k like 'injuries_error_%' order by k")]
+        return {"version": STUCK_VER, "generated": now.isoformat(timespec="seconds"), "pending_24h": len(rows),
+                "reasons": dict(sorted(reasons.items(), key=lambda x: -x[1])),
+                "by_day": dict(sorted(by_day.items())),
+                "unmatched_games": dict(list(unmatched.items())[:40]),
+                "incomplete_boxes": incomplete, "feed_errors": errs, "items": items}
+    finally:
+        c.close()
+
+
+_ST = {"ts": 0.0, "line": ""}
+
+
+def _stuck_block():
+    if _sh_time.time() - _ST["ts"] > 540 or not _ST["line"]:
+        try:
+            d = _st_diag(limit=0)
+            r = "; ".join(f"{k} {v}" for k, v in d["reasons"].items()) or "none"
+            days = ", ".join(f"{k[5:]}:{sum(v.values())}" for k, v in d["by_day"].items())
+            um = list(d["unmatched_games"].items())[:3]
+            ex = " || ".join(f"{k} -> stored: {', '.join(v[:4]) or 'nothing'}" for k, v in um)
+            inc = "; ".join(f"{x['v'][:110]}" for x in d["incomplete_boxes"][:3])
+            _ST["line"] = (f"  STUCK PROPS (/api/stuck, {STUCK_VER}): {d['pending_24h']} pending 24h+ | {r}\n"
+                           f"    by date: {days or '-'}\n"
+                           f"    unmatched examples: {ex or '-'}\n"
+                           f"    held as incomplete box: {inc or '-'}")
+        except Exception as e:                                         # noqa: BLE001
+            _ST["line"] = f"  STUCK PROPS: diagnosis failed ({str(e)[:150]})"
+        _ST["ts"] = _sh_time.time()
+    return _ST["line"] + "\n"
+
+
+_orig_shield_block_st = _shield_block
+
+
+def _shield_block():
+    return _orig_shield_block_st() + _stuck_block()
+
+
+_PrevTHS_st = _hs.ThreadingHTTPServer
+
+
+class _StuckServer(_PrevTHS_st):
+    def __init__(self, addr, handler, *a, **k):
+        class _H(handler):
+            def do_GET(self):
+                pu = _up.urlparse(self.path)
+                if pu.path == "/api/stuck":
+                    try:
+                        qs = _up.parse_qs(pu.query)
+                        sp = (qs.get("sport") or [""])[0].upper() or None
+                        lim = int((qs.get("limit") or ["200"])[0])
+                        return self.send(json.dumps(_st_diag(sp, max(0, min(lim, 2000))), default=str))
+                    except Exception as e:                             # noqa: BLE001
+                        return self.send(json.dumps({"error": str(e)[:300]}))
+                return super().do_GET()
+        super().__init__(addr, _H, *a, **k)
+
+
+_hs.ThreadingHTTPServer = _StuckServer
+print(f"[stuck] {STUCK_VER}: /api/stuck route added", flush=True)
 
 
 if __name__ == "__main__":
