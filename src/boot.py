@@ -1,5 +1,6 @@
 """boot.py — starts the Jerry desk with two live fixes, no edits to the other files.
 (2026-12-17 fix-v2.0.1-v2.0.3: ESPN shield, NBA results fallback, /api/stuck diagnosis, result gap filler, one-game-per-write ingest — see the FIX v2.0.1 blocks.)
+(2026-12-20 fix-v2.0.4-lock-fix: ESPN calls go to the working host first; no database write is held open across an ESPN call. Outage fix, freeze unchanged.)
 1) NHL: MoneyPuck spells ice time 'icetime' in some CSVs and 'iceTime' in others -> both names always exist.
 2) MLB: adds an MLB model to the hourly run (negative binomial on runs scored/allowed + starter FIP + home edge),
    priced against Pinnacle. Unvalidated, so calls are capped at Lean.
@@ -32,6 +33,10 @@ _SH_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, 
           "Chrome/131.0.0.0 Safari/537.36")
 _SH_ALT = {"site.api.espn.com": "site.web.api.espn.com"}
 _SH_RETRY = (403, 429, 500, 502, 503, 504)
+# fix-v2.0.4: site.api.espn.com refused every call since 12-17 while site.web.api.espn.com answered, and the
+# 2 s retry on the dead host made every ESPN call 2-3 s slower. ESPN_ALT_FIRST=0 in Railway restores the old order.
+SHIELD_ALT_FIRST = _sh_os.environ.get("ESPN_ALT_FIRST", "1") != "0"
+LOCKFIX_VER = "fix-v2.0.4-lock-fix-2026-12-20"
 _SH = {"calls": 0, "ok": 0, "retried_ok": 0, "alt_host_ok": 0, "fail": 0, "codes": {}, "last_error": "", "last_ok": ""}
 _SH_LOCK = _sh_thr.Lock()
 _SH_LAST = [0.0]
@@ -81,6 +86,11 @@ def _sh_plan(url):
     After 3 full failures in a row (within 10 min) each host gets one quick try, so the loops don't stall."""
     h = _sh_split(str(url)).hostname or ""
     alt = _SH_ALT.get(h)
+    if alt and SHIELD_ALT_FIRST:
+        au = str(url).replace(f"//{h}", f"//{alt}", 1)
+        if _SH_STREAK["n"] >= 3 and _sh_time.monotonic() - _SH_STREAK["ts"] < 600:
+            return [(au, 0.0), (url, 0.0)]
+        return [(au, 0.0), (au, 2.0), (url, 0.0)]
     if _SH_STREAK["n"] >= 3 and _sh_time.monotonic() - _SH_STREAK["ts"] < 600:
         return [(url, 0.0)] + ([(str(url).replace(f"//{h}", f"//{alt}", 1), 0.0)] if alt else [])
     plan = [(url, 0.0), (url, 2.0)]
@@ -2886,6 +2896,7 @@ def ingest_soccer_day(con, league, day):
     """One date of finished matches. A match whose players' goals don't reconcile with the score is
     held (own goals and missing players both cause that), so a prop is never graded from a bad box."""
     code = ESPN_SOCCER[league]
+    con.commit()                                   # fix-v2.0.4: no write held open across an ESPN call
     sb = _get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={day.replace('-', '')}")
     got = 0
     for ev in sb.get("events", []):
@@ -2897,6 +2908,7 @@ def ingest_soccer_day(con, league, day):
             continue
         home, away = teams["home"]["team"]["displayName"], teams["away"]["team"]["displayName"]
         hs, as_ = int(teams["home"].get("score") or 0), int(teams["away"].get("score") or 0)
+        con.commit()                               # fix-v2.0.4: no write held open across an ESPN call
         sm = _get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/summary?event={ev['id']}")
         lines, sums = [], {}
         for ros in sm.get("rosters", []):
@@ -4951,6 +4963,7 @@ def grade_pending(con, now=None, jr=None, get=_get):
         for day in sorted({(d0 - timedelta(hours=8)).date().isoformat(), d0.date().isoformat()}):
             k = (b["sport"], day)
             if k not in cache:
+                con.commit()                           # fix-v2.0.4: no write held open across an ESPN call
                 try:
                     cache[k] = espn_finals(b["sport"], day, get=get)
                 except Exception:                              # noqa: BLE001
@@ -6521,6 +6534,7 @@ def refresh(con, now=None, get=_get):
     for sp in ESPN:
         if not con.execute("select 1 from events where sport=? and commence>? limit 1", (sp, _iso(now - timedelta(days=1)))).fetchone():
             continue
+        con.commit()                                   # fix-v2.0.4: no write held open across an ESPN call
         try:
             st[sp] = {"injuries": pull_injuries(con, sp, get), "sched_calls": pull_schedule(con, sp, get=get)}
         except Exception as e:                                 # noqa: BLE001
@@ -12286,6 +12300,7 @@ def refresh_rosters(con, now, get=_v15_get_json):
         except Exception:                                              # noqa: BLE001
             tl = []
         for t in tl:
+            con.commit()                               # fix-v2.0.4: was one save per sport (32 ESPN calls with the database locked)
             try:
                 js = get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{t['id']}/roster")
             except Exception:                                          # noqa: BLE001
@@ -14463,7 +14478,9 @@ def _shield_block():
           f"  NBA fallback (cdn.nba.com): installed {_NB['installed']} | games stored {_NB['games']} | "
           f"incomplete {_NB['incomplete']} | errors {_NB['errors']} | ESPN NBA failures {_NB['espn_errors']}",
           f"  last fallback note: {_NB['last'] or '-'}",
-          f"  backfill: {_NB['backfill'] or 'pending'}"]
+          f"  backfill: {_NB['backfill'] or 'pending'}",
+          f"  LOCK FIX ({LOCKFIX_VER}): ESPN alternate host first {'on' if SHIELD_ALT_FIRST else 'OFF'} | "
+          f"writes saved before every ESPN call (rosters, soccer boxes, game-line grading, injuries/schedules)"]
     return "\n".join(L_) + "\n"
 
 
