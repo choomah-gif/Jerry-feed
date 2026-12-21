@@ -1,6 +1,7 @@
 """boot.py — starts the Jerry desk with two live fixes, no edits to the other files.
 (2026-12-17 fix-v2.0.1-v2.0.3: ESPN shield, NBA results fallback, /api/stuck diagnosis, result gap filler, one-game-per-write ingest — see the FIX v2.0.1 blocks.)
 (2026-12-20 fix-v2.0.4-lock-fix: ESPN calls go to the working host first; no database write is held open across an ESPN call. Outage fix, freeze unchanged.)
+(2026-12-21 fix-v2.1: owner-ordered batch ahead of the freeze — NHL props back on, consensus hit %, mismatch-type grading, NFL QB gate, sim gap = news check, lock tracer. See the FIX v2.1 block.)
 1) NHL: MoneyPuck spells ice time 'icetime' in some CSVs and 'iceTime' in others -> both names always exist.
 2) MLB: adds an MLB model to the hourly run (negative binomial on runs scored/allowed + starter FIP + home edge),
    priced against Pinnacle. Unvalidated, so calls are capped at Lean.
@@ -14743,6 +14744,551 @@ def _shield_block():
 
 _sh_thr.Thread(target=_gap_loop, daemon=True).start()
 print(f"[gap] {GAP_VER} loaded", flush=True)
+
+
+
+# ================================================================= fix-v2.1 (2026-12-21): owner-ordered batch, ahead of the freeze
+# Owner's order (2026-12-21): "Keep nfl props on and nhl props on, find other books for our prices, TD plays stay.
+# Make all the other changes now, not Jan 11." What this batch does, checked against the code and the live feed:
+#  1) NHL PROPS BACK ON. v2.0 switched NHL prop pulls and NHL price edges off; both are on again. NFL props were
+#     never off. Anytime-TD markets are untouched.
+#  2) OTHER BOOKS FOR OUR PRICES. The price-edge desk already prices props off a weighted multi-book consensus
+#     (v2.0). The probability track did not: its hit % was the first sharp book alone, Pinnacle first, and the
+#     desk's own book weights rate Pinnacle below average on props. The track now uses every book quoting both
+#     sides at the line (3+ books, normal margin), weighted by the measured book weights; single sharp book only
+#     as a fallback.
+#  3) MISMATCH TYPES. Every probability leg is tagged (sport, stat, side, position, STRONG, QB CHANGE, B2B, PACE)
+#     and each tag is graded against the implied chance, so weak mismatch types can be cut on evidence.
+#     STRONG = opponent 15%+ off league average, 7+ of last 10, 8+ games of opponent data.
+#  4) NFL QB GATE. When a team's current starting QB is listed Out, Doubtful or Questionable, its pass-catcher
+#     and passing Overs lose the MISMATCH tag (Unders keep it) and carry QB CHANGE.
+#  5) NBA/NHL TEST TAGS. B2B OPP / PACE UP on Overs, B2B SELF / PACE DOWN on Unders. Tests only: they do not
+#     make a leg a mismatch until their own record says so.
+#  6) SIM GAP = NEWS CHECK. A sim that disagrees with the market by a wide margin is listed as CHECK NEWS with
+#     the QB and injury status, never as a pick, and every wide gap is graded (history back-filled).
+#  7) LOCK TRACER. Any database write held open 45+ seconds is logged with the thread and the code line that
+#     opened it, and the passes that died on "database is locked" now retry.
+# Railway: FIX21=0 turns the whole batch off.
+import json as _v21_json, os as _v21_os, re as _v21_re, sqlite3 as _v21_sql, sys as _v21_sys
+import threading as _v21_thr, time as _v21_time, weakref as _v21_weak
+from datetime import datetime as _v21_dt, timedelta as _v21_td, timezone as _v21_tz
+from zoneinfo import ZoneInfo as _v21_Zone
+
+V21 = "fix-v2.1-2026-12-21"
+V21_ON = _v21_os.environ.get("FIX21", "1") != "0"
+_V21_UTC, _V21_ET = _v21_tz.utc, _v21_Zone("America/New_York")
+V21_MIN_BOOKS = 3                        # books quoting both sides at the line for a consensus hit %
+V21_HOLD = (1.0, 1.15)                   # a normal two-way margin
+V21_DEFAULT_W = {"betonlineag": 1.5, "pinnacle": 1.0, "lowvig": 1.0, "betmgm": 0.7, "betrivers": 0.7}
+V21_STRONG, V21_STRONG_FORM, V21_STRONG_N = 1.15, 0.70, 8
+V21_QB_BAD = ("out", "doubtful", "questionable", "injured reserve", "suspend")
+V21_PACE = 1.03
+V21_GAP = {"NFL": 4.0, "NBA": 6.0}       # points of sim-vs-market margin; other sports use win-chance gap
+V21_GAP_P = 0.08
+V21_LOCK_WARN = 45.0
+_V21 = {"lock_seen": [], "lock_n": 0, "retries": 0, "tags": ["  not run yet"], "gaps": ["  not run yet"],
+        "gap_rec": "not run yet", "status": "not run yet", "consensus": {"multi": 0, "single": 0}, "qb": {}}
+
+if V21_ON:
+    V20_NO_PROP_SPORTS = tuple(s for s in V20_NO_PROP_SPORTS if s != "NHL")
+    if "NHL" not in V20_SPORTS and not _v21_os.environ.get("V20_PRICE_SPORTS"):
+        V20_SPORTS = tuple(V20_SPORTS) + ("NHL",)
+    PROB_VERSION = "prob-v3-2026-12-21"
+
+# ---------------------------------------------------------------- 7) lock tracer + retry
+_V21_CONNS, _V21_CL = _v21_weak.WeakSet(), _v21_thr.Lock()
+_v21_connect0 = _v21_sql.connect
+
+
+class _V21Conn(_v21_sql.Connection):
+    pass
+
+
+def _v21_connect(*a, **k):
+    _db = a[0] if a else k.get("database")
+    if V21_ON and "factory" not in k and len(a) < 6 and str(_db) != ":memory:":
+        k["factory"] = _V21Conn
+    c = _v21_connect0(*a, **k)
+    if isinstance(c, _V21Conn):
+        try:
+            f = _v21_sys._getframe(1)
+            c._v21 = (_v21_thr.current_thread().name,
+                      f"{_v21_os.path.basename(f.f_code.co_filename)}:{f.f_lineno} {f.f_code.co_name}")
+            with _V21_CL:
+                _V21_CONNS.add(c)
+        except Exception:                                              # noqa: BLE001
+            pass
+    return c
+
+
+def _v21_lock_loop():
+    held, warned = {}, {}
+    while True:
+        _v21_time.sleep(5)
+        try:
+            now = _v21_time.time()
+            with _V21_CL:
+                conns = list(_V21_CONNS)
+            live = set()
+            for c in conns:
+                try:
+                    if not c.in_transaction:
+                        continue
+                except Exception:                                      # noqa: BLE001
+                    continue
+                k = id(c)
+                live.add(k)
+                t0 = held.setdefault(k, now)
+                if now - t0 >= V21_LOCK_WARN and now - warned.get(k, 0) >= 60:
+                    warned[k] = now
+                    who = getattr(c, "_v21", ("?", "?"))
+                    msg = (f"{_v21_dt.now(_V21_UTC).isoformat(timespec='seconds')} write open {now - t0:.0f}s: "
+                           f"thread {who[0]}, opened at {who[1]}")
+                    print(f"[lock] {msg}", flush=True)
+                    _V21["lock_n"] += 1
+                    _V21["lock_seen"] = (_V21["lock_seen"] + [msg])[-6:]
+            for k in [k for k in held if k not in live]:
+                held.pop(k, None); warned.pop(k, None)
+        except Exception as e:                                         # noqa: BLE001
+            print(f"[lock] tracer error: {e}", flush=True)
+
+
+def _v21_retry(fn):
+    def run(*a, **k):
+        for i in range(3):
+            try:
+                return fn(*a, **k)
+            except _v21_sql.OperationalError as e:
+                if "locked" not in str(e).lower() or i == 2:
+                    raise
+                _V21["retries"] += 1
+                _v21_time.sleep(20 * (i + 1))
+    run.__name__ = getattr(fn, "__name__", "run")
+    return run
+
+
+# ---------------------------------------------------------------- 2) consensus hit %
+def _v21_fair(rows, wmap):
+    """rows = every quote for one (market, player, line). -> (p_over, p_under, label) or None."""
+    by = {}
+    for x in rows:
+        if x.get("price") and x["price"] > 1 and x["outcome"] in ("Over", "Under"):
+            by.setdefault(x["book"], {})[x["outcome"]] = float(x["price"])
+    num = den = 0.0
+    n = 0
+    for bk, s in by.items():
+        if len(s) != 2:
+            continue
+        hold = 1 / s["Over"] + 1 / s["Under"]
+        if not V21_HOLD[0] <= hold <= V21_HOLD[1]:
+            continue
+        po = _ptwo_way(s["Over"], s["Under"])[0]
+        w = float((wmap or {}).get(bk, V21_DEFAULT_W.get(bk, 1.0)) if wmap else V21_DEFAULT_W.get(bk, 1.0))
+        num += po * w; den += w; n += 1
+    if n >= V21_MIN_BOOKS and den > 0:
+        return num / den, 1 - num / den, f"{n} books"
+    for bk in PROB_SHARPS:
+        s = by.get(bk)
+        if s and len(s) == 2:
+            po, pu = _ptwo_way(s["Over"], s["Under"])
+            return po, pu, bk
+    return None
+
+
+# ---------------------------------------------------------------- 4) NFL starting-QB status
+def _v21_nfl_qbs(c, players):
+    """{team abbr: (qb name, status)} for teams whose current starter is listed Out/Doubtful/Questionable."""
+    best = {}
+    wk = max((l.get("week") or 0 for d in players.values() for l in d["lines"][:1]), default=0)
+    for pn, d in players.items():
+        if str(d.get("pos") or "").upper() != "QB":
+            continue
+        y = sum(l.get("passing_yards") or 0 for l in d["lines"][:2] if (l.get("week") or 0) >= wk - 2)
+        if y > 0 and y > best.get(d["team"], ("", 0))[1]:
+            best[d["team"]] = (pn, y)
+    out = {}
+    try:
+        for team, player, st in c.execute("select team, player, status from news_snap where sport='NFL'"):
+            if any(w in str(st).lower() for w in V21_QB_BAD):
+                tid = _team_id("NFL", team)
+                if tid in best and _pnorm(player) == best[tid][0]:
+                    out[tid] = (player, str(st))
+    except Exception:                                                  # noqa: BLE001
+        pass
+    return out
+
+
+# ---------------------------------------------------------------- 5) rest and pace
+def _v21_sched(c, sport, now):
+    """-> (set of team ids that played yesterday ET, {team id: pace ratio vs league over its last 15 games})."""
+    yday = (now.astimezone(_V21_ET).date() - _v21_td(days=1)).isoformat()
+    since = (now - _v21_td(days=60)).date().isoformat()
+    b2b, tot = set(), {}
+    try:
+        for gd, home, away, hs, as_ in c.execute("""select game_date, home, away, home_score, away_score from game_results
+                                                    where sport=? and game_date>=? order by game_date desc""", (sport, since)):
+            if hs is None or as_ is None:
+                continue
+            for t in (_team_id(sport, home), _team_id(sport, away)):
+                if gd == yday:
+                    b2b.add(t)
+                if len(tot.setdefault(t, [])) < 15:
+                    tot[t].append(float(hs) + float(as_))
+    except Exception:                                                  # noqa: BLE001
+        return b2b, {}
+    allv = [v for vs in tot.values() for v in vs]
+    lg = sum(allv) / len(allv) if allv else 0
+    pace = {t: (sum(vs) / len(vs)) / lg for t, vs in tot.items() if len(vs) >= 8 and lg > 0}
+    return b2b, pace
+
+
+def _v21_pos(sport, r):
+    return str(r.get("pos") or "").upper() if sport == "NFL" else ""
+
+
+# ---------------------------------------------------------------- 3) the board, re-built with tags
+_v21_prob_board0 = prob_board
+
+
+def prob_board(c, now):
+    if not V21_ON:
+        return _v21_prob_board0(c, now)
+    lim = (now + timedelta(hours=PROB_BOARD_H)).isoformat(timespec="seconds")
+    evs = c.execute("""select event_id, sport, commence, home, away from events where commence>? and commence<?
+                       and sport in ('NBA','NHL','NFL')""", (now.isoformat(timespec="seconds"), lim)).fetchall()
+    season_start = (now - timedelta(days=150)).date().isoformat()
+    cache, sched, out, why = {}, {}, [], []
+    outs_by = {sp: _outs(c, sp) for sp in ("NBA", "NHL")}
+    qbs = {}
+    cons = {"multi": 0, "single": 0}
+    lw = getattr(L, "learned_book_weights", None) if L is not None else None
+    for ev in evs:
+        sport = ev["sport"]
+        if sport not in cache:
+            if sport == "NFL":
+                p, r, err = _nfl_data(c, now)
+                if err:
+                    why.append(err)
+                try:
+                    qbs = _v21_nfl_qbs(c, p)
+                except Exception as e:                                 # noqa: BLE001
+                    why.append(f"qb gate failed: {str(e)[:80]}")
+            else:
+                p, r = _box_data(c, sport, season_start)
+                sched[sport] = _v21_sched(c, sport, now)
+            cache[sport] = (p, r)
+        players, ratio = cache[sport]
+        b2b, pace = sched.get(sport, (set(), {}))
+        stats = PROB_STAT[sport]
+        q = [dict(x) for x in c.execute("""select book, market, outcome, player, line, price from last_quote
+                                            where event_id=? and player!='' and market in (%s)""" %
+                                         ",".join("?" * len(stats)), (ev["event_id"], *stats))]
+        by = {}
+        for x in q:
+            by.setdefault((x["market"], x["player"], x["line"]), []).append(x)
+        home_id, away_id = _team_id(sport, ev["home"]), _team_id(sport, ev["away"])
+        wcache = {}
+        for (market, player, line), rows in by.items():
+            if line is None:
+                continue
+            if market not in wcache:
+                try:
+                    wcache[market] = (lw(c, sport, market) or None) if lw else None
+                except Exception:                                      # noqa: BLE001
+                    wcache[market] = None
+            fair = _v21_fair(rows, wcache[market])
+            if not fair:
+                continue
+            po, pu, sbook = fair
+            cons["multi" if sbook.endswith("books") else "single"] += 1
+            pdat = players.get(_pnorm(player))
+            stat = stats[market]
+            vals = [float(l.get(stat) or 0) for l in (pdat or {}).get("lines", []) if l.get(stat) is not None]
+            pteam = (pdat or {}).get("team", "")
+            if sport != "NFL":
+                pteam = _team_id(sport, pteam)
+            opp = away_id if pteam and pteam == home_id else home_id if pteam and pteam == away_id else None
+            if sport == "NFL":
+                orat = ratio.get((opp, (pdat or {}).get("pos"), stat)) if opp else None
+                grp = (pdat or {}).get("pos") or ""
+            else:
+                grp = (pdat or {}).get("pos") or ""
+                orat = (ratio.get((opp, grp, stat)) if grp else None) if opp else None
+                if orat is None and opp:
+                    orat, grp = ratio.get((opp, "", stat)), ""
+            opp_name = ev["away"] if opp and opp == away_id else ev["home"] if opp else None
+            qb = qbs.get(pteam) if sport == "NFL" else None
+            qb_leg = bool(qb and stat in ("receptions", "receiving_yards", "passing_yards", "passing_tds"))
+            for side, p in (("Over", po), ("Under", pu)):
+                over = side == "Over"
+                h10, n10, hs, ns = _hit_rates(vals, float(line), over)
+                soft = [x for x in rows if x["outcome"] == side and x["book"] in ("draftkings", "fanduel")]
+                ru, ru_note = (False, "")
+                if sport != "NFL" and pteam:
+                    ru, ru_note = _role_up(players, pdat, outs_by.get(sport, {}).get(pteam, []), stat, line, over, sport)
+                form = h10 / n10 if n10 else 0.0
+                mism = bool(orat and n10 >= 5 and form >= PROB_FORM and
+                            ((over and orat[0] >= PROB_MISMATCH) or (not over and orat[0] <= 1 / PROB_MISMATCH)))
+                strong = bool(mism and orat[1] >= V21_STRONG_N and form >= V21_STRONG_FORM and
+                              ((over and orat[0] >= V21_STRONG) or (not over and orat[0] <= 1 / V21_STRONG)))
+                tags = []
+                if qb_leg:
+                    tags.append("QB CHANGE")
+                    if over:
+                        mism = strong = False
+                if strong:
+                    tags.append("STRONG")
+                if sport in ("NBA", "NHL") and opp and pteam:
+                    if over and opp in b2b:
+                        tags.append("B2B OPP")
+                    if not over and pteam in b2b:
+                        tags.append("B2B SELF")
+                    pr = pace.get(opp)
+                    if sport == "NBA" and pr:
+                        if over and pr >= V21_PACE:
+                            tags.append("PACE UP")
+                        if not over and pr <= 1 / V21_PACE:
+                            tags.append("PACE DOWN")
+                row = {"sport": sport, "event_id": ev["event_id"], "commence": ev["commence"],
+                       "game": f"{ev['away']} @ {ev['home']}", "player": player, "market": market,
+                       "stat": stat, "side": side, "line": float(line), "p": round(p, 4), "sharp": sbook,
+                       "h10": h10, "n10": n10, "hs": hs, "ns": ns, "opp": opp_name or opp,
+                       "opp_ratio": round(orat[0], 3) if orat else None, "opp_n": orat[1] if orat else 0,
+                       "dk": next((x["price"] for x in soft if x["book"] == "draftkings"), None),
+                       "fd": next((x["price"] for x in soft if x["book"] == "fanduel"), None),
+                       "mismatch": mism, "anchor": p >= PROB_ANCHOR,
+                       "pos": grp, "role_up": ru, "role_note": ru_note, "v21_tags": tags,
+                       "v21_qb": f"{qb[0]} {qb[1]}" if qb_leg else ""}
+                out.append(row)
+    _V21["consensus"], _V21["qb"] = cons, qbs
+    out.sort(key=lambda r: (not (r["mismatch"] or r["role_up"]), -r["p"]))
+    return out, why
+
+
+def _v21_ensure(c):
+    c.execute("""create table if not exists v21_leg_tags(event_id text, market text, selection text, player text,
+                 sport text, stat text, pos text, tags text, src text, ts text,
+                 primary key(event_id, market, selection, player))""")
+    c.execute("""create table if not exists v21_gaps(event_id text primary key, sport text, commence text, home text,
+                 away text, side text, line real, gap real, kind text, note text, ts text, result text)""")
+
+
+_v21_log_all0 = prob_log_all
+
+
+def prob_log_all(c, board, now):
+    n = _v21_log_all0(c, board, now)
+    if not V21_ON:
+        return n
+    try:
+        _v21_ensure(c)
+        for r in board:
+            if "v21_tags" not in r:
+                continue
+            hrs = (datetime.fromisoformat(r["commence"].replace("Z", "+00:00")) - now).total_seconds() / 3600
+            if not 0 < hrs <= PROB_LOG_H:
+                continue
+            tags = list(r["v21_tags"]) + (["MISMATCH"] if r["mismatch"] else []) + (["ROLE UP"] if r.get("role_up") else [])
+            c.execute("insert or ignore into v21_leg_tags values(?,?,?,?,?,?,?,?,?,?)",
+                      (r["event_id"], r["market"], r["side"], r["player"], r["sport"], r["stat"], _v21_pos(r["sport"], r),
+                       ",".join(tags), r["sharp"], now.isoformat(timespec="seconds")))
+    except Exception as e:                                             # noqa: BLE001
+        print(f"[v2.1] tag log failed: {e}", flush=True)
+    return n
+
+
+_v21_prob_line0 = _prob_line
+
+
+def _prob_line(r):
+    s = _v21_prob_line0(r)
+    if r.get("v21_tags") is None:
+        return s
+    extra = list(r["v21_tags"])
+    if r.get("v21_qb"):
+        extra = [f"QB CHANGE ({r['v21_qb']})" if t == "QB CHANGE" else t for t in extra]
+    return s + (f" | {' + '.join(extra)}" if extra else "") + f" | hit % from {r['sharp']}"
+
+
+def _v21_tag_lines(c):
+    _v21_ensure(c)
+    if not c.execute("select 1 from sqlite_master where name='prob_legs'").fetchone():
+        return ["  no graded legs yet"]
+    rows = c.execute("""select t.sport, t.stat, t.selection, t.pos, t.tags, l.p, l.result from v21_leg_tags t
+                        join prob_legs l using(event_id, market, selection, player) where l.result in ('W','L')""").fetchall()
+    if not rows:
+        return ["  no v2.1 legs graded yet (tags start with legs logged after this deploy)"]
+    b = {}
+    def add(k, r):
+        d = b.setdefault(k, [0, 0, 0.0])
+        d[0] += 1; d[1] += r["result"] == "W"; d[2] += float(r["p"] or 0)
+    for r in rows:
+        tg = [t for t in (r["tags"] or "").split(",") if t]
+        mm = "MISMATCH" in tg
+        add(f"{r['sport']} all legs", r)
+        if mm:
+            add(f"{r['sport']} MISMATCH", r)
+            add(f"{r['sport']} MISMATCH {PROB_LABEL.get(r['stat'], r['stat'])} {r['selection']}", r)
+            if r["pos"]:
+                add(f"{r['sport']} MISMATCH {r['pos']}", r)
+        for t in tg:
+            if t != "MISMATCH":
+                add(f"{r['sport']} {t}", r)
+    L_ = []
+    for k, (n, w, e) in sorted(b.items()):
+        if n >= 5:
+            z = (w - e) / max((e * (1 - e / n)) ** 0.5, 1e-9)
+            verdict = "beating the price" if z >= 2 else "losing to the price" if z <= -2 else "not proven"
+            L_.append(f"  {k}: {w}/{n} hit ({w / n:.0%}) vs implied {e / n:.0%} | {w - e:+.1f} hits | z {z:+.1f} | {verdict}")
+    return L_ or ["  fewer than 5 graded legs per tag so far"]
+
+
+# ---------------------------------------------------------------- 6) sim gap = news check
+def _v21_team_news(c, sport, team):
+    try:
+        rows = c.execute("select team, player, status from news_snap where sport=?", (sport,)).fetchall()
+    except Exception:                                                  # noqa: BLE001
+        return 0
+    tid = _team_id(sport, team)
+    return sum(1 for t, p, s in rows if _team_id(sport, t) == tid and any(w in str(s).lower() for w in ("out", "injured reserve", "doubtful")))
+
+
+def _v21_gap_of(r):
+    """kronos_sim row -> (side, line, gap, kind) when the sim sits far from the market, else None."""
+    sp = r["sport"]
+    if sp in V21_GAP and r["spread_line"] is not None:
+        sim_m, mkt_m = float(r["home_score"]) - float(r["away_score"]), -float(r["spread_line"])
+        gap = sim_m - mkt_m
+        if abs(gap) >= V21_GAP[sp]:
+            home_side = gap > 0
+            return (r["home"] if home_side else r["away"],
+                    float(r["spread_line"]) if home_side else -float(r["spread_line"]), abs(gap), "spread")
+    elif sp not in V21_GAP and r["fair_home"] is not None and r["p_home"] is not None:
+        d = float(r["p_home"]) - float(r["fair_home"])
+        if abs(d) >= V21_GAP_P:
+            return (r["home"] if d > 0 else r["away"], None, abs(d), "win")
+    return None
+
+
+def _v21_gaps(c, now):
+    _v21_ensure(c)
+    if not c.execute("select 1 from sqlite_master where name='kronos_sim'").fetchone():
+        return ["  no sims on file yet"], "no sims yet"
+    now_s = now.isoformat(timespec="seconds")
+    lines = []
+    for r in c.execute("select * from kronos_sim order by commence").fetchall():
+        r = dict(r)
+        g = _v21_gap_of(r)
+        ct = _v15_ts(r["commence"])
+        upcoming = bool(ct and ct > now)
+        if not g:
+            if upcoming:
+                c.execute("delete from v21_gaps where event_id=? and result is null", (r["event_id"],))
+            continue
+        side, line, gap, kind = g
+        note = ""
+        if upcoming:
+            bits = []
+            if r["sport"] == "NFL":
+                for t in (r["home"], r["away"]):
+                    qb = _V21["qb"].get(_team_id("NFL", t))
+                    if qb:
+                        bits.append(f"{t} QB {qb[0]} {qb[1]}")
+            for t in (r["home"], r["away"]):
+                k = _v21_team_news(c, r["sport"], t)
+                if k:
+                    bits.append(f"{t} {k} out")
+            note = "; ".join(bits) or "no injury flag on file: check lineups and the line move before trusting the sim"
+            when = ct.astimezone(_V21_ET).strftime("%a %m/%d %I:%M%p ET")
+            what = (f"sim likes {side} {line:+g} by {gap:.1f} pts more than the market" if kind == "spread"
+                    else f"sim gives {side} {gap:.0%} more win chance than the market")
+            lines.append(f"  {r['sport']} {when} {r['away']} @ {r['home']} | {what} | CHECK NEWS: {note} | not a pick")
+        if not c.execute("select 1 from v21_gaps where event_id=? and result is not null", (r["event_id"],)).fetchone():
+            c.execute("insert or replace into v21_gaps values(?,?,?,?,?,?,?,?,?,?,?,null)",
+                      (r["event_id"], r["sport"], r["commence"], r["home"], r["away"], side, line, gap, kind, note, now_s))
+    for g in c.execute("select * from v21_gaps where result is null and commence<?", (now_s,)).fetchall():
+        g = dict(g)
+        fin = _v15_final(c, g)
+        if not fin:
+            continue
+        hs, as_ = fin
+        m = (hs - as_) if g["side"] == g["home"] else (as_ - hs)
+        v = m + float(g["line"]) if g["kind"] == "spread" else m
+        c.execute("update v21_gaps set result=? where event_id=?", ("W" if v > 0 else "L" if v < 0 else "P", g["event_id"]))
+    c.commit()
+    rec = []
+    for sp, w, l, p in c.execute("""select sport, sum(result='W'), sum(result='L'), sum(result='P') from v21_gaps
+                                    where result is not null group by sport order by sport"""):
+        rec.append(f"{sp} {w}-{l}" + (f"-{p}" if p else ""))
+    return lines or ["  no wide gaps on the board"], (" | ".join(rec) or "none graded yet")
+
+
+_v21_run_sims0 = run_sims
+
+
+def run_sims(con, now):
+    s = _v21_run_sims0(con, now)
+    if V21_ON:
+        try:
+            _V21["gaps"], _V21["gap_rec"] = _v21_gaps(con, now)
+        except Exception as e:                                         # noqa: BLE001
+            _V21["gaps"] = [f"  gap check failed: {str(e)[:150]}"]
+    return s
+
+
+# ---------------------------------------------------------------- loop + feed block
+def _v21_loop():
+    _v21_time.sleep(300)
+    while True:
+        try:
+            c = _v20_db()
+            try:
+                _V21["tags"] = _v21_tag_lines(c)
+                c.commit()
+            finally:
+                c.close()
+            _V21["status"] = f"{_v21_dt.now(_V21_UTC).isoformat(timespec='seconds')} ok"
+        except Exception as e:                                         # noqa: BLE001
+            _V21["status"] = f"pass failed: {str(e)[:150]}"
+            print(f"[v2.1] pass failed: {e}", flush=True)
+        _v21_time.sleep(900)
+
+
+def _v21_block():
+    cs = _V21["consensus"]
+    qb = "; ".join(f"{t} {n} {s}" for t, (n, s) in sorted(_V21["qb"].items())) or "none flagged"
+    L_ = ["", "", f"FIX v2.1 ({V21}; owner-ordered batch ahead of the freeze; FIX21=0 turns it off): {_V21['status']}",
+          f"  on: NHL props back on (pulls + price edges; price-edge sports {'/'.join(V20_SPORTS)}) | NFL props on | TD markets unchanged",
+          f"  hit % source: {cs['multi']} lines from a weighted {V21_MIN_BOOKS}+ book consensus, {cs['single']} from one sharp book (fallback)",
+          f"  NFL QB gate: {qb}",
+          f"  SIM GAP = NEWS CHECK (a wide sim-vs-market gap is a reason to check news, never a pick) | wide-gap sims so far, sim side vs the market line: {_V21['gap_rec']}"]
+    L_ += _V21["gaps"][:20]
+    L_.append("  MISMATCH TYPES (v2.1 legs only; each tag graded against the implied chance; |z| >= 2 is a real effect):")
+    L_ += _V21["tags"][:60]
+    L_.append(f"  LOCK TRACER: {_V21['lock_n']} long write(s) seen since start (45s+) | lock retries {_V21['retries']}")
+    L_ += [f"    {m}" for m in _V21["lock_seen"]] or ["    none seen"]
+    return "\n".join(L_) + "\n"
+
+
+_orig_edge_block_v21 = _edge_block
+
+
+def _edge_block():
+    try:
+        return _v21_block() + _orig_edge_block_v21()
+    except Exception as _e:                                            # noqa: BLE001
+        return f"\n\nFIX v2.1: block failed ({str(_e)[:120]})\n" + _orig_edge_block_v21()
+
+
+if V21_ON:
+    _v21_sql.connect = _v21_connect
+    for _n in ("watchdog_pass", "prob_pass", "learn2_pass", "_v13_pass", "_v15_pass"):
+        if callable(globals().get(_n)):
+            globals()[_n] = _v21_retry(globals()[_n])
+    _v21_thr.Thread(target=_v21_lock_loop, daemon=True, name="v21-lock").start()
+    _v21_thr.Thread(target=_v21_loop, daemon=True, name="v21").start()
+print(f"[v2.1] {V21} loaded ({'on' if V21_ON else 'off'})", flush=True)
+
 
 
 if __name__ == "__main__":
